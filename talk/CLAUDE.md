@@ -11,10 +11,11 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 11 main slides timed to 10:00, then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 16 main slides timed to 10:00, then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
-  Concepts are introduced one per slide so experts get curious and newcomers can follow; only two
+  Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
+  experts get curious and newcomers can follow; only two
   results are shown (teasers); the rest is for the poster, spare time or questions.
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
@@ -138,10 +139,12 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `decomposition` | Fig. 4 (3 x 2, paper layout) | 900 x 760 | 0 pretraining sweep · 1 fine-tuning sweep · 2 focus a,b · 3 c,e · 4 d,f · 5 d,f AU · 6 d,f EU · 7 all |
 | `hfstage` | Fig. 5 | 900 x 700 | 0 ranking row sweep · 1 calibration row sweep |
 | `acquisition` | Fig. 6 | 900 x 620 | 0 HF-only gains · 1 LF→HF gains · 2 histograms + legend |
-| `pes` | schematic | 1460 x 430 | 0 molecule → model → E · 1 landscape + force arrow · 2 MD oscillation |
+| `pes_model` | schematic | 720 x 300 | 0 molecule → model → E |
+| `pes_md` | schematic | 760 x 470 | 0 landscape, ball, force arrow · 1 MD oscillation |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
-| `wish` | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
-| `shifts` | schematic | 1460 x 470 | 0 system shift (training vs new molecules) · 1 energy shift (low vs high energy) |
+| `wish` (`wish_band`, `wish_cal`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
+| `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
+| `ensemble_eu`, `ensemble_au` | schematic | 920 x 470 | `ensemble` split: members + EU / (members + EU), AU, TU |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -160,16 +163,21 @@ Main slides (timed, sum 600 s):
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
 | 1 | Title (dark) | 15 | — |
-| 2 | Atoms in, energy out | 60 | `pes`; clicks 1 forces, 2 MD |
-| 3 | When the model is wrong, the simulation goes wrong | 45 | `failure`; clicks 1 model curve, 2 trajectory into spurious minimum |
-| 4 | We want the model to know when it is wrong | 60 | `wish`; click 1 calibration (error bar vs error), 2 Use box |
-| 5 | Two ways of not knowing (AU/EU) | 75 | `ensemble`; clicks 1 EU card, 2 AU card, 3 TU box |
-| 6 | Two ways of being somewhere new (shifts) | 60 | `shifts`; click 1 energy shift |
-| 7 | Accurate labels are expensive (fidelities, recipe) | 60 | bars on entry; click 1 recipe card |
-| 8 | What does it do to the uncertainty? | 30 | clicks 1 question, 2 chips + setup line |
-| 9 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (Fig. 2 without EU focus); clicks 1 AUSE, 2 ENCE, 3 So |
-| 10 | Teaser: calibration is lost while training on accurate labels | 75 | `hfstage` (Fig. 5); clicks 1 calibration sweep, 2 AU, 3 poster pointer |
-| 11 | More at the poster (dark, QR) | 45 | — |
+| 2 | Atoms in, energy out | 30 | `pes_model`, no clicks |
+| 3 | Forces drive simulations | 30 | `pes_md`; click 1 MD |
+| 4 | Training labels come from quantum chemistry (LF/HF) | 40 | bars; click 1 "few accurate labels" |
+| 5 | Pretrain on cheap labels, fine-tune on accurate ones | 30 | training.png; HF-only vs LF→HF |
+| 6 | When the model is wrong, the simulation goes wrong | 40 | `failure`; clicks 1 model, 2 trajectory |
+| 7 | We want the model to know when it is wrong | 35 | `wish_band`; click 1 "Then" box |
+| 8 | Uncertainty has two jobs (ranking, calibration) | 40 | `wish_cal`; click 1 calibration |
+| 9 | Epistemic uncertainty: the models disagree | 40 | `ensemble_eu`; click 1 EU |
+| 10 | Aleatoric uncertainty: each model's own error bar | 40 | `ensemble_au`; clicks 1 AU, 2 TU |
+| 11 | Shift 1: molecules never seen | 30 | `shift_system` |
+| 12 | Shift 2: higher energies | 30 | `shift_energy` |
+| 13 | What does it do to the uncertainty? | 25 | clicks 1 question, 2 chips |
+| 14 | Teaser: pretraining improves ranking, not always calibration | 70 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
+| 15 | Teaser: calibration is lost while training on accurate labels | 70 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
+| 16 | More at the poster (dark, QR) | 35 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
