@@ -108,3 +108,11 @@ section.present .bar { width: var(--w); }
 html.print-pdf .enter { animation: none !important; }
 html.print-pdf .bar { width: var(--w); transition: none; }
 html.print-pdf .reveal .slides section { padding: 34px 70px 0 70px !important; height: 900px !important; }
+
+/* Question slide chips and poster teaser list (10-minute version) */
+.chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 50px; }
+.chips span { background: var(--card); border-radius: 999px; padding: 12px 28px; font-size: 30px; font-weight: 600; color: var(--ink); }
+section.dark .poster-q { margin-top: 40px; font-size: 32px; line-height: 1.35; color: #d6e3e6; padding-left: 1.1em; }
+section.dark .poster-q li { margin-bottom: 14px; }
+section.dark .poster-q li::marker { color: var(--orange); }
+.unc-card.big { padding: 20px 24px; } .unc-card.big h4 { font-size: 32px; margin-bottom: 10px; } .unc-card.big p { font-size: 25px; line-height: 1.35; }
