@@ -116,3 +116,12 @@ section.dark .poster-q { margin-top: 40px; font-size: 32px; line-height: 1.35; c
 section.dark .poster-q li { margin-bottom: 14px; }
 section.dark .poster-q li::marker { color: var(--orange); }
 .unc-card.big { padding: 20px 24px; } .unc-card.big h4 { font-size: 32px; margin-bottom: 10px; } .unc-card.big p { font-size: 25px; line-height: 1.35; }
+.one { font-size: 36px; line-height: 1.35; }
+.bar-row.big { grid-template-columns: 330px 1fr; margin-bottom: 30px; }
+.bar-row.big .bar-label { font-size: 34px; } .bar-row.big .bar-label small { font-size: 23px; }
+.bar-row.big .bar { height: 72px; } .bar-row.big .bar-track { font-size: 32px; }
+.findings.big .fd { grid-template-columns: 58px 1fr; }
+.findings.big .fd .n { width: 54px; height: 54px; font-size: 25px; }
+.findings.big .fd b { font-size: 34px; } .findings.big .fd span { font-size: 28px; }
+.fd b .hf, .fd b .lfhf { display: inline; font-size: inherit; margin: 0; } .fd b .hf { color: var(--hf); } .fd b .lfhf { color: var(--lfhf); }
+.so.big { font-size: 32px; padding: 24px 28px; }

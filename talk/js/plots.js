@@ -784,11 +784,11 @@
     return p;
   }
 
-  /* Slide 2: atoms -> model -> energy; forces = -dE/dx; MD. */
-  FIGS.pes = {
-    w: 1460, h: 430,
+  /* Atoms -> model -> energy. */
+  FIGS.pes_model = {
+    w: 720, h: 300,
     build(svg) {
-      const g = svg.append("g"), arr = arrowDefs(svg, "#444");
+      const g = svg.append("g").attr("transform", "translate(0,-60)"), arr = arrowDefs(svg, "#444");
       const m = mol(g, "ethanol", 130, 200, 62).attr("opacity", 0);
       const lab1 = text(g, 130, 352, "atoms: species + positions", { anchor: "middle", size: 23, color: MUTED }).attr("opacity", 0);
       const a1 = g.append("line").attr("x1", 265).attr("x2", 265).attr("y1", 200).attr("y2", 200).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr);
@@ -798,19 +798,30 @@
       text(box, 435, 228, "(MACE)", { anchor: "middle", size: 22, color: MUTED });
       const a2 = g.append("line").attr("x1", 545).attr("x2", 545).attr("y1", 200).attr("y2", 200).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr);
       const eLab = g.append("g").attr("opacity", 0);
-      text(eLab, 640, 214, "E", { anchor: "middle", size: 64, weight: 800, color: "#13897d" });
-      text(eLab, 640, 262, "energy", { anchor: "middle", size: 23, color: MUTED });
+      text(eLab, 650, 214, "E", { anchor: "middle", size: 64, weight: 800, color: "#13897d" });
+      text(eLab, 650, 262, "energy", { anchor: "middle", size: 23, color: MUTED });
+      return [(anim) => {
+        tr(m, anim, 500, 200).attr("opacity", 1); tr(lab1, anim, 500, 400).attr("opacity", 1);
+        tr(a1, anim, 500, 700).attr("x2", 322);
+        tr(box, anim, 500, 1000).attr("opacity", 1);
+        tr(a2, anim, 500, 1400).attr("x2", 600);
+        tr(eLab, anim, 500, 1800).attr("opacity", 1);
+      }];
+    },
+  };
 
-      const L = landscape(svg, 790, 1430, 40, 370, [-0.6, 4.2]);
-      L.g.attr("opacity", 0);
-      const curve = L.plot.append("path").attr("d", L.path(E_REF)).attr("fill", "none").attr("stroke", INK).attr("stroke-width", 3.4);
+  /* Energy landscape, force = -dE/dx, molecular dynamics. */
+  FIGS.pes_md = {
+    w: 760, h: 470,
+    build(svg) {
+      const L = landscape(svg, 80, 720, 60, 400, [-0.6, 4.2]);
+      L.plot.append("path").attr("d", L.path(E_REF)).attr("fill", "none").attr("stroke", INK).attr("stroke-width", 3.4);
       const dE = (x) => 3.6 * x * (x * x - 1) - 0.25;
       const ball = L.g.append("circle").attr("r", 15).attr("fill", "#2f6fc0").attr("stroke", "white").attr("stroke-width", 2).attr("opacity", 0);
       const arrF = arrowDefs(svg, "#e05a2b");
       const force = L.g.append("line").attr("stroke", "#e05a2b").attr("stroke-width", 5).attr("marker-end", arrF).attr("opacity", 0);
-      const fLab = text(L.g, 0, 0, "F = −dE/dx", { size: 26, weight: 700, color: "#e05a2b", anchor: "middle" }).attr("opacity", 0);
+      const fLab = text(L.g, 0, 0, "force", { size: 26, weight: 700, color: "#e05a2b", anchor: "middle" }).attr("opacity", 0);
       const trail = L.g.append("path").attr("fill", "none").attr("stroke", "#2f6fc0").attr("stroke-width", 3).attr("stroke-dasharray", "3,6").attr("opacity", 0.8);
-      const mdLab = text(L.g, 1110, 30, "molecular dynamics: follow the forces, step by step", { anchor: "middle", size: 23, color: "#2f6fc0", weight: 600 }).attr("opacity", 0);
       const place = (x) => {
         const cx = L.X(x), cy = L.Y(E_REF(x)) - 17, f = Math.max(-7, Math.min(7, -dE(x))) * 13;
         ball.attr("cx", cx).attr("cy", cy);
@@ -819,22 +830,9 @@
       };
       const X0 = -1.3, C = -0.84, A = 0.46;
       return [
-        (anim) => {
-          tr(m, anim, 500, 200).attr("opacity", 1); tr(lab1, anim, 500, 400).attr("opacity", 1);
-          tr(a1, anim, 500, 700).attr("x2", 322);
-          tr(box, anim, 500, 1000).attr("opacity", 1);
-          tr(a2, anim, 500, 1400).attr("x2", 590);
-          tr(eLab, anim, 500, 1800).attr("opacity", 1);
-        },
-        (anim) => {
-          tr(L.g, anim, 600).attr("opacity", 1);
-          place(X0);
-          tr(ball, anim, 400, 600).attr("opacity", 1);
-          tr(fLab, anim, 400, 900).attr("opacity", 1);
-        },
+        (anim) => { place(X0); tr(ball, anim, 400, 300).attr("opacity", 1); tr(fLab, anim, 400, 600).attr("opacity", 1); },
         (anim) => {
           tr(fLab, anim, 300).attr("opacity", 0);
-          tr(mdLab, anim, 500).attr("opacity", 1);
           const pts = [];
           const at = (t) => C - A * Math.cos(2 * Math.PI * 2 * t);
           const drawTrail = () => trail.attr("d", d3.line().x((x) => L.X(x)).y((x) => L.Y(E_REF(x)) - 17)(pts));
@@ -916,25 +914,29 @@
     },
   };
 
-  /* Slide 6: system shift (new molecules) and energy shift (higher-energy shapes). */
-  FIGS.shifts = {
-    w: 1460, h: 470,
+  /* System shift: molecules never seen in training. */
+  FIGS.shift_system = {
+    w: 680, h: 360,
     build(svg) {
-      const gl = svg.append("g"), gr = svg.append("g").attr("opacity", 0);
-      title(gl, 20, 40, null, "System shift", 30);
-      text(gl, 20, 78, "molecules never seen in training", { size: 23, color: MUTED });
+      const gl = svg.append("g").attr("transform", "translate(0,-100)");
       const train = [["ethanol", 110, 190], ["formaldehyde", 290, 190], ["methylamine", 110, 350], ["water", 290, 350]];
       const tg = train.map(([n, x, y]) => mol(gl, n, x, y, 46).attr("opacity", 0));
-      text(gl, 200, 450, "training", { size: 23, anchor: "middle", weight: 700, color: "#13897d" });
+      text(gl, 200, 450, "training", { size: 24, anchor: "middle", weight: 700, color: "#13897d" });
       gl.append("rect").attr("x", 20).attr("y", 112).attr("width", 360).attr("height", 305).attr("rx", 18).attr("fill", "none").attr("stroke", "#13897d").attr("stroke-width", 2.4);
       const test = gl.append("g").attr("opacity", 0);
       test.append("rect").attr("x", 430).attr("y", 112).attr("width", 230).attr("height", 305).attr("rx", 18).attr("fill", "none").attr("stroke", "#e05a2b").attr("stroke-width", 2.4).attr("stroke-dasharray", "8,6");
       mol(test, "formamide", 545, 190, 46); mol(test, "hcn", 545, 350, 46);
-      text(test, 545, 450, "test: new", { size: 23, anchor: "middle", weight: 700, color: "#e05a2b" });
+      text(test, 545, 450, "test: new molecules", { size: 24, anchor: "middle", weight: 700, color: "#e05a2b" });
+      return [(anim) => { tg.forEach((t, i) => tr(t, anim, 400, 200 + i * 150).attr("opacity", 1)); tr(test, anim, 500, 1000).attr("opacity", 1); }];
+    },
+  };
 
+  /* Energy shift: known molecules, higher-energy shapes. */
+  FIGS.shift_energy = {
+    w: 680, h: 360,
+    build(svg) {
+      const gr = svg.append("g").attr("transform", "translate(-780,-90)");
       const x0 = 800, x1 = 1440, top = 110, base = 410;
-      title(gr, x0 - 20, 40, null, "Energy shift", 30);
-      text(gr, x0 - 20, 78, "known molecules, higher-energy shapes", { size: 23, color: MUTED });
       const X = d3.scaleLinear().domain([-1.6, 1.6]).range([x0 + 20, x1 - 20]), Y = d3.scaleLinear().domain([0, 2.7]).range([base, top]);
       const f = (x) => x * x, cut = 1.0;
       gr.append("rect").attr("x", x0).attr("width", x1 - x0).attr("y", Y(2.7)).attr("height", Y(cut) - Y(2.7)).attr("fill", "#e05a2b").attr("opacity", 0.07);
@@ -947,16 +949,23 @@
       const pts = d3.range(-1.55, 1.56, 0.1).map((x) => [x, f(x)]);
       const dots = pts.map(([x, y]) => gr.append("circle").attr("cx", X(x)).attr("cy", Y(y)).attr("r", 0)
         .attr("fill", y <= cut ? "#13897d" : "#e05a2b").attr("stroke", "white").attr("stroke-width", 1.3));
-      text(gr, X(0), Y(cut) + 30, "training: low-energy shapes", { size: 21, anchor: "middle", color: "#13897d", weight: 700 });
-      text(gr, X(0), Y(2.45), "test: higher-energy shapes", { size: 21, anchor: "middle", color: "#e05a2b", weight: 700 });
+      text(gr, X(0), Y(cut) + 30, "training: low-energy shapes", { size: 22, anchor: "middle", color: "#13897d", weight: 700 });
+      const hi = gr.append("g").attr("opacity", 0);
+      text(hi, X(0), Y(2.45), "test: higher-energy shapes", { size: 22, anchor: "middle", color: "#e05a2b", weight: 700 });
       mol(gr, "formaldehyde", X(0), Y(0.42), 30);
-      mol(gr, "formaldehyde", X(0), Y(1.75), 30, [[0, 0], [0.55, 0], [-0.1, 0.45], [-0.25, -0.1]]);
-      return [
-        (anim) => { tg.forEach((t, i) => tr(t, anim, 400, 200 + i * 150).attr("opacity", 1)); tr(test, anim, 500, 1000).attr("opacity", 1); },
-        (anim) => { tr(gr, anim, 500).attr("opacity", 1); dots.forEach((d, i) => tr(d, anim, 300, 400 + i * 40).attr("r", 7)); },
-      ];
+      mol(hi, "formaldehyde", X(0), Y(1.75), 30, [[0, 0], [0.55, 0], [-0.1, 0.45], [-0.25, -0.1]]);
+      return [(anim) => {
+        dots.forEach((d, i) => { const low = pts[i][1] <= cut; tr(d, anim, 300, (low ? 200 : 1300) + i * 30).attr("r", 7); });
+        tr(hi, anim, 500, 1500).attr("opacity", 1);
+      }];
     },
   };
+
+  /* Ensemble and error-band figures split over two slides each. */
+  FIGS.ensemble_eu = { w: 920, h: 470, build(svg) { const s = FIGS.ensemble.build(svg); return [s[0], s[1]]; } };
+  FIGS.ensemble_au = { w: 920, h: 470, build(svg) { const s = FIGS.ensemble.build(svg); return [(a) => { s[0](false); s[1](false); }, s[2], s[3]]; } };
+  FIGS.wish_band = { w: 960, h: 600, build(svg) { const s = FIGS.wish.build(svg); return [s[0]]; } };
+  FIGS.wish_cal = { w: 960, h: 600, build(svg) { const s = FIGS.wish.build(svg); return [(a) => s[0](false), s[1]]; } };
 
   /* Paper Fig. 2 without the EU-focus step (teaser in the 10-minute talk). */
   FIGS.final_short = {
