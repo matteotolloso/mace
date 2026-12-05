@@ -1,6 +1,6 @@
 # Agent guide: RPS @ NeurIPS 2026 oral talk
 
-Self-contained folder for the 20-minute oral of *Multi-Fidelity Transfer Learning Reshapes
+Self-contained folder for the 10-minute talk (since 2026-12-05; it was a 20-minute oral) of *Multi-Fidelity Transfer Learning Reshapes
 Uncertainty Quantification in Atomistic Models* (Tolloso, Bacciu, Bonati) at the Representations
 for the Physical Sciences (RPS) workshop, NeurIPS 2026. The talk follows the full (ICLR 2027
 submission) paper's Figs. 2–6, so "paper" below and the `iclr27` paths refer to that paper. Everything needed to present,
@@ -11,7 +11,11 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 13 main slides + 7 backup, timed to 20:00.
+- reveal.js deck (`index.html`), 1600 x 900, 11 main slides timed to 10:00, then a "More results"
+  section (the former 20-minute result slides, untimed) and 6 backup slides.
+- Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
+  Concepts are introduced one per slide so experts get curious and newcomers can follow; only two
+  results are shown (teasers); the rest is for the poster, spare time or questions.
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
@@ -134,6 +138,11 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `decomposition` | Fig. 4 (3 x 2, paper layout) | 900 x 760 | 0 pretraining sweep · 1 fine-tuning sweep · 2 focus a,b · 3 c,e · 4 d,f · 5 d,f AU · 6 d,f EU · 7 all |
 | `hfstage` | Fig. 5 | 900 x 700 | 0 ranking row sweep · 1 calibration row sweep |
 | `acquisition` | Fig. 6 | 900 x 620 | 0 HF-only gains · 1 LF→HF gains · 2 histograms + legend |
+| `pes` | schematic | 1460 x 430 | 0 molecule → model → E · 1 landscape + force arrow · 2 MD oscillation |
+| `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
+| `wish` | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
+| `shifts` | schematic | 1460 x 470 | 0 system shift (training vs new molecules) · 1 energy shift (low vs high energy) |
+| `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
 | `mechanism` | schematic | 860 x 620 | 0 train error + AU · 1 unseen error · 2 gap "error bars too small" |
@@ -146,25 +155,29 @@ calibration panels; RMSE and ENCE on log axes; plot fonts 19–21 px in a 900-un
 
 ### Slide catalogue (`index.html`)
 
+Main slides (timed, sum 600 s):
+
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
-| 1 | Title (dark) | 20 | — |
-| 2 | Why uncertainty, and why multi-fidelity? | 85 | bars animate on entry; click: open question |
-| 3 | Uncertainty has two jobs | 95 | `metrics`; click 1: ENCE |
-| 4 | MACE models that predict their own error bars | 150 | `ensemble`; clicks 1 EU card, 2 AU card, 3 TU equation |
-| 5 | Experimental setup | 90 | cards + RQ boxes, no clicks |
-| 6 | RQ1 Pretraining improves ranking, not always calibration | 130 | `final`; clicks 1–3 findings 2–4 + steps, 4 So |
-| 7 | RQ2 Energy shift decouples ranking from calibration | 120 | `rankcal`; clicks 1–3 findings + steps, 4 finding 4, 5 So |
-| 8 | RQ3 Calibration is lost during high-fidelity training | 140 | `decomposition`; click 1 fine-tuning, 2–6 findings 1–5 + focus, 7 So |
-| 9 | RQ3 Pretraining speeds up both gain and loss | 110 | `hfstage`; clicks 1–2 findings, 3 calibration sweep + finding 3, 4 finding 4, 5 In practice |
-| 10 | Why do the error bars shrink? | 60 | `mechanism`; clicks 1–2 findings + steps, 3 So |
-| 11 | RQ4 Pretrained uncertainty is a better acquisition function | 110 | `acquisition`; click 1 LF→HF + finding 1, 2–3 findings, 4 histograms + finding 4, 5 So |
-| 12 | Take-home messages | 75 | entry animation only |
-| 13 | Thanks (dark, QR) | 15 | — |
-| B | Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID, training curves, limitations | — | static PNGs |
+| 1 | Title (dark) | 15 | — |
+| 2 | Atoms in, energy out | 60 | `pes`; clicks 1 forces, 2 MD |
+| 3 | When the model is wrong, the simulation goes wrong | 45 | `failure`; clicks 1 model curve, 2 trajectory into spurious minimum |
+| 4 | We want the model to know when it is wrong | 60 | `wish`; click 1 calibration (error bar vs error), 2 Use box |
+| 5 | Two ways of not knowing (AU/EU) | 75 | `ensemble`; clicks 1 EU card, 2 AU card, 3 TU box |
+| 6 | Two ways of being somewhere new (shifts) | 60 | `shifts`; click 1 energy shift |
+| 7 | Accurate labels are expensive (fidelities, recipe) | 60 | bars on entry; click 1 recipe card |
+| 8 | What does it do to the uncertainty? | 30 | clicks 1 question, 2 chips + setup line |
+| 9 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (Fig. 2 without EU focus); clicks 1 AUSE, 2 ENCE, 3 So |
+| 10 | Teaser: calibration is lost while training on accurate labels | 75 | `hfstage` (Fig. 5); clicks 1 calibration sweep, 2 AU, 3 poster pointer |
+| 11 | More at the poster (dark, QR) | 45 | — |
 
-Main-slide `data-timing` must keep summing to 1200; speaker notes carry `[m:ss → m:ss]`
-cumulative cues that must match the timings.
+Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
+decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
+`data-timing`), then Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID,
+training curves, scope.
+
+Main-slide `data-timing` must keep summing to 600; speaker notes of the main slides carry
+`[m:ss → m:ss]` cumulative cues that must match the timings.
 
 ## Style rules
 

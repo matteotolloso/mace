@@ -1,8 +1,13 @@
 # RPS @ NeurIPS 2026 oral: slides
 
 Talk for *Multi-Fidelity Transfer Learning Reshapes Uncertainty Quantification in Atomistic Models*,
-oral at the Representations for the Physical Sciences (RPS) workshop, NeurIPS 2026 (20 minutes):
-13 slides + 7 backup slides. The result slides redraw the paper's Figs. 2–6,
+talk at the Representations for the Physical Sciences (RPS) workshop, NeurIPS 2026 (10 minutes).
+Aim: catch attention and send people to the poster. 11 main slides build the concepts one at a
+time (atoms → energy → forces/MD; a wrong model breaks the simulation; ranking vs calibration;
+aleatoric vs epistemic; system vs energy shift; two fidelities and pretrain → fine-tune; the
+question), then two teaser results (paper Figs. 2 and 5) and a poster slide. After them, a
+"More results" section keeps the former 20-minute result slides (Figs. 2–6, mechanism,
+take-home) for spare time or questions, then 6 backup slides. The result slides redraw the paper's figures,
 animated, from the same numbers. Their structure follows the PhD-review deck: the title states
 the finding, the RQ is asked in plain words, numbered findings (teal = good news, orange =
 caveat) appear one per click next to the figure, and a "So:" box closes the slide. Each click
@@ -17,7 +22,7 @@ the folder works offline and can be copied as a whole.
 | Key | Action |
 |---|---|
 | → / Space / clicker | next step (plot animation or text), then next slide |
-| `S` | speaker view: notes, next slide, timer and pacing (20:00 over the main slides) |
+| `S` | speaker view: notes, next slide, timer and pacing (10:00 over the 11 main slides) |
 | `R` | replay the plot animation of the current slide |
 | `F` / `B` / `Esc` | full screen / black screen / overview |
 
@@ -31,7 +36,7 @@ static fallback: every slide in its final state.
 |---|---|
 | `CLAUDE.md` (`AGENTS.md` points to it) | full build and maintenance guide for agents and humans |
 | `index.html` | the slides: text, speaker notes, timings (edit directly; no build step) |
-| `js/plots.js` | D3 drawing and animation of the paper figures and the three schematics |
+| `js/plots.js` | D3 drawing and animation of the paper figures and the schematics (illustrations) |
 | `css/theme.css` | layout and typography |
 | `data/paper_figures.{json,js}` | every value plotted on the result slides |
 | `assets/` | crops of the paper's Fig. 1 (`make_assets.py`), QR code, appendix figures for the backup slides |
@@ -53,7 +58,7 @@ numbers") match to all printed digits; the numbers quoted in slide text and note
 from that table.
 
 Differences from the paper figures are layout only (sizes, fonts, legend position); panels
-and their arrangement are the paper's. The ranking/calibration,
+and their arrangement are the paper's. The energy-landscape, failure, error-bar, shift, ranking/calibration,
 ensemble and mechanism plots are schematics with synthetic numbers and say so on the slide.
 The ensemble formula uses 1/M (as the code); the paper's Fig. 1 artwork shows 1/(M−1) and
 its equation part is not used.
