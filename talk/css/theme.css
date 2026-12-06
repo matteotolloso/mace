@@ -125,3 +125,6 @@ section.dark .poster-q li::marker { color: var(--orange); }
 .findings.big .fd b { font-size: 34px; } .findings.big .fd span { font-size: 28px; }
 .fd b .hf, .fd b .lfhf { display: inline; font-size: inherit; margin: 0; } .fd b .hf { color: var(--hf); } .fd b .lfhf { color: var(--lfhf); }
 .so.big { font-size: 32px; padding: 24px 28px; }
+.fd b .au, .fd b .eu { display: inline; font-size: inherit; margin: 0; } .fd b .au { color: var(--au); } .fd b .eu { color: var(--eu); }
+section.dark h1 .hl-mf { color: #7fd3c6; } section.dark h1 .hl-uq { color: #f08a5d; }
+.eq-int { font-size: 26px; color: var(--muted); text-align: center; margin: 2px 0 0 0; }
