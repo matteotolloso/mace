@@ -1125,7 +1125,8 @@
     },
   };
 
-  /* Slide 9: a 1-D toy. A gap in the data (models disagree: EU) and a hard region (wide error bars: AU). */
+  /* Slide 9: a 1-D toy with the classical definitions. A gap in the data (lack of knowledge: EU) and a
+     noisy region (inherent randomness: AU). One prediction, no ensemble yet (introduced on slide 10). */
   FIGS.sources = {
     w: 960, h: 560,
     build(svg) {
@@ -1149,25 +1150,22 @@
         .attr("d", d3.area().x((x) => X(x)).y0((x) => Y(d3.min(amp, (_, k) => member(k)(x)) - 0.03)).y1((x) => Y(d3.max(amp, (_, k) => member(k)(x)) + 0.03)));
       const auBand = g.append("path").datum(xs).attr("fill", SCOL.AU).attr("opacity", 0)
         .attr("d", d3.area().x((x) => X(x)).y0((x) => Y(mean(x) - 2.2 * noise(x))).y1((x) => Y(mean(x) + 2.2 * noise(x))));
-      const lines = amp.map((_, k) => {
-        const p = g.append("path").datum(xs).attr("d", d3.line().x((x) => X(x)).y((x) => Y(member(k)(x)))).attr("fill", "none")
-          .attr("stroke", "#4e6470").attr("stroke-width", 2.6).attr("opacity", 0.85);
-        const len = p.node().getTotalLength();
-        return p.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len);
-      });
+      const pred = g.append("path").datum(xs).attr("d", d3.line().x((x) => X(x)).y((x) => Y(mean(x)))).attr("fill", "none")
+        .attr("stroke", "#1f2d33").attr("stroke-width", 3.4);
+      const plen = pred.node().getTotalLength();
+      pred.attr("stroke-dasharray", `${plen} ${plen}`).attr("stroke-dashoffset", plen);
       const dots = pts.map(([x, y]) => g.append("circle").attr("cx", X(x)).attr("cy", Y(y)).attr("r", 0).attr("fill", "#1f2d33").attr("stroke", "white").attr("stroke-width", 1.3));
       const eu = g.append("g").attr("opacity", 0), au = g.append("g").attr("opacity", 0);
-      halo(text(eu, X(5), Y(2.25), "no data here:", { size: 24, anchor: "middle", color: "#a85d0c" }));
-      halo(text(eu, X(5), Y(1.75), "models disagree", { size: 27, weight: 800, anchor: "middle", color: "#a85d0c" }));
-      halo(text(au, X(8.1), Y(2.45), "data, but hard:", { size: 24, anchor: "middle", color: "#1f4f8f" }));
-      halo(text(au, X(8.1), Y(1.95), "wide error bars", { size: 27, weight: 800, anchor: "middle", color: "#1f4f8f" }));
+      halo(text(eu, X(4.6), Y(2.25), "no data here:", { size: 24, anchor: "middle", color: "#a85d0c" }));
+      halo(text(eu, X(4.6), Y(1.75), "lack of knowledge", { size: 27, weight: 800, anchor: "middle", color: "#a85d0c" }));
+      halo(text(au, X(8.4), Y(2.45), "noisy data:", { size: 24, anchor: "middle", color: "#1f4f8f" }));
+      halo(text(au, X(8.4), Y(1.95), "inherent randomness", { size: 27, weight: 800, anchor: "middle", color: "#1f4f8f" }));
       return [
-        (anim) => dots.forEach((d, i) => tr(d, anim, 400, 200 + i * 35, d3.easeBackOut).attr("r", 6.5)),
         (anim) => {
-          lines.forEach((l, k) => tr(l, anim, 1400, k * 150, d3.easeCubicInOut).attr("stroke-dashoffset", 0));
-          tr(euBand, anim, 700, 1300).attr("opacity", 0.22);
-          tr(eu, anim, 500, 1600).attr("opacity", 1);
+          dots.forEach((d, i) => tr(d, anim, 400, 200 + i * 35, d3.easeBackOut).attr("r", 6.5));
+          tr(pred, anim, 1400, 1500, d3.easeCubicInOut).attr("stroke-dashoffset", 0);
         },
+        (anim) => { tr(euBand, anim, 800).attr("opacity", 0.24); tr(eu, anim, 500, 400).attr("opacity", 1); },
         (anim) => { tr(auBand, anim, 800).attr("opacity", 0.18); tr(au, anim, 500, 400).attr("opacity", 1); },
       ];
     },
@@ -1185,7 +1183,17 @@
   };
 
   /* Variants of the ensemble and error-band figures. */
-  FIGS.ensemble_dec = { w: 920, h: 470, build(svg) { const s = FIGS.ensemble.build(svg); return [s[0], s[2], s[1], s[3]]; } };
+  /* Slide 10: hidden until "Practice" (click 1: members + AU), then EU, then TU. */
+  FIGS.ensemble_dec = {
+    w: 920, h: 470,
+    build(svg) {
+      const g = svg.append("g").attr("opacity", 0), s = FIGS.ensemble.build(g);
+      return [() => {}, (anim) => {
+        tr(g, anim, 300).attr("opacity", 1); s[0](anim);
+        if (anim) setTimeout(() => s[2](true), 1500); else s[2](false);
+      }, s[1], s[3]];
+    },
+  };
   FIGS.wish_band = { w: 960, h: 600, build(svg) { const s = FIGS.wish.build(svg); return [s[0]]; } };
 
   /* Paper Fig. 2 without the EU-focus step (teaser in the 10-minute talk). */

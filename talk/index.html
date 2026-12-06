@@ -153,20 +153,20 @@
 <!-- ============================================================ 9 Two sources -->
 <section data-timing="40">
   <h2>Two reasons to be uncertain</h2>
-  <p class="sub">Missing data, or a hard problem</p>
+  <p class="sub">The classical definitions</p>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="sources"></div>
     <div class="findings big" style="margin-top: 60px; gap: 40px">
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: missing data</b><span>models trained on the same data disagree where there is none; shrinks with more data</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: hard configurations</b><span>uncertain even with data; more data does not remove it</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>no data to learn from; reducible: shrinks with more data</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: inherent randomness</b><span>noise in the data; irreducible: more data does not remove it</span></div></div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
-  <div class="foot">Illustration. Classically, aleatoric = label noise; our quantum-chemistry labels are exact, so here it means how hard a configuration is.</div>
-  <aside class="notes">[4:15 → 4:55] Where does an error bar come from? Two reasons. (click) Several models trained on the same
-    data agree where there is data and disagree in the gap: epistemic uncertainty, from missing data; more data removes it.
-    (click) On the right there is data, but it is hard to predict: aleatoric uncertainty. Classically it is noise; our labels
-    have none, so here it means how hard a configuration is.</aside>
+  <div class="foot">Illustration. Our quantum-chemistry labels have no noise: what "aleatoric" means for us comes on the next slide.</div>
+  <aside class="notes">[4:15 → 4:55] Where does uncertainty come from? Classically, two sources. (click) Epistemic: lack of
+    knowledge. Here there is no data, so the model cannot know; with more data it shrinks. (click) Aleatoric: inherent
+    randomness. Here the data themselves are noisy, and no amount of data removes that. Our labels actually have no noise;
+    we will see in a moment what aleatoric means for us.</aside>
 </section>
 
 <!-- ============================================================ 10 Decomposition -->

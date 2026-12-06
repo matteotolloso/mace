@@ -20,7 +20,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Intro revised 2026-12-06 (user): no dataset sizes in the main slides (technical detail for the
   poster); fidelities as "the model learns from simulations, low or high fidelity"; ranking and
   calibration first as the ideal (error bar = error), ranking as "often a good start" (sorting by error bar sorts the errors); AU/EU first
-  as an intuitive 1-D toy, then the variance decomposition (theory + ensemble practice); both shifts on
+  with their classical definitions in a 1-D toy (no ensemble before slide 10), then the variance decomposition (theory + ensemble practice); both shifts on
   one slide; the motivating acquisition questions ("what we asked when starting this work") before
   the results.
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
@@ -151,10 +151,10 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
 | `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
 | `jobs` | schematic | 960 x 600 | 0 seven predictions, error bar = error (ideal) · 1 error bars shrink to 0.38x (too small) but keep the order; sorted by error bar, errors sorted too |
-| `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a hard (scattered) region · 1 five models + EU band · 2 AU band |
+| `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a noisy region + one prediction · 1 EU band "lack of knowledge" · 2 AU band "inherent randomness" (no ensemble yet) |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
-| `ensemble_dec` | schematic | 920 x 470 | `ensemble` in decomposition order: 0 members · 1 AU · 2 EU · 3 TU |
+| `ensemble_dec` | schematic | 920 x 470 | `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -180,7 +180,7 @@ Main slides (timed, sum 600 s):
 | 6 | When the model is wrong, it fails silently | 30 | `failure`; clicks 1 model, 2 trajectory |
 | 7 | We want the model to predict its own error | 30 | `wish_band`; click 1 "Then" box |
 | 8 | Ideally, the model knows its exact error (calibration; ranking is a good start) | 50 | `jobs`; click 1 ranking |
-| 9 | Two reasons to be uncertain (EU, AU) | 40 | `sources`; clicks 1 EU, 2 AU |
+| 9 | Two reasons to be uncertain: classical definitions (EU, AU) | 40 | `sources`; clicks 1 EU, 2 AU |
 | 10 | Total uncertainty = aleatoric + epistemic | 45 | formulas + `ensemble_dec`; clicks 1 practice + AU, 2 EU, 3 TU |
 | 11 | Far from the data: two kinds of shift | 45 | `shifts`; click 1 energy shift |
 | 12 | What we asked when starting this work | 40 | acquisition questions; click 1 "First: what does pretraining do…" + chips |
