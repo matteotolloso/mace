@@ -1069,15 +1069,15 @@
     },
   };
 
-  /* Slide 8: seven predictions, their actual error and their error bar. Sorting by the error bar
-     also sorts the errors (ranking); then the error bars grow to the size of the errors (calibration). */
+  /* Slide 8: seven predictions, their actual error and their error bar. Ideal: error bar = error.
+     Then the error bars become too small but keep the order: sorting by them still sorts the errors. */
   FIGS.jobs = {
     w: 960, h: 600,
     build(svg) {
       const names = ["ethanol", "formaldehyde", "methylamine", "water", "hcn", "formamide", "acetaldehyde"];
-      const err = [2.6, 0.6, 1.9, 3.4, 1.1, 0.35, 2.2];
-      const wig = [1.06, 0.93, 1.0, 1.04, 0.95, 1.1, 0.97];
-      const small = err.map((e, i) => 0.38 * e * wig[i]), cal = err.map((e, i) => e * wig[i]);
+      const err = [1.9, 0.6, 2.6, 1.1, 0.35, 2.2, 3.4];
+      const wig = [1.0, 0.93, 1.06, 0.95, 1.1, 0.97, 1.04];
+      const small = err.map((e, i) => 0.38 * e * wig[i]);
       const base = 440, Y = d3.scaleLinear().domain([0, 3.9]).range([base, 80]), cxs = d3.range(7).map((k) => 160 + k * 115);
       const order = d3.range(7).sort((a, b) => small[a] - small[b]), slot = [];
       order.forEach((i, k) => { slot[i] = k; });
@@ -1095,10 +1095,10 @@
       });
       const setU = (sel, v, anim, delay) => tr(sel, anim, 700, delay).attr("y", Y(v)).attr("height", base - Y(v));
       const l1 = g.append("g").attr("opacity", 0), l2 = g.append("g").attr("opacity", 0), tooSmall = g.append("g").attr("opacity", 0);
-      text(l1, 100, 120, "✓ Ranking: sorted by error bar,", { size: 25, weight: 700, color: "#13897d" });
-      text(l1, 136, 152, "the errors come out sorted too", { size: 23, color: MUTED });
-      text(l2, 100, 200, "✓ Calibration: error bar as large", { size: 25, weight: 700, color: "#13897d" });
-      text(l2, 136, 232, "as the error", { size: 23, color: MUTED });
+      text(l1, 100, 116, "Ideal: error bar = error", { size: 26, weight: 700, color: "#13897d" });
+      text(l1, 100, 148, "the model knows exactly how wrong it is", { size: 23, color: MUTED });
+      text(l2, 100, 116, "Often a good start: the right order", { size: 26, weight: 700, color: "#13897d" });
+      text(l2, 100, 148, "sorted by error bar, the errors come out sorted too", { size: 23, color: MUTED });
       const kt = order[6], xt = cxs[6];
       const arrS = arrowDefs(svg, "#c0443d");
       tooSmall.append("line").attr("x1", xt + 44).attr("x2", xt + 44).attr("y1", Y(err[kt]) + 4).attr("y2", Y(small[kt]) - 4)
@@ -1108,16 +1108,18 @@
         (anim) => {
           cols.forEach((o, i) => {
             tr(o.mg, anim, 400, 100 + i * 60).attr("opacity", 1);
-            setU(o.eb, err[i], anim, 300 + i * 60); setU(o.ub, small[i], anim, 900 + i * 60);
-            tr(o.c, anim, 900, 2300, d3.easeCubicInOut).attr("transform", `translate(${cxs[slot[i]]},0)`);
+            setU(o.eb, err[i], anim, 300 + i * 60); setU(o.ub, err[i], anim, 900 + i * 60);
           });
-          tr(l1, anim, 500, 3300).attr("opacity", 1);
-          tr(tooSmall, anim, 500, 4000).attr("opacity", 1);
+          tr(l1, anim, 500, 1700).attr("opacity", 1);
         },
         (anim) => {
-          tr(tooSmall, anim, 300).attr("opacity", 0);
-          cols.forEach((o, i) => setU(o.ub, cal[i], anim, 200 + slot[i] * 80));
-          tr(l2, anim, 500, 1100).attr("opacity", 1);
+          tr(l1, anim, 300).attr("opacity", 0);
+          cols.forEach((o, i) => {
+            setU(o.ub, small[i], anim, 200);
+            tr(o.c, anim, 900, 1300, d3.easeCubicInOut).attr("transform", `translate(${cxs[slot[i]]},0)`);
+          });
+          tr(tooSmall, anim, 500, 2400).attr("opacity", 1);
+          tr(l2, anim, 500, 2600).attr("opacity", 1);
         },
       ];
     },

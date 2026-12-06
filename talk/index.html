@@ -129,23 +129,25 @@
     far from it. (click) Then we can stop the simulation, or compute a new reference exactly where the model is unsure.</aside>
 </section>
 
-<!-- ============================================================ 8 Ranking / calibration -->
+<!-- ============================================================ 8 Ideal error bar / ranking -->
 <section data-timing="50">
-  <h2>A good error bar does two jobs</h2>
-  <p class="sub">Ranking and calibration</p>
+  <h2>Ideally, the model knows its exact error</h2>
+  <p class="sub">…but knowing which predictions are worst is already a good start</p>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="jobs"></div>
     <div class="findings big" style="margin-top: 70px; gap: 40px">
-      <div class="fd enter d2"><div class="n">1</div><div><b>Ranking: <i>which</i> predictions are wrong?</b><span>largest error bars on the largest errors · AUSE</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>Calibration: <i>by how much</i>?</b><span>error bar as large as the error · ENCE</span></div></div>
+      <div class="fd enter d2"><div class="n">1</div><div><b>Ideal: <i>by how much</i> is it wrong?</b><span>error bar as large as the error · calibration, ENCE</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>A good start: <i>which</i> predictions are wrong?</b><span>largest error bars on the largest errors, even if too small: enough to flag them · ranking, AUSE</span></div></div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration, not data. AUSE: area under the sparsification error; ENCE: expected normalized calibration error; lower is better for both.</div>
-  <aside class="notes">[3:25 → 4:15] Seven predictions: grey is the actual error, orange the error bar. First job, ranking:
-    sort the predictions by their error bar, and the errors come out sorted too. The model knows which predictions are wrong.
-    That's what AUSE scores. But here the error bars are far too small. (click) Second job, calibration: the error bar should
-    be as large as the error. That's ENCE. Keep the two apart: they will not behave the same.</aside>
+  <aside class="notes">[3:25 → 4:15] Seven predictions: grey is the actual error, orange the error bar. Ideally the error
+    bar is exactly the error: the model knows by how much it is wrong. That's calibration, scored by ENCE. (click) In
+    practice the size is often off; here the error bars are far too small. But they are still in the right order: sort the
+    predictions by error bar and the errors come out sorted too. That's ranking, scored by AUSE, and it is already a good
+    start: it tells us which predictions to distrust, or where to compute new data. Keep the two apart: they will not
+    behave the same.</aside>
 </section>
 
 <!-- ============================================================ 9 Two sources -->
