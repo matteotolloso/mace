@@ -11,12 +11,18 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 16 main slides timed to 10:00, then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 10:00, then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
   experts get curious and newcomers can follow; only two
   results are shown (teasers); the rest is for the poster, spare time or questions.
+- Intro revised 2026-12-06 (user): no dataset sizes in the main slides (technical detail for the
+  poster); fidelities as "the model learns from simulations, low or high fidelity"; ranking and
+  calibration shown intuitively (sort by error bar / error bar as large as the error); AU/EU first
+  as an intuitive 1-D toy, then the variance decomposition (theory + ensemble practice); both shifts on
+  one slide; the motivating acquisition questions ("what we asked when starting this work") before
+  the results.
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
@@ -105,7 +111,7 @@ Only these, all from the ledger table above; any new number needs a ledger sourc
 
 | Quote | Source line(s) in `iclr27_main_text_numbers.txt` |
 |---|---|
-| 50k DFT / 5k CC training configurations per split | paper Sec. 3 (data) |
+| 50k DFT / 5k CC training configurations per split (extra slide E5 only) | paper Sec. 3 (data) |
 | TU ENCE ID→OOD ≈4× (HF-only), ≈7× (LF→HF); plot labels ×3.7 / ×7.0 computed from `data/` | Energy-ID/OOD TU ENCE: 0.444→1.637, 0.427→2.969 |
 | AU ENCE ≈80 / 200 after 100 fine-tuning epochs vs ≈14 / 70 after 300 from scratch | HF-stage dynamics: 81.909, 207.071 vs 13.640, 72.040 |
 | AU ~100× worse (error bars far too small) | LF→HF fine-tuning AU ENCE, e.g. id 0.210→67.2, ood 3.4→207 (paper: "two orders of magnitude") |
@@ -139,12 +145,16 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `decomposition` | Fig. 4 (3 x 2, paper layout) | 900 x 760 | 0 pretraining sweep · 1 fine-tuning sweep · 2 focus a,b · 3 c,e · 4 d,f · 5 d,f AU · 6 d,f EU · 7 all |
 | `hfstage` | Fig. 5 | 900 x 700 | 0 ranking row sweep · 1 calibration row sweep |
 | `acquisition` | Fig. 6 | 900 x 620 | 0 HF-only gains · 1 LF→HF gains · 2 histograms + legend |
-| `pes_model` | schematic | 720 x 300 | 0 molecule → model → E |
-| `pes_md` | schematic | 760 x 470 | 0 landscape, ball, force arrow · 1 MD oscillation |
+| `pes_model` | schematic | 940 x 340 | 0 formaldehyde with (x_i, y_i) labels → model → E "energy of the specific configuration" |
+| `forces` | schematic | 760 x 520 | 0 same molecule, force arrows grow · 1 MD: two vibration modes with trails (periodic, ends where it started) |
+| `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data · 1 high-fidelity path |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
-| `wish` (`wish_band`, `wish_cal`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
+| `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
+| `jobs` | schematic | 960 x 600 | 0 seven predictions (error grey, error bar orange, 0.38x too small), sorted by error bar · 1 error bars grow to the errors |
+| `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a hard (scattered) region · 1 five models + EU band · 2 AU band |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
-| `ensemble_eu`, `ensemble_au` | schematic | 920 x 470 | `ensemble` split: members + EU / (members + EU), AU, TU |
+| `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
+| `ensemble_dec` | schematic | 920 x 470 | `ensemble` in decomposition order: 0 members · 1 AU · 2 EU · 3 TU |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -162,22 +172,21 @@ Main slides (timed, sum 600 s):
 
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
-| 1 | Title (dark) | 15 | — |
-| 2 | Atoms in, energy out | 30 | `pes_model`, no clicks |
-| 3 | Forces drive simulations | 30 | `pes_md`; click 1 MD |
-| 4 | Training labels come from quantum chemistry (LF/HF) | 40 | bars; click 1 "few accurate labels" |
-| 5 | Pretrain on cheap labels, fine-tune on accurate ones | 30 | training.png; HF-only vs LF→HF |
-| 6 | When the model is wrong, the simulation goes wrong | 40 | `failure`; clicks 1 model, 2 trajectory |
-| 7 | We want the model to know when it is wrong | 35 | `wish_band`; click 1 "Then" box |
-| 8 | Uncertainty has two jobs (ranking, calibration) | 40 | `wish_cal`; click 1 calibration |
-| 9 | Epistemic uncertainty: the models disagree | 40 | `ensemble_eu`; click 1 EU |
-| 10 | Aleatoric uncertainty: each model's own error bar | 40 | `ensemble_au`; clicks 1 AU, 2 TU |
-| 11 | Shift 1: molecules never seen | 30 | `shift_system` |
-| 12 | Shift 2: higher energies | 30 | `shift_energy` |
-| 13 | What does it do to the uncertainty? | 25 | clicks 1 question, 2 chips |
-| 14 | Teaser: pretraining improves ranking, not always calibration | 70 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
-| 15 | Teaser: calibration is lost while training on accurate labels | 70 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
-| 16 | More at the poster (dark, QR) | 35 | — |
+| 1 | Title (dark), "Multi-Fidelity" and "Uncertainty Quantification" highlighted | 15 | — |
+| 2 | Atomistic model | 30 | `pes_model`, no clicks |
+| 3 | Forces drive simulations (F = −∇E) | 30 | `forces`; click 1 MD |
+| 4 | The model learns from quantum-chemistry simulations (LF/HF) | 40 | `fidelity`; click 1 HF path |
+| 5 | The standard path: pretrain, then fine-tune | 30 | training.png; LF→HF vs HF-only |
+| 6 | When the model is wrong, it fails silently | 30 | `failure`; clicks 1 model, 2 trajectory |
+| 7 | We want the model to predict its own error | 30 | `wish_band`; click 1 "Then" box |
+| 8 | A good error bar does two jobs (ranking, calibration) | 50 | `jobs`; click 1 calibration |
+| 9 | Two reasons to be uncertain (EU, AU) | 40 | `sources`; clicks 1 EU, 2 AU |
+| 10 | Total uncertainty = aleatoric + epistemic | 45 | formulas + `ensemble_dec`; clicks 1 practice + AU, 2 EU, 3 TU |
+| 11 | Far from the data: two kinds of shift | 45 | `shifts`; click 1 energy shift |
+| 12 | What we asked when starting this work | 40 | acquisition questions; click 1 "First: what does pretraining do…" + chips |
+| 13 | Teaser: pretraining improves ranking, not always calibration | 70 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
+| 14 | Teaser: calibration is lost while training on accurate labels | 70 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
+| 15 | More at the poster (dark, QR) | 35 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no

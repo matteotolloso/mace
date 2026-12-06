@@ -2,10 +2,10 @@
 
 Talk for *Multi-Fidelity Transfer Learning Reshapes Uncertainty Quantification in Atomistic Models*,
 talk at the Representations for the Physical Sciences (RPS) workshop, NeurIPS 2026 (10 minutes).
-Aim: catch attention and send people to the poster. 16 main slides build the concepts one per
-slide (atoms → energy; forces/MD; two fidelities; pretrain → fine-tune; a wrong model breaks the
-simulation; error bars; ranking vs calibration; epistemic; aleatoric; system shift; energy shift;
-the question), then two teaser results (paper Figs. 2 and 5) and a poster slide. After them, a
+Aim: catch attention and send people to the poster. 15 main slides build the concepts one per
+slide (atomistic model; forces/MD; trained on low- or high-fidelity simulations; pretrain → fine-tune;
+silent failure; predict its own error; ranking vs calibration; two sources of uncertainty; variance
+decomposition; the two shifts; the questions we started from), then two teaser results (paper Figs. 2 and 5) and a poster slide. After them, a
 "More results" section keeps the former 20-minute result slides (Figs. 2–6, mechanism,
 take-home) for spare time or questions, then 6 backup slides. The result slides redraw the paper's figures,
 animated, from the same numbers. Their structure follows the PhD-review deck: the title states
@@ -22,7 +22,7 @@ the folder works offline and can be copied as a whole.
 | Key | Action |
 |---|---|
 | → / Space / clicker | next step (plot animation or text), then next slide |
-| `S` | speaker view: notes, next slide, timer and pacing (10:00 over the 16 main slides) |
+| `S` | speaker view: notes, next slide, timer and pacing (10:00 over the 15 main slides) |
 | `R` | replay the plot animation of the current slide |
 | `F` / `B` / `Esc` | full screen / black screen / overview |
 
