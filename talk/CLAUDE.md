@@ -11,7 +11,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 10:00, then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 14 main slides timed to 10:00, then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
@@ -20,9 +20,13 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Intro revised 2026-12-06 (user): no dataset sizes in the main slides (technical detail for the
   poster); fidelities as "the model learns from simulations, low or high fidelity"; ranking and
   calibration first as the ideal (error bar = error), ranking as "often a good start" (sorting by error bar sorts the errors); AU/EU first
-  with their classical definitions in a 1-D toy (no ensemble before slide 10), then the variance decomposition (theory + ensemble practice); both shifts on
-  one slide; the motivating acquisition questions ("what we asked when starting this work") before
-  the results.
+  with their classical definitions in a 1-D toy, then the variance decomposition as theory only (the ensemble practice
+  slide was dropped as too technical on 2026-12-10; the ensemble is named in the footnote); both shifts on
+  one slide; the motivating acquisition questions before the results.
+- Titles are hooks (user, 2026-12-10): each intro title is the sentence the speaker starts from, no subtitle
+  (folded into the title); questions mark the turning points (7 wish, 8 good error bar, 9 sources, 10 shifts,
+  11 acquisition), so the audience notices the change of slide and the story reads as a chain of questions.
+  The two teasers keep "finding as title" plus a context subtitle.
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
@@ -149,12 +153,12 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `forces` | schematic | 760 x 520 | 0 same molecule, force arrows grow · 1 MD: two vibration modes with trails (periodic, ends where it started) |
 | `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data · 1 high-fidelity path |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
-| `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum |
+| `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum (`wish_band`, slide 7: step 0 only) |
 | `jobs` | schematic | 960 x 600 | 0 seven predictions, error bar = error (ideal) · 1 error bars shrink to 0.38x (too small) but keep the order; sorted by error bar, errors sorted too |
 | `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a noisy region + one prediction · 1 EU band "lack of knowledge" · 2 AU band "inherent randomness" (no ensemble yet) |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
-| `ensemble_dec` | schematic | 920 x 470 | `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
+| `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -173,20 +177,19 @@ Main slides (timed, sum 600 s):
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
 | 1 | Title (dark), "Multi-Fidelity" and "Uncertainty Quantification" highlighted | 15 | — |
-| 2 | Atomistic model | 30 | `pes_model`, no clicks |
-| 3 | Forces drive simulations (F = −∇E) | 30 | `forces`; click 1 MD |
-| 4 | The model learns from quantum-chemistry simulations (LF/HF) | 40 | `fidelity`; click 1 HF path |
-| 5 | The standard path: pretrain, then fine-tune | 30 | training.png; LF→HF vs HF-only |
-| 6 | When the model is wrong, it fails silently | 30 | `failure`; clicks 1 model, 2 trajectory |
-| 7 | We want the model to predict its own error | 30 | `wish_band`; click 1 "Then" box |
-| 8 | Ideally, the model knows its exact error (calibration; ranking is a good start) | 50 | `jobs`; click 1 ranking |
-| 9 | Two reasons to be uncertain: classical definitions (EU, AU) | 40 | `sources`; clicks 1 EU, 2 AU |
-| 10 | Total uncertainty = aleatoric + epistemic | 45 | formulas + `ensemble_dec`; clicks 1 practice + AU, 2 EU, 3 TU |
-| 11 | Far from the data: two kinds of shift | 45 | `shifts`; click 1 energy shift |
-| 12 | What we asked when starting this work | 40 | acquisition questions; click 1 "First: what does pretraining do…" + chips |
-| 13 | Teaser: pretraining improves ranking, not always calibration | 70 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
-| 14 | Teaser: calibration is lost while training on accurate labels | 70 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
-| 15 | More at the poster (dark, QR) | 35 | — |
+| 2 | Atoms in, energy out | 30 | `pes_model`, no clicks |
+| 3 | The slope of the energy moves the atoms (F = −∇E) | 30 | `forces`; click 1 MD |
+| 4 | Learning from simulations: cheap or accurate (LF/HF) | 40 | `fidelity`; click 1 HF path |
+| 5 | Best of both: pretrain cheap, fine-tune accurate | 30 | training.png; two steps, no LF→HF/HF-only box |
+| 6 | When the model is wrong, nothing warns us | 30 | `failure`; clicks 1 model, 2 trajectory |
+| 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
+| 8 | What makes a good error bar? (calibration ideal; ranking a good start) | 50 | `jobs`; click 1 ranking |
+| 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
+| 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
+| 11 | Can uncertainty tell us what to compute next? | 50 | acquisition questions; click 1 "First: what does pretraining do…" + chips + HF-only / LF→HF definition |
+| 12 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
+| 13 | Teaser: calibration is lost while training on accurate labels | 75 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
+| 14 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no

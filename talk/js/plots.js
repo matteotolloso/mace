@@ -1126,7 +1126,7 @@
   };
 
   /* Slide 9: a 1-D toy with the classical definitions. A gap in the data (lack of knowledge: EU) and a
-     noisy region (inherent randomness: AU). One prediction, no ensemble yet (introduced on slide 10). */
+     noisy region (inherent randomness: AU). One prediction, no ensemble (the decomposition is shown as theory under it, slide 9). */
   FIGS.sources = {
     w: 960, h: 560,
     build(svg) {
@@ -1171,7 +1171,7 @@
     },
   };
 
-  /* Slide 11: both shifts side by side, the second on click. */
+  /* Slide 10: both shifts side by side, the second on click. */
   FIGS.shifts = {
     w: 1420, h: 370,
     build(svg) {
@@ -1183,7 +1183,7 @@
   };
 
   /* Variants of the ensemble and error-band figures. */
-  /* Slide 10: hidden until "Practice" (click 1: members + AU), then EU, then TU. */
+  /* Former slide 10 (removed from the main slides 2026-12-10; unused): hidden until "Practice" (click 1: members + AU), then EU, then TU. */
   FIGS.ensemble_dec = {
     w: 920, h: 470,
     build(svg) {

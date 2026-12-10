@@ -15,7 +15,7 @@
   by js/plots.js from data/paper_figures.js. Its animation step k plays when the k-th
   <span class="fragment step"> of the slide is shown (step 0 plays when the slide opens), so a step
   span and the finding it illustrates share a data-fragment-index.
-  Finding circles: teal = good news, orange (class "bad") = caveat. data-timing of the main slides (1-15) adds up to 10:00; slides after "More results" are extras.
+  Finding circles: teal = good news, orange (class "bad") = caveat. data-timing of the main slides (1-14) adds up to 10:00; slides after "More results" are extras.
 -->
 <div class="reveal"><div class="slides">
 
@@ -36,19 +36,17 @@
 
 <!-- ============================================================ 2 Atomistic model -->
 <section data-timing="30">
-  <h2>Atomistic model</h2>
-  <p class="sub">A machine-learned interatomic potential</p>
+  <h2>Atoms in, energy out</h2>
   <div class="d3fig" data-fig="pes_model" style="width: 1460px; margin: 90px auto 0 auto"></div>
-  <div class="foot">MACE: Batatia et al., NeurIPS 2022.</div>
-  <aside class="notes">[0:15 → 0:45] The setting: an atomistic model. It takes the atoms of a configuration, which element they
+  <div class="foot">A machine-learned interatomic potential. MACE: Batatia et al., NeurIPS 2022.</div>
+  <aside class="notes">[0:15 → 0:45] Atoms in, energy out: that is an atomistic model. It takes the atoms of a configuration, which element they
     are and where they are, and a neural network, in our case MACE, returns one number: the energy of that specific
     configuration.</aside>
 </section>
 
 <!-- ============================================================ 3 Forces -> MD -->
 <section data-timing="30">
-  <h2>Forces drive simulations</h2>
-  <p class="sub">The force is the slope of the energy</p>
+  <h2>The slope of the energy moves the atoms</h2>
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 40px">
     <div class="d3fig" data-fig="forces"></div>
     <div style="margin-top: 40px">
@@ -61,15 +59,14 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration.</div>
-  <aside class="notes">[0:45 → 1:15] Why the energy matters: its gradient with respect to the positions gives the force on each
+  <aside class="notes">[0:45 → 1:15] Why do we want the energy? Because its slope moves the atoms: its gradient with respect to the positions gives the force on each
     atom. (click) Move the atoms along the forces, step after step, millions of times: that is molecular dynamics, near
     quantum accuracy for a fraction of the cost.</aside>
 </section>
 
 <!-- ============================================================ 4 Fidelities -->
 <section data-timing="40">
-  <h2>The model learns from quantum-chemistry simulations</h2>
-  <p class="sub">…which come at different levels of fidelity</p>
+  <h2>Learning from simulations: cheap or accurate</h2>
   <div class="d3fig" data-fig="fidelity" style="width: 1440px; margin: 40px auto 0 auto"></div>
   <span class="fragment step" data-fragment-index="1"></span>
   <p class="one fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 30px">High fidelity is closer to reality, and far more expensive: <b>few accurate labels</b>.</p>
@@ -81,25 +78,22 @@
 
 <!-- ============================================================ 5 Recipe -->
 <section data-timing="30">
-  <h2>The standard path: pretrain, then fine-tune</h2>
-  <p class="sub">Many cheap labels first, a few accurate ones after</p>
+  <h2>Best of both: pretrain cheap, fine-tune accurate</h2>
   <div style="display: grid; grid-template-columns: 560px 1fr; gap: 70px; margin-top: 20px; align-items: center">
     <img class="enter d1" src="assets/training.png" alt="Pretraining on many low-fidelity labels, then fine-tuning on few high-fidelity ones" style="height: 600px; width: auto; display: block; margin: 0 auto">
     <div class="findings big" style="gap: 36px">
       <div class="fd enter d2"><div class="n">1</div><div><b>Pretrain on many low-fidelity labels</b><span>learn the general picture cheaply</span></div></div>
       <div class="fd enter d3"><div class="n">2</div><div><b>Fine-tune on few high-fidelity labels</b><span>more accurate; also how foundation models are adapted</span></div></div>
-      <div class="so big enter d4"><span class="lfhf">LF→HF</span> (pretrain + fine-tune) vs <span class="hf">HF-only</span> (high fidelity from scratch)</div>
     </div>
   </div>
-  <aside class="notes">[1:55 → 2:25] The standard path to combine them: pretrain on the many cheap labels, then fine-tune on the
+  <aside class="notes">[1:55 → 2:25] Why choose? The standard path takes the best of both: pretrain on the many cheap labels, then fine-tune on the
     few accurate ones; the same pattern as adapting a foundation model to your own data. It gives better accuracy. We compare
     it with training on the accurate labels only.</aside>
 </section>
 
 <!-- ============================================================ 6 Silent failure -->
 <section data-timing="30">
-  <h2>When the model is wrong, it fails silently</h2>
-  <p class="sub">…and the simulation goes on</p>
+  <h2>When the model is wrong, nothing warns us</h2>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="failure"></div>
     <div class="findings big" style="margin-top: 60px; gap: 34px">
@@ -110,29 +104,27 @@
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Illustration, not data.</div>
   <aside class="notes">[2:25 → 2:55] The model is right near its training data, (click) and unconstrained far from it.
-    (click) A simulation can wander there and fall into a minimum that does not exist. Nothing tells us: it fails silently.</aside>
+    (click) A simulation can wander there and fall into a minimum that does not exist. Nothing warns us: the model fails
+    silently and the simulation goes on.</aside>
 </section>
 
 <!-- ============================================================ 7 The wish -->
 <section data-timing="30">
-  <h2>We want the model to predict its own error</h2>
-  <p class="sub">An error bar on every prediction</p>
+  <h2>What if the model told us its own error?</h2>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="wish_band"></div>
-    <div style="margin-top: 90px">
-      <p class="one enter d2">Small near the data,<br>large far from it.</p>
-      <div class="so big fragment fade-up" style="margin-top: 40px"><span class="k">Then:</span> stop the simulation, or compute a new reference there (active learning).</div>
+    <div style="margin-top: 150px; margin-left: -40px">
+      <p class="one enter d2" style="font-size: 34px">An error bar on every prediction,<br><b>small near the data,<br>large far from it.</b></p>
     </div>
   </div>
   <div class="foot">Illustration, not data.</div>
-  <aside class="notes">[2:55 → 3:25] So we want the model to predict its own error: an error bar, small near the data and large
-    far from it. (click) Then we can stop the simulation, or compute a new reference exactly where the model is unsure.</aside>
+  <aside class="notes">[2:55 → 3:25] What if the model told us its own error? An error bar on every prediction, small near the data
+    and large far from it. Then we would know when to stop the simulation, or where to compute new data.</aside>
 </section>
 
 <!-- ============================================================ 8 Ideal error bar / ranking -->
 <section data-timing="50">
-  <h2>Ideally, the model knows its exact error</h2>
-  <p class="sub">…but knowing which predictions are worst is already a good start</p>
+  <h2>What makes a good error bar?</h2>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="jobs"></div>
     <div class="findings big" style="margin-top: 70px; gap: 40px">
@@ -142,7 +134,7 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration, not data. AUSE: area under the sparsification error; ENCE: expected normalized calibration error; lower is better for both.</div>
-  <aside class="notes">[3:25 → 4:15] Seven predictions: grey is the actual error, orange the error bar. Ideally the error
+  <aside class="notes">[3:25 → 4:15] What makes a good error bar? Seven predictions: grey is the actual error, orange the error bar. Ideally the error
     bar is exactly the error: the model knows by how much it is wrong. That's calibration, scored by ENCE. (click) In
     practice the size is often off; here the error bars are far too small. But they are still in the right order: sort the
     predictions by error bar and the errors come out sorted too. That's ranking, scored by AUSE, and it is already a good
@@ -150,55 +142,34 @@
     behave the same.</aside>
 </section>
 
-<!-- ============================================================ 9 Two sources -->
-<section data-timing="40">
-  <h2>Two reasons to be uncertain</h2>
-  <p class="sub">The classical definitions</p>
-  <div class="result" style="grid-template-columns: 900px 1fr">
+<!-- ============================================================ 9 Two sources + decomposition -->
+<section data-timing="60">
+  <h2>Where does uncertainty come from?</h2>
+  <div class="result" style="grid-template-columns: 760px 1fr; gap: 50px; margin-top: 10px">
     <div class="d3fig" data-fig="sources"></div>
-    <div class="findings big" style="margin-top: 60px; gap: 40px">
+    <div class="findings big" style="margin-top: 40px; gap: 34px">
       <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>no data to learn from; reducible: shrinks with more data</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: inherent randomness</b><span>noise in the data; irreducible: more data does not remove it</span></div></div>
     </div>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
-  <div class="foot">Illustration. Our quantum-chemistry labels have no noise: what "aleatoric" means for us comes on the next slide.</div>
-  <aside class="notes">[4:15 → 4:55] Where does uncertainty come from? Classically, two sources. (click) Epistemic: lack of
-    knowledge. Here there is no data, so the model cannot know; with more data it shrinks. (click) Aleatoric: inherent
-    randomness. Here the data themselves are noisy, and no amount of data removes that. Our labels actually have no noise;
-    we will see in a moment what aleatoric means for us.</aside>
-</section>
-
-<!-- ============================================================ 10 Decomposition -->
-<section data-timing="45">
-  <h2>Total uncertainty = aleatoric + epistemic</h2>
-  <p class="sub">The theory, and how we estimate it</p>
-  <div style="display: grid; grid-template-columns: 1fr 520px; gap: 30px; margin-top: 34px; align-items: start">
-    <div>
-      <p class="eq-label enter d1" style="font-size: 26px"><b>Theory:</b> law of total variance, over the model parameters θ</p>
-      <div class="enter d1" style="font-size: 38px; margin: -6px 0 0 0">\[\mathrm{Var}(E\mid x) = \underbrace{\textcolor{#2f6fc0}{\mathbb{E}_\theta\big[\mathrm{Var}(E\mid x,\theta)\big]}}_{\textcolor{#2f6fc0}{\textbf{AU}}} + \underbrace{\textcolor{#d9822b}{\mathrm{Var}_\theta\big[\mathbb{E}(E\mid x,\theta)\big]}}_{\textcolor{#d9822b}{\textbf{EU}}}\]</div>
-      <p class="enter d2 eq-int"><span class="au">aleatoric</span>: spread for a given model &nbsp;·&nbsp; <span class="eu">epistemic</span>: spread across models</p>
-      <div class="fragment fade-up" data-fragment-index="1" style="margin-top: 40px">
-        <p class="eq-label" style="font-size: 24px"><b>Practice:</b> 10 MACE models, each predicting an energy \(\hat E_m\) and its variance \(\hat\sigma^2_m\)</p>
-        <div style="font-size: 38px; margin: -6px 0 0 0">\[\mathrm{TU} = \underbrace{\textcolor{#2f6fc0}{\tfrac{1}{M}\textstyle\sum_m \hat\sigma^2_m}}_{\textcolor{#2f6fc0}{\textbf{AU}}} + \underbrace{\textcolor{#d9822b}{\tfrac{1}{M}\textstyle\sum_m \big(\hat E_m - \bar E\big)^2}}_{\textcolor{#d9822b}{\textbf{EU}}}\]</div>
-        <p class="eq-int"><span class="au">AU</span>: difficulty, estimated by each model &nbsp;·&nbsp; <span class="eu">EU</span>: their disagreement</p>
-      </div>
-    </div>
-    <div class="d3fig" data-fig="ensemble_dec" style="margin-top: 70px"></div>
+  <div class="fragment fade-up" data-fragment-index="3" style="margin-top: 6px">
+    <p class="eq-label" style="font-size: 26px; text-align: center"><b>Theory:</b> law of total variance, over the model parameters θ</p>
+    <div style="font-size: 36px; margin: -10px 0 0 0">\[\underbrace{\mathrm{Var}(E\mid x)}_{\textbf{TU}} = \underbrace{\textcolor{#2f6fc0}{\mathbb{E}_\theta\big[\mathrm{Var}(E\mid x,\theta)\big]}}_{\textcolor{#2f6fc0}{\textbf{AU}}} + \underbrace{\textcolor{#d9822b}{\mathrm{Var}_\theta\big[\mathbb{E}(E\mid x,\theta)\big]}}_{\textcolor{#d9822b}{\textbf{EU}}}\]</div>
+    <p class="eq-int"><span class="au">aleatoric</span>: spread for a given model &nbsp;·&nbsp; <span class="eu">epistemic</span>: spread across models</p>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
-  <div class="foot">Right: illustration. Mean–variance models: Nix &amp; Weigend 1994; deep ensembles: Lakshminarayanan et al. 2017; decomposition: Kendall &amp; Gal 2017.</div>
-  <aside class="notes">[4:55 → 5:40] Formally, the law of total variance splits the predictive variance in two: the spread we
-    expect for a given model, aleatoric, plus the spread across plausible models, epistemic. (click) In practice we train an
-    ensemble of ten MACE models, each predicting an energy and its own variance. The average of those variances is AU: each
-    model's estimate of how hard the configuration is. (click) The spread of their energies is EU: their disagreement.
-    (click) The sum, TU, is the error bar we report.</aside>
+  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
+  <div class="foot">Illustration. Decomposition: Kendall &amp; Gal 2017. We estimate it with an ensemble of 10 MACE models, each predicting an energy and its variance.</div>
+  <aside class="notes">[4:15 → 5:15] Where does uncertainty come from? Classically, two sources. (click) Epistemic: lack of
+    knowledge. Here there is no data, so the model cannot know; with more data it shrinks. (click) Aleatoric: inherent
+    randomness. Here the data themselves are noisy, and no amount of data removes that. (click) Formally, the law of total
+    variance splits the total uncertainty, TU, in two: the spread we expect for a given model, aleatoric, plus the spread
+    across plausible models, epistemic. We estimate both with an ensemble of ten MACE models, each predicting an energy and
+    its own variance; TU is the error bar we report.</aside>
 </section>
 
-<!-- ============================================================ 11 Shifts -->
+<!-- ============================================================ 10 Shifts -->
 <section data-timing="45">
-  <h2>Far from the data: two kinds of shift</h2>
-  <p class="sub">New molecules, or known molecules at higher energies</p>
+  <h2>What does “far from the data” mean?</h2>
   <div class="d3fig" data-fig="shifts" style="width: 1460px; margin-top: 30px"></div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 18px">
@@ -206,15 +177,14 @@
     <div class="so fragment fade-up" data-fragment-index="1"><span class="k">Energy shift:</span> distorted shapes, larger errors. Do the error bars grow too?</div>
   </div>
   <div class="foot">Schematic. Energy shift: trained on the lower-energy shapes of each molecule, tested on the higher-energy ones.</div>
-  <aside class="notes">[5:40 → 6:25] "Far from the data" comes in two flavours. First, molecules the model has never seen: new
+  <aside class="notes">[5:15 → 6:00] What does "far from the data" mean? Two kinds of shift. First, molecules the model has never seen: new
     chemistry, so we expect the epistemic part to react. (click) Second, the same molecules in higher-energy, distorted shapes,
     like those a hot simulation visits. Errors will be larger; do the error bars grow with them?</aside>
 </section>
 
-<!-- ============================================================ 12 The questions -->
-<section data-timing="40">
-  <h2>What we asked when starting this work</h2>
-  <p class="sub">Can uncertainty tell us which data to compute next?</p>
+<!-- ============================================================ 11 The questions -->
+<section data-timing="50">
+  <h2>Can uncertainty tell us what to compute next?</h2>
   <div class="findings big" style="margin: 50px 0 0 0; gap: 34px; max-width: 1350px">
     <div class="fd enter d1"><div class="n">1</div><div><b>Can we have uncertainty-guided data acquisition?</b><span>compute new reference labels where the model is unsure</span></div></div>
     <div class="fd enter d2"><div class="n">2</div><div><b>Can the <span class="eu">epistemic</span> and <span class="au">aleatoric</span> signals guide it in both configuration space and fidelity level?</b><span>which configuration to label next, and at which fidelity</span></div></div>
@@ -222,16 +192,17 @@
   <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 56px">
     <p style="font-size: 40px; font-weight: 700">First: what does pretraining on low fidelity do to the <span class="orange">uncertainty</span>?</p>
     <div class="chips" style="margin-top: 26px"><span>ranking?</span><span>calibration?</span><span>AU vs EU?</span><span>under shift?</span><span>during training?</span></div>
-    <p style="font-size: 25px; color: var(--muted); margin-top: 30px"><span class="hf">HF-only</span> vs <span class="lfhf">LF→HF</span> · ANI-1x · ensembles of 10 · 5 data splits</p>
+    <p style="font-size: 25px; color: var(--muted); margin-top: 30px"><span class="hf">HF-only</span>: accurate labels only &nbsp;vs&nbsp; <span class="lfhf">LF→HF</span>: pretrained, then fine-tuned · ANI-1x · ensembles of 10 · 5 data splits</p>
   </div>
-  <aside class="notes">[6:25 → 7:05] This is what we asked when we started: can uncertainty guide which data to compute next? And
+  <aside class="notes">[6:00 → 6:50] Can uncertainty tell us what to compute next? That is what we asked when we started this work. And
     can its two parts, epistemic and aleatoric, guide that choice both in configuration space and in fidelity: which
     configuration to label, and with which method? (click) Before that, a first question: what does pretraining on low
-    fidelity do to the uncertainty? Its ranking, its calibration, its two parts, under shift, along training. Two results now.</aside>
+    fidelity do to the uncertainty? Its ranking, its calibration, its two parts, under shift, along training. We compare
+    training on the accurate labels only with pretraining, then fine-tuning. Two results now.</aside>
 </section>
 
-<!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
-<section data-timing="70">
+<!-- ============================================================ 12 Teaser 1 (paper Fig. 2) -->
+<section data-timing="75">
   <h2>Pretraining improves ranking, not always calibration</h2>
   <p class="sub">At the end of training</p>
   <div class="result">
@@ -244,14 +215,14 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot"><span class="hf">Teal</span>: HF-only · <span class="lfhf">Red</span>: LF→HF · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[7:05 → 8:15] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
+  <aside class="notes">[6:50 → 8:05] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
     better everywhere. Panel a: pretraining lowers the error on every test set, as expected. (click) Ranking: better for all
     three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
     the model knows which predictions are wrong, not always by how much.</aside>
 </section>
 
-<!-- ============================================================ 14 Teaser 2 (paper Fig. 5) -->
-<section data-timing="70">
+<!-- ============================================================ 13 Teaser 2 (paper Fig. 5) -->
+<section data-timing="75">
   <h2>Calibration is lost while training on accurate labels</h2>
   <p class="sub">Training dynamics, out-of-domain test sets</p>
   <div class="result">
@@ -264,13 +235,13 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">x axis: epochs on accurate labels · <span class="hf">teal</span> from scratch, <span class="lfhf">red</span> from the pretrained model · AU dashed, EU dotted, TU solid</div>
-  <aside class="notes">[8:15 → 9:25] Now along training, on accurate labels, out-of-domain test sets. Top: ranking. With pretraining,
+  <aside class="notes">[8:05 → 9:20] Now along training, on accurate labels, out-of-domain test sets. Top: ranking. With pretraining,
     red, ranking is better from the first epoch. (click) Bottom: calibration. It breaks for both recipes, much faster after
     pretraining, mostly through the aleatoric part. (click) Why? That's on the poster.</aside>
 </section>
 
-<!-- ============================================================ 15 Poster -->
-<section class="dark" data-background-color="#0f2a33" data-timing="35">
+<!-- ============================================================ 14 Poster -->
+<section class="dark" data-background-color="#0f2a33" data-timing="40">
   <div style="display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; height: 820px">
     <div>
       <div class="kick enter">COME TO THE POSTER</div>
@@ -287,7 +258,7 @@
     <div class="enter d2" style="text-align: center"><div style="display: inline-block; background: #fff; padding: 18px; border-radius: 14px">
       <img src="assets/qr_code.svg" alt="QR code to github.com/matteotolloso/mace" style="width: 320px; height: 320px; display: block"></div></div>
   </div>
-  <aside class="notes">[9:25 → 10:00] At the poster: why the error bars shrink, how the kind of shift matters, whether pretrained
+  <aside class="notes">[9:20 → 10:00] At the poster: why the error bars shrink, how the kind of shift matters, whether pretrained
     uncertainty is a better guide for picking new data, and whether recalibration fixes it. Code and splits are public. Thanks!</aside>
 </section>
 

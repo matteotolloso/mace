@@ -17,7 +17,7 @@ withdrawn (decision 2026-11-19); the target is now a Q1 journal. Start at
 `papers/strategy/PLAN.md` (work packages, gates, budget). **Nothing is launched: it waits for the
 user's approval of the priority list and decisions D1-D6, D8** (`PLAN.md` Section 8).
 
-Other workspaces: `talk/` (10-minute talk at the RPS workshop, NeurIPS 2026, restructured 2026-12-05 to build concepts and point to the poster; intro slides 1-12 reworked 2026-12-06 with the user (slides 13-15 unchanged, in progress, user continues in the next days; website copy talks/uqmf not yet synced); own `CLAUDE.md`), `RPS-UQ-MF/`
+Other workspaces: `talk/` (10-minute talk at the RPS workshop, NeurIPS 2026, restructured 2026-12-05 to build concepts and point to the poster; intro slides reworked 2026-12-06 with the user; 2026-12-10: titles are hooks (no subtitles in the intro), former slide 10 (ensemble practice) dropped and its theory formula moved under slide 9, now 14 main slides; in progress, user continues in the next days; website copy talks/uqmf not yet synced; own `CLAUDE.md`), `RPS-UQ-MF/`
 (workshop camera-ready), `UQ-MF-Arxiv-/` (arXiv version), `ICLR27-UQ-MF/` (latest full manuscript
 with Appendix M, posted rebuttal). Record of the ICLR rebuttal: `papers/iclr27/REBUTTAL.md`.
 
