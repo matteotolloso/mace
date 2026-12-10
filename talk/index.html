@@ -185,7 +185,7 @@
 <!-- ============================================================ 11 Acquisition question -->
 <section data-timing="50">
   <h2>What to compute next, and at which fidelity?</h2>
-  <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1400px; display: block; margin: 70px auto 0 auto">
+  <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1460px; display: block; margin: 150px auto 0 auto">
     <defs><marker id="acqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5a9"/></marker></defs>
     <line x1="470" y1="105" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="105" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/>
     <rect x="40" y="40" width="420" height="130" rx="18" fill="#fbecdc" stroke="#d9822b" stroke-width="3"/><text x="250" y="98" text-anchor="middle" font-size="38" font-weight="700" fill="#d9822b" font-family="Inter, sans-serif">Epistemic</text><text x="250" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">lack of knowledge</text>
@@ -197,16 +197,12 @@
     <text x="250" y="384" text-anchor="middle" font-size="26" font-weight="600" fill="#5b6b71" font-family="Inter, sans-serif">two parts of the uncertainty</text>
     <text x="1230" y="384" text-anchor="middle" font-size="26" font-weight="600" fill="#5b6b71" font-family="Inter, sans-serif">two choices</text>
   </svg>
-  <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 50px">
-    <p style="font-size: 40px; font-weight: 700">First: what does pretraining do to the <span class="orange">uncertainty</span>?</p>
-    <div class="chips" style="margin-top: 26px"><span><b class="hf">HF-only</b>: accurate labels only</span><span><b class="lfhf">LF→HF</b>: pretrained, then fine-tuned</span></div>
-  </div>
   <div class="foot">Our starting question (schematic). ANI-1x · ensembles of 10 · 5 data splits.</div>
   <aside class="notes">[6:00 → 6:50] What should we compute next, and at which fidelity? That is what we asked when we started.
     Active learning already uses uncertainty to pick where to run the next simulation. But our uncertainty has two parts,
     epistemic and aleatoric, and with several fidelities we have two choices: which configuration, and whether to compute it
-    cheap or accurate. Can the two parts guide both choices? (click) But first: what does pretraining on low fidelity do to
-    the uncertainty? We compare training on the accurate labels only with pretraining, then fine-tuning. Two results.</aside>
+    cheap or accurate. Can the two parts guide both choices? But first, we had to understand what pretraining on low fidelity does to the
+    uncertainty. Two results.</aside>
 </section>
 
 <!-- ============================================================ 12 Teaser 1 (paper Fig. 2) -->
@@ -222,7 +218,7 @@
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
-  <div class="foot"><span class="hf">Teal</span>: HF-only · <span class="lfhf">Red</span>: LF→HF · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
+  <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
   <aside class="notes">[6:50 → 8:05] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
     better everywhere. Panel a: pretraining lowers the error on every test set, as expected. (click) Ranking: better for all
     three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
