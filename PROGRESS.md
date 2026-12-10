@@ -10,8 +10,9 @@ rebuttal, is `git show ebeb547:PROGRESS.md`.
 **Journal version of the paper.** Running: **pretraining with DFT forces** on one DGX GPU
 (Jobs table; measured on split 0: ~9-10 min per epoch with three packed, so ~2 days per LF member
 of 300 epochs and ~2 weeks for the 20 LF members of split 0 alone; split 0 complete with
-fine-tuning, evaluation and the fw1 arm around mid-January after the 16-day pause of Nov 24 to Dec 10; the whole campaign on one GPU well
-beyond 3 months. User, 2026-11-20: keep one GPU for now, may add GPUs later). Then: ICLR 2027 ended at 2 / 2 / 2 after the rebuttal and is being
+fine-tuning, evaluation and the fw1 arm around 5 January 2027 after the 16-day pause of Nov 24 to Dec 10;
+splits 1-4 ~15 days each on one GPU, so the whole campaign around early March 2027 (estimate of 2026-12-10,
+from 47.7 h per LF member packed on split 0). User, 2026-11-20: keep one GPU for now, may add GPUs later). Then: ICLR 2027 ended at 2 / 2 / 2 after the rebuttal and is being
 withdrawn (decision 2026-11-19); the target is now a Q1 journal. Start at
 `papers/strategy/JOURNAL.md` (journal shortlist, improvements in priority order), then
 `papers/strategy/PLAN.md` (work packages, gates, budget). **Nothing is launched: it waits for the
