@@ -154,7 +154,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data · 1 high-fidelity path |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
 | `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum (`wish_band`, slide 7: step 0 only) |
-| `jobs` | schematic | 960 x 600 | 0 seven predictions, error bar = error (ideal) · 1 error bars shrink to 0.38x (too small) but keep the order; sorted by error bar, errors sorted too |
+| `jobs` | schematic | 960 x 600 | 0 seven predictions, error bar = error, drawn at once, no text labels · 1 error bars shrink to 0.38x (too small) but keep the order; sorted by error bar, errors sorted too |
 | `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a noisy region + one prediction · 1 EU band "lack of knowledge" · 2 AU band "inherent randomness" (no ensemble yet) |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
@@ -183,7 +183,7 @@ Main slides (timed, sum 600 s):
 | 5 | Best of both: pretrain cheap, fine-tune accurate | 30 | training.png; two steps, no LF→HF/HF-only box |
 | 6 | When the model is wrong, nothing warns us | 30 | `failure`; clicks 1 model, 2 trajectory |
 | 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
-| 8 | What makes a good error bar? (calibration ideal; ranking a good start) | 50 | `jobs`; click 1 ranking |
+| 8 | What makes a good error bar? (calibration · ENCE, ranking · AUSE; no ideal / good-start labels on the slide) | 50 | `jobs`; click 1 ranking |
 | 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 11 | Can uncertainty tell us what to compute next? | 50 | acquisition questions; click 1 "First: what does pretraining do…" + chips + HF-only / LF→HF definition |
