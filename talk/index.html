@@ -182,31 +182,31 @@
     like those a hot simulation visits. Errors will be larger; do the error bars grow with them?</aside>
 </section>
 
-<!-- ============================================================ 11 Active learning question -->
+<!-- ============================================================ 11 Acquisition question -->
 <section data-timing="50">
-  <h2>Can uncertainty tell us what to compute next?</h2>
-  <div class="loop enter d1">
-    <div class="lcard"><b>Train</b><span>on the labels we have</span></div><div class="larr">→</div>
-    <div class="lcard"><b>Predict</b><span>with an error bar</span></div><div class="larr">→</div>
-    <div class="lcard hot"><b>Pick</b><span>the largest error bars</span></div><div class="larr">→</div>
-    <div class="lcard"><b>Simulate</b><span>accurate labels there</span></div>
-  </div>
-  <svg class="enter d2" viewBox="0 0 1460 110" style="width: 1460px; display: block; margin: 0 auto">
-    <defs><marker id="loopArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13897d"/></marker></defs>
-    <path d="M1290,6 C1290,96 1290,96 1180,96 L280,96 C170,96 170,96 170,14" fill="none" stroke="#13897d" stroke-width="4" marker-end="url(#loopArr)"/>
-    <text x="730" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#13897d" font-family="Inter, sans-serif">repeat: active learning</text>
+  <h2>What to compute next, and at which fidelity?</h2>
+  <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1400px; display: block; margin: 70px auto 0 auto">
+    <defs><marker id="acqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5a9"/></marker></defs>
+    <line x1="470" y1="105" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="105" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/>
+    <rect x="40" y="40" width="420" height="130" rx="18" fill="#fbecdc" stroke="#d9822b" stroke-width="3"/><text x="250" y="98" text-anchor="middle" font-size="38" font-weight="700" fill="#d9822b" font-family="Inter, sans-serif">Epistemic</text><text x="250" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">lack of knowledge</text>
+    <rect x="40" y="220" width="420" height="130" rx="18" fill="#e1eaf6" stroke="#2f6fc0" stroke-width="3"/><text x="250" y="278" text-anchor="middle" font-size="38" font-weight="700" fill="#2f6fc0" font-family="Inter, sans-serif">Aleatoric</text><text x="250" y="318" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">inherent randomness</text>
+    <rect x="1020" y="40" width="420" height="130" rx="18" fill="#e9f1f0" stroke="#13897d" stroke-width="3"/><text x="1230" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="#1f2d33" font-family="Inter, sans-serif">Which configuration?</text><text x="1230" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">where to simulate next</text>
+    <rect x="1020" y="220" width="420" height="130" rx="18" fill="#e9f1f0" stroke="#13897d" stroke-width="3"/><text x="1230" y="278" text-anchor="middle" font-size="34" font-weight="700" fill="#1f2d33" font-family="Inter, sans-serif">Which fidelity?</text><text x="1230" y="318" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">cheap or accurate</text>
+    <circle cx="740" cy="195" r="52" fill="#ffffff" stroke="#13897d" stroke-width="4"/>
+    <text x="740" y="221" text-anchor="middle" font-size="76" font-weight="800" fill="#13897d" font-family="Inter, sans-serif">?</text>
+    <text x="250" y="384" text-anchor="middle" font-size="26" font-weight="600" fill="#5b6b71" font-family="Inter, sans-serif">two parts of the uncertainty</text>
+    <text x="1230" y="384" text-anchor="middle" font-size="26" font-weight="600" fill="#5b6b71" font-family="Inter, sans-serif">two choices</text>
   </svg>
-  <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 60px">
+  <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 50px">
     <p style="font-size: 40px; font-weight: 700">First: what does pretraining do to the <span class="orange">uncertainty</span>?</p>
     <div class="chips" style="margin-top: 26px"><span><b class="hf">HF-only</b>: accurate labels only</span><span><b class="lfhf">LF→HF</b>: pretrained, then fine-tuned</span></div>
   </div>
-  <div class="foot">Schematic. ANI-1x · ensembles of 10 · 5 data splits.</div>
-  <aside class="notes">[6:00 → 6:50] Can uncertainty tell us what to compute next? That is what we asked when we started. The
-    loop: train on the labels we have, predict with an error bar, pick the configurations with the largest error bars, run
-    the expensive simulation only there, and repeat. That is active learning, and it needs exactly the ranking from before;
-    ideally the two parts of the uncertainty would also tell us at which fidelity to compute. (click) But first: what does
-    pretraining on low fidelity do to the uncertainty? We compare training on the accurate labels only with pretraining,
-    then fine-tuning. Two results.</aside>
+  <div class="foot">Our starting question (schematic). ANI-1x · ensembles of 10 · 5 data splits.</div>
+  <aside class="notes">[6:00 → 6:50] What should we compute next, and at which fidelity? That is what we asked when we started.
+    Active learning already uses uncertainty to pick where to run the next simulation. But our uncertainty has two parts,
+    epistemic and aleatoric, and with several fidelities we have two choices: which configuration, and whether to compute it
+    cheap or accurate. Can the two parts guide both choices? (click) But first: what does pretraining on low fidelity do to
+    the uncertainty? We compare training on the accurate labels only with pretraining, then fine-tuning. Two results.</aside>
 </section>
 
 <!-- ============================================================ 12 Teaser 1 (paper Fig. 2) -->
