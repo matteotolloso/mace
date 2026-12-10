@@ -1069,7 +1069,7 @@
     },
   };
 
-  /* Slide 8: seven predictions, their actual error and their error bar. Ideal: error bar = error.
+  /* Slide 8: seven predictions, their actual error and their error bar, all drawn at once. Calibration: error bar = error.
      Then the error bars become too small but keep the order: sorting by them still sorts the errors. */
   FIGS.jobs = {
     w: 960, h: 600,
@@ -1094,11 +1094,7 @@
         return { c, eb, ub, mg };
       });
       const setU = (sel, v, anim, delay) => tr(sel, anim, 700, delay).attr("y", Y(v)).attr("height", base - Y(v));
-      const l1 = g.append("g").attr("opacity", 0), l2 = g.append("g").attr("opacity", 0), tooSmall = g.append("g").attr("opacity", 0);
-      text(l1, 100, 116, "Ideal: error bar = error", { size: 26, weight: 700, color: "#13897d" });
-      text(l1, 100, 148, "the model knows exactly how wrong it is", { size: 23, color: MUTED });
-      text(l2, 100, 116, "Often a good start: the right order", { size: 26, weight: 700, color: "#13897d" });
-      text(l2, 100, 148, "sorted by error bar, the errors come out sorted too", { size: 23, color: MUTED });
+      const tooSmall = g.append("g").attr("opacity", 0);
       const kt = order[6], xt = cxs[6];
       const arrS = arrowDefs(svg, "#c0443d");
       tooSmall.append("line").attr("x1", xt + 44).attr("x2", xt + 44).attr("y1", Y(err[kt]) + 4).attr("y2", Y(small[kt]) - 4)
@@ -1107,19 +1103,16 @@
       return [
         (anim) => {
           cols.forEach((o, i) => {
-            tr(o.mg, anim, 400, 100 + i * 60).attr("opacity", 1);
-            setU(o.eb, err[i], anim, 300 + i * 60); setU(o.ub, err[i], anim, 900 + i * 60);
+            tr(o.mg, anim, 400, 100).attr("opacity", 1);
+            setU(o.eb, err[i], anim, 200); setU(o.ub, err[i], anim, 200);
           });
-          tr(l1, anim, 500, 1700).attr("opacity", 1);
         },
         (anim) => {
-          tr(l1, anim, 300).attr("opacity", 0);
           cols.forEach((o, i) => {
             setU(o.ub, small[i], anim, 200);
             tr(o.c, anim, 900, 1300, d3.easeCubicInOut).attr("transform", `translate(${cxs[slot[i]]},0)`);
           });
           tr(tooSmall, anim, 500, 2400).attr("opacity", 1);
-          tr(l2, anim, 500, 2600).attr("opacity", 1);
         },
       ];
     },

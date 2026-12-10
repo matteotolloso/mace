@@ -128,8 +128,8 @@
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="jobs"></div>
     <div class="findings big" style="margin-top: 70px; gap: 40px">
-      <div class="fd enter d2"><div class="n">1</div><div><b>Ideal: <i>by how much</i> is it wrong?</b><span>error bar as large as the error · calibration, ENCE</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>A good start: <i>which</i> predictions are wrong?</b><span>largest error bars on the largest errors, even if too small: enough to flag them · ranking, AUSE</span></div></div>
+      <div class="fd enter d2"><div class="n">1</div><div><b>Calibration <small style="font-size: inherit; font-weight: 400; color: var(--muted)">· ENCE</small></b><span><i>by how much</i> is it wrong?</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>Ranking <small style="font-size: inherit; font-weight: 400; color: var(--muted)">· AUSE</small></b><span><i>which</i> predictions are wrong?</span></div></div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
@@ -173,8 +173,8 @@
   <div class="d3fig" data-fig="shifts" style="width: 1460px; margin-top: 30px"></div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 18px">
-    <div class="so enter d3"><span class="k">System shift:</span> new chemistry, so EU should rise.</div>
-    <div class="so fragment fade-up" data-fragment-index="1"><span class="k">Energy shift:</span> distorted shapes, larger errors. Do the error bars grow too?</div>
+    <div class="so enter d3"><span class="k">System shift:</span> new chemistry</div>
+    <div class="so fragment fade-up" data-fragment-index="1"><span class="k">Energy shift:</span> new shapes</div>
   </div>
   <div class="foot">Schematic. Energy shift: trained on the lower-energy shapes of each molecule, tested on the higher-energy ones.</div>
   <aside class="notes">[5:15 → 6:00] What does "far from the data" mean? Two kinds of shift. First, molecules the model has never seen: new
