@@ -10,7 +10,7 @@ rebuttal, is `git show ebeb547:PROGRESS.md`.
 **Journal version of the paper.** Running: **pretraining with DFT forces** on one DGX GPU
 (Jobs table; measured on split 0: ~9-10 min per epoch with three packed, so ~2 days per LF member
 of 300 epochs and ~2 weeks for the 20 LF members of split 0 alone; split 0 complete with
-fine-tuning, evaluation and the fw1 arm around late December; the whole campaign on one GPU well
+fine-tuning, evaluation and the fw1 arm around mid-January after the 16-day pause of Nov 24 to Dec 10; the whole campaign on one GPU well
 beyond 3 months. User, 2026-11-20: keep one GPU for now, may add GPUs later). Then: ICLR 2027 ended at 2 / 2 / 2 after the rebuttal and is being
 withdrawn (decision 2026-11-19); the target is now a Q1 journal. Start at
 `papers/strategy/JOURNAL.md` (journal shortlist, improvements in priority order), then
@@ -31,7 +31,7 @@ session for the DGX GPUs at a time. Rules: `CLAUDE.md` (3 GPUs on the DGX), `doc
 | Experiment | Package | Machine | Commit | Job / unit | Owner | Status |
 |---|---|---|---|---|---|---|
 | PILOT forces_weight 1/10/100 (`ani1x-system-forces` split 0, member 0, 30 epochs; not reportable) | DFT-forces pretraining | DGX GPU 6 (user: one GPU, 2026-11-20) | a6d4565 + uncommitted spec | `uq-forces-pilot` (`runs/_pilot/forces-weight/run.sh`) | this session | running |
-| `ani1x-{system,energy}-forces/mace-mve/{lf-only,lf-to-hf}`, splits 0-4 x members 0-9 | DFT-forces pretraining (JOURNAL item 1, PLAN P4) | DGX GPU 6 only, 3 members packed (user: one free GPU, no Leonardo, 2026-11-20) | commit of the forces_weight pick (made by the campaign) | `uq-forces-campaign` (`runs/_jobs/forces/campaign.sh`, log `runs/_jobs/forces/campaign.log`, markers `campaign.<step>.{ok,failed}`; restart = `systemd-run --user --unit=uq-forces-campaign -p KillMode=control-group --working-directory=$PWD -E GPU=6 bash runs/_jobs/forces/campaign.sh` (done steps are skipped; `uq train` skips complete members); user units stop if every login session closes (Linger=no) | this session | **PAUSED 2026-11-24 by the user** (GPU 6 needed for another project; resume only when the user says so, with the restart command). Split 0: LF members 0-2 complete in both designs; interrupted system m3 (epoch 14), m4 (epoch 10), energy m3 (epoch 10); `campaign.sh` train steps now pass `--resume` |
+| `ani1x-{system,energy}-forces/mace-mve/{lf-only,lf-to-hf}`, splits 0-4 x members 0-9 | DFT-forces pretraining (JOURNAL item 1, PLAN P4) | DGX GPU 6 only, 3 members packed (user: one free GPU, no Leonardo, 2026-11-20) | commit of the forces_weight pick (made by the campaign) | `uq-forces-campaign` (`runs/_jobs/forces/campaign.sh`, log `runs/_jobs/forces/campaign.log`, markers `campaign.<step>.{ok,failed}`; restart = `systemd-run --user --unit=uq-forces-campaign -p KillMode=control-group --working-directory=$PWD -E GPU=6 bash runs/_jobs/forces/campaign.sh` (done steps are skipped; `uq train` skips complete members); user units stop if every login session closes (Linger=no) | this session | **running again since 2026-12-10 20:44** (paused 2026-11-24 to 12-10 for another project of the user; restarted with the restart command on GPU 6, resume verified in the member logs). Split 0: LF members 0-2 complete in both designs; interrupted system m3 (epoch 14), m4 (epoch 10), energy m3 (epoch 10); `campaign.sh` train steps now pass `--resume` |
 
 The per-job registry of the rebuttal (2026-11-06 to 11-10) is in Git history
 (`git show c35487c:papers/iclr27/rebuttal/RUNS.md`); its results are all in the ledger.
@@ -84,6 +84,8 @@ was pruned after evaluation (every fifth epoch, each member's best, `.model`).
   User keeps one GPU for now, may add GPUs later.
 - 2026-11-24 — forces campaign paused by the user (GPU 6 for another project): unit stopped, GPU 6 free.
   Interrupted members resume from their latest epoch checkpoint (`--resume` added to `campaign.sh`).
+- 2026-12-10 — forces campaign resumed by the user on GPU 6 (same systemd-run line); system m3 resumed
+  after epoch 14, m4 and energy m3 after epoch 10 (`Resuming after epoch N` in the member logs).
 - 2026-11-24 — A1 poster figures: `papers/iclr27/figures/poster_figures.py` (CPU, reuses the paper
   scripts' data/statistics functions; only size/layout/typography change) -> `poster_figures/poster_fig{2..6}.{pdf,png}`
   (paper Figs. 2-6; Fig. 4 = test panels c-f only). Fig. 1 not produced (Figma export, no source).
