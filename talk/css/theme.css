@@ -128,3 +128,10 @@ section.dark .poster-q li::marker { color: var(--orange); }
 .fd b .au, .fd b .eu { display: inline; font-size: inherit; margin: 0; } .fd b .au { color: var(--au); } .fd b .eu { color: var(--eu); }
 section.dark h1 .hl-mf { color: #7fd3c6; } section.dark h1 .hl-uq { color: #f08a5d; }
 .eq-int { font-size: 26px; color: var(--muted); text-align: center; margin: 2px 0 0 0; }
+/* Slide 11: active-learning loop */
+.loop { display: flex; align-items: stretch; justify-content: center; gap: 14px; margin-top: 110px; }
+.lcard { background: var(--card); border-radius: 16px; padding: 26px 24px; width: 290px; text-align: center; }
+.lcard b { display: block; font-size: 38px; color: var(--ink); }
+.lcard span { display: block; font-size: 26px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+.lcard.hot { background: #fbe3d8; } .lcard.hot b { color: var(--orange); }
+.larr { font-size: 48px; color: var(--teal); align-self: center; }

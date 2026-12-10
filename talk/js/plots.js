@@ -473,7 +473,7 @@
 
   FIGS.acquisition = {
     w: 900, h: 620,
-    build(svg) {
+    build(svg, onlyA = false) {
       const A = D.acquisition, H = 620;
       const ax0 = 86, ax1 = 470, top = 64, base = H - 104;
       const Y = d3.scaleLinear().domain([-0.3, 3.4]).range([base, top]);
@@ -484,7 +484,7 @@
       yAxis(g, Y, ax0, [0, 1, 2, 3], d3.format("~g"));
       g.append("line").attr("x1", ax0).attr("x2", ax1).attr("y1", base).attr("y2", base).attr("stroke", "#444").attr("stroke-width", 1.3);
       g.append("line").attr("x1", ax0).attr("x2", ax1).attr("y1", Y(0)).attr("y2", Y(0)).attr("stroke", "#555").attr("stroke-width", 1.5);
-      title(g, ax0 - 30, top - 26, "a", "Held-out Energy-OOD");
+      title(g, ax0 - 30, top - 26, onlyA ? "" : "a", "Held-out Energy-OOD");
       text(g, 22, (top + base) / 2, "gain over random (meV/atom)  →", { rotate: -90, anchor: "middle", size: 19 });
       const steps = { "HF-only": [], "LF→HF": [] };
       PROTOCOLS.forEach((p) => {
@@ -507,6 +507,7 @@
         });
         text(g, X(d3.mean(xs[p])), base + 66, p, { anchor: "middle", size: 22, weight: 700, color: PCOL[p] });
       });
+      if (onlyA) return [(anim) => steps["HF-only"].forEach((f) => f(anim)), (anim) => steps["LF→HF"].forEach((f) => f(anim))];
       // (b) energy quantiles of the selected configurations, one panel per protocol
       const bx0 = 580, bx1 = 892, Q = A.quantiles, edges = Q.bins;
       const XB = d3.scaleLinear().domain([0.55, 1.0]).range([bx0, bx1]);
@@ -1187,6 +1188,8 @@
       }, s[1], s[3]];
     },
   };
+  /* Paper Fig. 6a only (teaser 2 in the 10-minute talk): 0 HF-only gains · 1 LF→HF gains. */
+  FIGS.acquisition_a = { w: 500, h: 620, build(svg) { return FIGS.acquisition.build(svg, true); } };
   FIGS.wish_band = { w: 960, h: 600, build(svg) { const s = FIGS.wish.build(svg); return [s[0]]; } };
 
   /* Paper Fig. 2 without the EU-focus step (teaser in the 10-minute talk). */
