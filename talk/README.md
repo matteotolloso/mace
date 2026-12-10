@@ -5,7 +5,7 @@ talk at the Representations for the Physical Sciences (RPS) workshop, NeurIPS 20
 Aim: catch attention and send people to the poster. 14 main slides build the concepts one per
 slide, each title a hook to start from (atomistic model; forces/MD; trained on low- or high-fidelity simulations; pretrain → fine-tune;
 silent failure; predict its own error; ranking vs calibration; two sources of uncertainty and the variance
-decomposition; the two shifts; the questions we started from), then two teaser results (paper Figs. 2 and 5) and a poster slide. After them, a
+decomposition; the two shifts; the active-learning question we started from), then two teaser results (paper Figs. 2 and 6a) and a poster slide. After them, a
 "More results" section keeps the former 20-minute result slides (Figs. 2–6, mechanism,
 take-home) for spare time or questions, then 6 backup slides. The result slides redraw the paper's figures,
 animated, from the same numbers. Their structure follows the PhD-review deck: the title states

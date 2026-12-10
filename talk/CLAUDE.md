@@ -16,7 +16,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
   experts get curious and newcomers can follow; only two
-  results are shown (teasers); the rest is for the poster, spare time or questions.
+  results are shown (teasers: final ranking/calibration, Fig. 2; active-learning gain, Fig. 6a); the rest is for the poster, spare time or questions.
 - Intro revised 2026-12-06 (user): no dataset sizes in the main slides (technical detail for the
   poster); fidelities as "the model learns from simulations, low or high fidelity"; ranking and
   calibration first as the ideal (error bar = error), ranking as "often a good start" (sorting by error bar sorts the errors); AU/EU first
@@ -159,6 +159,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
 | `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
+| `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only: 0 HF-only gains · 1 LF→HF gains |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -186,9 +187,9 @@ Main slides (timed, sum 600 s):
 | 8 | What makes a good error bar? (calibration · ENCE, ranking · AUSE; no ideal / good-start labels on the slide) | 50 | `jobs`; click 1 ranking |
 | 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
-| 11 | Can uncertainty tell us what to compute next? | 50 | acquisition questions; click 1 "First: what does pretraining do…" + chips + HF-only / LF→HF definition |
+| 11 | Can uncertainty tell us what to compute next? | 50 | active-learning loop (train → predict → pick largest error bars → simulate, repeat); click 1 "First: what does pretraining do…" + HF-only / LF→HF chips |
 | 12 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
-| 13 | Teaser: calibration is lost while training on accurate labels | 75 | `hfstage`; clicks 1 calibration sweep, 2 poster pointer |
+| 13 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning) | 75 | `acquisition_a`; clicks 1 LF→HF gains + finding, 2 larger gain, 3 So |
 | 14 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and

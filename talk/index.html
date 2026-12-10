@@ -182,23 +182,31 @@
     like those a hot simulation visits. Errors will be larger; do the error bars grow with them?</aside>
 </section>
 
-<!-- ============================================================ 11 The questions -->
+<!-- ============================================================ 11 Active learning question -->
 <section data-timing="50">
   <h2>Can uncertainty tell us what to compute next?</h2>
-  <div class="findings big" style="margin: 50px 0 0 0; gap: 34px; max-width: 1350px">
-    <div class="fd enter d1"><div class="n">1</div><div><b>Can we have uncertainty-guided data acquisition?</b><span>compute new reference labels where the model is unsure</span></div></div>
-    <div class="fd enter d2"><div class="n">2</div><div><b>Can the <span class="eu">epistemic</span> and <span class="au">aleatoric</span> signals guide it in both configuration space and fidelity level?</b><span>which configuration to label next, and at which fidelity</span></div></div>
+  <div class="loop enter d1">
+    <div class="lcard"><b>Train</b><span>on the labels we have</span></div><div class="larr">→</div>
+    <div class="lcard"><b>Predict</b><span>with an error bar</span></div><div class="larr">→</div>
+    <div class="lcard hot"><b>Pick</b><span>the largest error bars</span></div><div class="larr">→</div>
+    <div class="lcard"><b>Simulate</b><span>accurate labels there</span></div>
   </div>
-  <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 56px">
-    <p style="font-size: 40px; font-weight: 700">First: what does pretraining on low fidelity do to the <span class="orange">uncertainty</span>?</p>
-    <div class="chips" style="margin-top: 26px"><span>ranking?</span><span>calibration?</span><span>AU vs EU?</span><span>under shift?</span><span>during training?</span></div>
-    <p style="font-size: 25px; color: var(--muted); margin-top: 30px"><span class="hf">HF-only</span>: accurate labels only &nbsp;vs&nbsp; <span class="lfhf">LF→HF</span>: pretrained, then fine-tuned · ANI-1x · ensembles of 10 · 5 data splits</p>
+  <svg class="enter d2" viewBox="0 0 1460 110" style="width: 1460px; display: block; margin: 0 auto">
+    <defs><marker id="loopArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#13897d"/></marker></defs>
+    <path d="M1290,6 C1290,96 1290,96 1180,96 L280,96 C170,96 170,96 170,14" fill="none" stroke="#13897d" stroke-width="4" marker-end="url(#loopArr)"/>
+    <text x="730" y="84" text-anchor="middle" font-size="28" font-weight="700" fill="#13897d" font-family="Inter, sans-serif">repeat: active learning</text>
+  </svg>
+  <div class="fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 60px">
+    <p style="font-size: 40px; font-weight: 700">First: what does pretraining do to the <span class="orange">uncertainty</span>?</p>
+    <div class="chips" style="margin-top: 26px"><span><b class="hf">HF-only</b>: accurate labels only</span><span><b class="lfhf">LF→HF</b>: pretrained, then fine-tuned</span></div>
   </div>
-  <aside class="notes">[6:00 → 6:50] Can uncertainty tell us what to compute next? That is what we asked when we started this work. And
-    can its two parts, epistemic and aleatoric, guide that choice both in configuration space and in fidelity: which
-    configuration to label, and with which method? (click) Before that, a first question: what does pretraining on low
-    fidelity do to the uncertainty? Its ranking, its calibration, its two parts, under shift, along training. We compare
-    training on the accurate labels only with pretraining, then fine-tuning. Two results now.</aside>
+  <div class="foot">Schematic. ANI-1x · ensembles of 10 · 5 data splits.</div>
+  <aside class="notes">[6:00 → 6:50] Can uncertainty tell us what to compute next? That is what we asked when we started. The
+    loop: train on the labels we have, predict with an error bar, pick the configurations with the largest error bars, run
+    the expensive simulation only there, and repeat. That is active learning, and it needs exactly the ranking from before;
+    ideally the two parts of the uncertainty would also tell us at which fidelity to compute. (click) But first: what does
+    pretraining on low fidelity do to the uncertainty? We compare training on the accurate labels only with pretraining,
+    then fine-tuning. Two results.</aside>
 </section>
 
 <!-- ============================================================ 12 Teaser 1 (paper Fig. 2) -->
@@ -221,23 +229,26 @@
     the model knows which predictions are wrong, not always by how much.</aside>
 </section>
 
-<!-- ============================================================ 13 Teaser 2 (paper Fig. 5) -->
+<!-- ============================================================ 13 Teaser 2 (paper Fig. 6a) -->
 <section data-timing="75">
-  <h2>Calibration is lost while training on accurate labels</h2>
-  <p class="sub">Training dynamics, out-of-domain test sets</p>
-  <div class="result">
-    <div class="d3fig" data-fig="hfstage" style="width: 860px"></div>
-    <div class="findings" style="margin-top: 40px; gap: 30px">
-      <div class="fd enter d2"><div class="n">1</div><div><b>Pretraining ranks better at once</b><span>from the first accurate-label epoch (a, b)</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n bad">2</div><div><b>Then calibration breaks</b><span>much faster after pretraining (c, d)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="2"><span class="k">Why?</span> Come to the poster.</div>
+  <h2>Pretrained uncertainty picks better new data</h2>
+  <p class="sub">One round of active learning on high-energy shapes</p>
+  <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
+    <div class="d3fig" data-fig="acquisition_a"></div>
+    <div class="findings big" style="margin-top: 90px; gap: 34px">
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>Uncertainty beats random</b><span>for both recipes</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Pretraining gives a larger gain</b><span>2.3–2.5 vs 0.8–1.6 meV/atom</span></div></div>
+      <div class="so big fragment fade-up" data-fragment-index="3"><span class="k">So:</span> pretrained uncertainty is the better guide to the next simulation.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <div class="foot">x axis: epochs on accurate labels · <span class="hf">teal</span> from scratch, <span class="lfhf">red</span> from the pretrained model · AU dashed, EU dotted, TU solid</div>
-  <aside class="notes">[8:05 → 9:20] Now along training, on accurate labels, out-of-domain test sets. Top: ranking. With pretraining,
-    red, ranking is better from the first epoch. (click) Bottom: calibration. It breaks for both recipes, much faster after
-    pretraining, mostly through the aleatoric part. (click) Why? That's on the poster.</aside>
+  <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
+  <aside class="notes">[8:05 → 9:20] Back to our starting question. One round of active learning on high-energy shapes: pick new
+    configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
+    drops than with random picks. Teal, from scratch: uncertainty already helps. (click) Red, pretrained: uncertainty beats
+    random for both recipes. (click) And the gain is larger after pretraining, 2.3 to 2.5 versus 0.8 to 1.6 meV/atom, even
+    though the pretrained model was already more accurate. (click) So pretrained uncertainty is the better guide to the next
+    simulation: better ranking pays off, even when calibration does not hold.</aside>
 </section>
 
 <!-- ============================================================ 14 Poster -->
@@ -247,9 +258,9 @@
       <div class="kick enter">COME TO THE POSTER</div>
       <h1 class="enter d1" style="font-size: 60px">More at the poster</h1>
       <ul class="enter d2 poster-q">
-        <li>Why do the error bars shrink?</li>
+        <li>How do ranking and calibration change during training?</li>
+        <li>Why do the error bars become too small?</li>
         <li>Does the kind of shift matter?</li>
-        <li>Is pretrained uncertainty a better guide for choosing new data?</li>
         <li>Can recalibration fix it?</li>
       </ul>
       <div class="authors enter d3" style="font-size: 26px; margin-top: 40px">Matteo Tolloso · Davide Bacciu · Luigi Bonati<br>
@@ -258,8 +269,8 @@
     <div class="enter d2" style="text-align: center"><div style="display: inline-block; background: #fff; padding: 18px; border-radius: 14px">
       <img src="assets/qr_code.svg" alt="QR code to github.com/matteotolloso/mace" style="width: 320px; height: 320px; display: block"></div></div>
   </div>
-  <aside class="notes">[9:20 → 10:00] At the poster: why the error bars shrink, how the kind of shift matters, whether pretrained
-    uncertainty is a better guide for picking new data, and whether recalibration fixes it. Code and splits are public. Thanks!</aside>
+  <aside class="notes">[9:20 → 10:00] At the poster: how ranking and calibration change along training, why the error bars become
+    too small, how the kind of shift matters, and whether recalibration fixes it. Code and splits are public. Thanks!</aside>
 </section>
 
 <!-- ============================================================ Extra (if time / Q&A) -->
