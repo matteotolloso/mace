@@ -1025,101 +1025,134 @@
     },
   };
 
-  /* Slide 12 recap: the two recipes as training timelines. An epoch cursor sweeps both at once (as in the
-     decomposition figure) and draws the measured AU and EU ranking error (AUSE, Energy-OOD test set, mean over
-     5 splits; LF→HF from D.decomposition, HF-only from D.hf_dynamics) above each bar. */
-  FIGS.setup = {
-    w: 1440, h: 300,
-    build(svg) {
-      const g = svg.append("g"), arr = arrowDefs(svg, "#444");
-      const x0 = 250, U = 270, bh = 42, sh = 62;
-      const X = d3.scaleLinear().domain([0, 400]).range([x0, x0 + 4 * U]);
-      const SEG = { LF: { fill: "#f7f5d4", stroke: "#b8b06a", label: "cheap labels" }, HF: { fill: "#d9f1cc", stroke: "#74ab5f", label: "accurate labels" } };
-      const dec = D.decomposition.energy.ood.AUSE, hfd = D.hf_dynamics.energy["HF-only"].AUSE;
-      const rows = [
-        ["HF-only", 36, [["HF", 0, 300]], hfd],
-        ["LF→HF", 154, [["LF", 0, 300], ["HF", 300, 400]], dec],
-      ];
-      const vals = rows.flatMap((r) => ["AU", "EU"].flatMap((k) => r[3][k].mean)).filter(Number.isFinite);
-      const lo = d3.min(vals), hi = d3.max(vals);
-      const panels = [];
-      rows.forEach(([name, y, segs, ser]) => {
-        const yb = y + sh;  // bar top; curves live in [y, yb - 8]
-        text(g, x0 - 30, yb + bh / 2, name, { anchor: "end", size: 32, weight: 700, color: PCOL[name], baseline: "central" });
-        const P = sweepPanel(g, X, y, yb + bh);
-        segs.forEach(([k, a, b]) => {
-          const S = SEG[k];
-          P.data.append("rect").attr("x", X(a)).attr("y", yb).attr("width", X(b) - X(a)).attr("height", bh).attr("rx", 9)
-            .attr("fill", S.fill).attr("stroke", S.stroke).attr("stroke-width", 2.4);
-          text(P.data, (X(a) + X(b)) / 2, yb + bh / 2, S.label, { anchor: "middle", size: 24, baseline: "central" });
-        });
-        const Y = d3.scaleLinear().domain([lo, hi]).range([yb - 8, y]);
-        ["AU", "EU"].forEach((k) => {
-          const pts = ser[k].epoch.map((e, i) => [e, ser[k].mean[i]]).filter((d) => Number.isFinite(d[1]));
-          P.data.append("path").attr("d", d3.line().x((d) => X(d[0])).y((d) => Y(d[1]))(pts)).attr("fill", "none")
-            .attr("stroke", SCOL[k]).attr("stroke-width", 3).attr("stroke-dasharray", DASH[k]);
-        });
-        panels.push(P);
-      });
-      g.append("line").attr("x1", x0).attr("x2", X(400) + 50).attr("y1", 272).attr("y2", 272).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
-      [0, 100, 200, 300, 400].forEach((e) => {
-        g.append("line").attr("x1", X(e)).attr("x2", X(e)).attr("y1", 272).attr("y2", 279).attr("stroke", "#444").attr("stroke-width", 1.4);
-        text(g, X(e), 296, String(e), { anchor: "middle", size: 19, color: MUTED });
-      });
-      text(g, x0 - 30, 278, "epoch", { anchor: "end", size: 21, color: MUTED, baseline: "central" });
-      legend(svg, [
-        { line: true, color: SCOL.AU, dash: DASH.AU, label: "AU" }, { line: true, color: SCOL.EU, dash: DASH.EU, label: "EU" },
-      ], x0, 16, 21, 22);
-      text(g, x0 + 165, 16, "ranking error on the high-energy test set, measured all along training", { size: 21, color: MUTED, baseline: "central" });
-      const counter = text(g, X(400), 16, "", { anchor: "end", size: 22, weight: 700, color: INK, baseline: "central" });
-      const run = sweeper(panels, counter, (e) => (e >= 399.5 ? "" : `epoch ${Math.round(e)}`));
-      return [(anim) => run(0, 400, 4200, anim, 300)];
-    },
-  };
+  /* Slide 12 recap: one box per paper result figure (Figs. 2-6), each a reduced, quickly animated version.
+     Box k appears at step k-1 (box 1 on slide entry); real data from D, as in the full figures. */
+  const MW = 460, MH = 230, ML = 62, MR = 446, MT = 18, MB = 178;
+  function miniBox(k, play) {
+    return {
+      w: MW, h: MH,
+      build(svg) {
+        const g = svg.append("g"), run = play(g, svg);
+        return d3.range(5).map((i) => (i === k - 1 ? run : () => {}));
+      },
+    };
+  }
+  const miniYLabel = (g, str) => text(g, 16, (MT + MB) / 2, str, { rotate: -90, anchor: "middle", size: 18, color: MUTED });
 
-  /* Slide 12, column 1: the ensemble figure played straight through (members, EU, AU, TU) at click 1. */
-  FIGS.setup_ensemble = {
-    w: 920, h: 470,
-    build(svg) {
-      const g = svg.append("g").attr("opacity", 0), s = FIGS.ensemble.build(g);
-      return [() => {}, (anim) => {
-        tr(g, anim, 200).attr("opacity", 1);
-        if (!anim) { s.forEach((f) => f(false)); return; }
-        s[0](true);
-        [[s[1], 2100], [s[2], 2700], [s[3], 3300]].forEach(([f, t]) => setTimeout(() => { if (g.node().isConnected) f(true); }, t));
-      }];
-    },
-  };
+  /* Fig. 2: TU ranking error on the four test sets, HF-only then LF→HF. */
+  FIGS.mini2 = miniBox(1, (g) => {
+    const F = D.final, tests = ["System-ID", "System-OOD", "Energy-ID", "Energy-OOD"];
+    const labs = ["system ID", "system OOD", "energy ID", "energy OOD"];
+    const X = d3.scalePoint().domain(tests).range([ML + 45, MR - 30]);
+    const Y = d3.scaleLinear().domain([0.1, 0.36]).range([MB, MT]);
+    grid(g, Y, [0.1, 0.2, 0.3], ML, MR, false);
+    yAxis(g, Y, ML, [0.1, 0.2, 0.3], d3.format(".1f"));
+    miniYLabel(g, "ranking error ←");
+    tests.forEach((t, i) => text(g, X(t), MB + 26, labs[i], { anchor: "middle", size: 17, color: MUTED }));
+    const items = [];
+    PROTOCOLS.forEach((pr, pi) => tests.forEach((t, ti) => {
+      const v = F[t][pr].AUSE.TU, x = X(t) + (pi ? 13 : -13);
+      const ci = g.append("line").attr("x1", x).attr("x2", x).attr("y1", Y(v[0])).attr("y2", Y(v[0])).attr("stroke", PCOL[pr]).attr("stroke-width", 2.4);
+      const m = marker(g, "TU", x, Y(v[0]), 15, PCOL[pr], { scale: 0.001 });
+      items.push({ ci, m, v, Y, d: pi * 900 + ti * 120 });
+    }));
+    return (anim) => items.forEach((it) => {
+      grow(it.m, anim, it.d);
+      tr(it.ci, anim, 500, it.d + 200).attr("y1", it.Y(it.v[1])).attr("y2", it.Y(it.v[2]));
+    });
+  });
 
-  /* Slide 12, column 3: how to read the two scores (as in the rankcal figure): a hollow in-distribution point
-     travels to a filled out-of-distribution one. Schematic. */
-  FIGS.setup_scores = {
-    w: 460, h: 250,
-    build(svg) {
-      const g = svg.append("g").attr("opacity", 0), arr = arrowDefs(svg, "#444");
-      const ax = 70, ay = 210, aw = 360, ah = 190;
-      g.append("line").attr("x1", ax).attr("x2", ax + aw).attr("y1", ay).attr("y2", ay).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
-      g.append("line").attr("x1", ax).attr("x2", ax).attr("y1", ay).attr("y2", ay - ah).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
-      text(g, ax + aw, ay + 28, "calibration error (ENCE)", { anchor: "end", size: 21 });
-      text(g, ax - 18, ay - ah / 2, "ranking error (AUSE)", { anchor: "middle", size: 21, rotate: -90 });
-      text(g, ax + 12, ay - 12, "better", { size: 19, italic: true, color: MUTED });
-      const a = [ax + 90, ay - 120], b = [ax + 290, ay - 85];
-      const line = g.append("line").attr("x1", a[0]).attr("y1", a[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke", INK).attr("stroke-width", 2.4).attr("opacity", 0.7);
-      const hollow = marker(g, "TU", a[0], a[1], 22, INK, { hollow: true, scale: 0.001 });
-      const gf = g.append("g").attr("opacity", 0), filled = marker(gf, "TU", a[0], a[1], 22, INK);
-      const lid = text(g, a[0], a[1] - 26, "in distribution", { anchor: "middle", size: 20, color: MUTED }).attr("opacity", 0);
-      const lood = text(g, b[0], b[1] + 38, "out of distribution", { anchor: "middle", size: 20, color: MUTED }).attr("opacity", 0);
-      const noop = () => {};
-      return [noop, noop, noop, (anim) => {
-        tr(g, anim, 200).attr("opacity", 1);
-        grow(hollow, anim, 200); tr(lid, anim, 400, 300).attr("opacity", 1);
-        tr(gf, anim, 200, 1000).attr("opacity", 1);
-        tr(filled.outer, anim, 1400, 1000, d3.easeCubicInOut).attr("transform", `translate(${b[0]},${b[1]})`);
-        tr(line, anim, 1400, 1000, d3.easeCubicInOut).attr("x2", b[0]).attr("y2", b[1]);
-        tr(lood, anim, 400, 2300).attr("opacity", 1);
-      }];
-    },
-  };
+  /* Fig. 3: TU from in- to out-of-distribution, ranking vs calibration, for both shifts. */
+  FIGS.mini3 = miniBox(2, (g) => {
+    const F = D.final, pw = 180, gap = 22, items = [];
+    const Y = d3.scaleLinear().domain([0.1, 0.38]).range([MB, MT + 18]);
+    miniYLabel(g, "ranking error ←");
+    [["System", "new molecules"], ["Energy", "higher energies"]].forEach(([pre, name], k) => {
+      const x0 = ML + k * (pw + gap), X = d3.scaleLog().domain([0.2, 5]).range([x0, x0 + pw]);
+      g.append("rect").attr("x", x0).attr("y", MT + 8).attr("width", pw).attr("height", MB - MT - 8).attr("fill", "none").attr("stroke", "#bbb");
+      text(g, x0 + pw / 2, MT, name, { anchor: "middle", size: 18, weight: 600 });
+      PROTOCOLS.forEach((pr, pi) => {
+        const id = F[`${pre}-ID`][pr], ood = F[`${pre}-OOD`][pr];
+        const a = [X(id.ENCE.TU[0]), Y(id.AUSE.TU[0])], b = [X(ood.ENCE.TU[0]), Y(ood.AUSE.TU[0])];
+        const line = g.append("line").attr("x1", a[0]).attr("y1", a[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke", PCOL[pr]).attr("stroke-width", 2.6);
+        const h = marker(g, "TU", a[0], a[1], 15, PCOL[pr], { hollow: true, scale: 0.001 });
+        const gf = g.append("g").attr("opacity", 0), f = marker(gf, "TU", a[0], a[1], 15, PCOL[pr]);
+        items.push({ line, h, gf, f, a, b, d: k * 1100 + pi * 150 });
+      });
+    });
+    text(g, ML + pw + gap / 2, MB + 24, "calibration error →", { anchor: "middle", size: 17, color: MUTED });
+    text(g, ML + pw + gap / 2, MB + 46, "◇ in distribution  →  ◆ out of distribution", { anchor: "middle", size: 16, color: MUTED });
+    return (anim) => items.forEach((it) => {
+      grow(it.h, anim, it.d);
+      tr(it.gf, anim, 200, it.d + 400).attr("opacity", 1);
+      tr(it.f.outer, anim, 1100, it.d + 400, d3.easeCubicInOut).attr("transform", `translate(${it.b[0]},${it.b[1]})`);
+      tr(it.line, anim, 1100, it.d + 400, d3.easeCubicInOut).attr("x2", it.b[0]).attr("y2", it.b[1]);
+    });
+  });
+
+  /* Fig. 4: LF→HF calibration of AU, EU, TU on the energy-shift OOD test set, whole run (pretraining, then fine-tuning). */
+  FIGS.mini4 = miniBox(3, (g) => {
+    const S = D.decomposition.energy.ood.ENCE;
+    const X = d3.scaleLinear().domain([0, 400]).range([ML, MR]), Y = d3.scaleLog().domain([0.3, 300]).range([MB, MT]);
+    g.append("rect").attr("x", X(300)).attr("y", MT).attr("width", X(400) - X(300)).attr("height", MB - MT).attr("fill", FAINT);
+    grid(g, Y, [1, 10, 100], ML, MR, false);
+    yAxis(g, Y, ML, [1, 10, 100]);
+    xAxis(g, X, MB, [0, 100, 200, 300, 400]);
+    miniYLabel(g, "calibration error ←");
+    text(g, X(150), MT + 16, "pretraining (cheap)", { anchor: "middle", size: 17, color: MUTED });
+    text(g, X(350), MT + 16, "fine-tune", { anchor: "middle", size: 17, color: MUTED });
+    text(g, MR, MB + 44, "epoch", { anchor: "end", size: 17, color: MUTED });
+    const P = sweepPanel(g, X, MT, MB);
+    ["AU", "EU", "TU"].forEach((k) => series(P.data, X, Y, S[k], { color: SCOL[k], width: k === "TU" ? 3.2 : 2.6, dash: DASH[k], alpha: 1 }, 300));
+    const lg = g.append("g");
+    [["AU", 0], ["EU", 52], ["TU", 104]].forEach(([k, dx]) => {
+      lg.append("line").attr("x1", ML + 10 + dx).attr("x2", ML + 30 + dx).attr("y1", MB + 40).attr("y2", MB + 40).attr("stroke", SCOL[k]).attr("stroke-width", 3).attr("stroke-dasharray", DASH[k]);
+      text(lg, ML + 34 + dx, MB + 40, k, { size: 16, baseline: "central" });
+    });
+    const run = sweeper([P], null, null);
+    return (anim) => run(0, 400, 2600, anim, 200);
+  });
+
+  /* Fig. 5: AU calibration on the energy-shift OOD test set, accurate-label epochs only, both recipes. */
+  FIGS.mini5 = miniBox(4, (g) => {
+    const H = D.hf_dynamics.energy;
+    const X = d3.scaleLinear().domain([0, 300]).range([ML, MR]), Y = d3.scaleLog().domain([1, 300]).range([MB, MT]);
+    grid(g, Y, [1, 10, 100], ML, MR, false);
+    yAxis(g, Y, ML, [1, 10, 100]);
+    xAxis(g, X, MB, [0, 100, 200, 300]);
+    miniYLabel(g, "AU calibration error ←");
+    text(g, MR, MB + 44, "epochs on accurate labels", { anchor: "end", size: 17, color: MUTED });
+    const P = sweepPanel(g, X, MT, MB);
+    PROTOCOLS.forEach((pr) => series(P.data, X, Y, H[pr].ENCE.AU, { color: PCOL[pr], width: 3, dash: null, alpha: 1 }));
+    PROTOCOLS.forEach((pr, i) => text(g, X(165) + i * 100, MB - 16, pr, { size: 17, weight: 700, color: PCOL[pr], baseline: "central" }));
+    const run = sweeper([P], null, null);
+    return (anim) => run(0, 300, 2400, anim, 200);
+  });
+
+  /* Fig. 6a: acquisition gain over random picks, by signal, for both recipes. */
+  FIGS.mini6 = miniBox(5, (g) => {
+    const A = D.acquisition.gains, xs = { "HF-only": [0, 1, 2], "LF→HF": [3.6, 4.6, 5.6] };
+    const X = d3.scaleLinear().domain([-0.7, 6.3]).range([ML, MR]), Y = d3.scaleLinear().domain([0, 3.3]).range([MB, MT]);
+    grid(g, Y, [0, 1, 2, 3], ML, MR, false);
+    yAxis(g, Y, ML, [0, 1, 2, 3]);
+    miniYLabel(g, "gain over random →");
+    const items = [];
+    PROTOCOLS.forEach((pr, pi) => {
+      SIGNALS.forEach((sg, i) => {
+        const v = A[pr][sg], x = X(xs[pr][i]);
+        text(g, x, MB + 22, sg, { anchor: "middle", size: 16, color: MUTED });
+        const ci = g.append("line").attr("x1", x).attr("x2", x).attr("y1", Y(0)).attr("y2", Y(0)).attr("stroke", PCOL[pr]).attr("stroke-width", 2.6).attr("opacity", 0);
+        const gm = g.append("g").attr("opacity", 0), m = marker(gm, sg, x, Y(0), 15, PCOL[pr]);
+        items.push({ ci, gm, m, v, x, d: pi * 900 + i * 140 });
+      });
+      text(g, X(d3.mean(xs[pr])), MB + 44, pr, { anchor: "middle", size: 18, weight: 700, color: PCOL[pr] });
+    });
+    return (anim) => items.forEach((it) => {
+      tr(it.gm, anim, 150, it.d).attr("opacity", 1);
+      tr(it.m.outer, anim, 700, it.d, d3.easeBackOut).attr("transform", `translate(${it.x},${Y(it.v.mean)})`);
+      tr(it.ci, anim, 500, it.d + 300).attr("opacity", 1).attr("y1", Y(it.v.lo)).attr("y2", Y(it.v.hi));
+    });
+  });
 
   /* System shift: molecules never seen in training. */
   FIGS.shift_system = {

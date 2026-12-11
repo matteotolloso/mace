@@ -202,39 +202,41 @@
     uncertainty. Two results.</aside>
 </section>
 
-<!-- ============================================================ 12 Setup recap -->
+<!-- ============================================================ 12 Recap: five questions, five figures -->
 <section data-timing="60">
-  <h2>Two recipes, watched as they learn</h2>
-  <div class="d3fig" data-fig="setup" style="width: 1440px; margin: 10px auto 0 auto"></div>
-  <div class="setup-cols" style="margin-top: 22px">
-    <div class="fragment fade-up" data-fragment-index="1">
-      <div class="fd"><div class="n">1</div><div><b>Ensemble of 10 MACE models</b><span>mean-variance estimators: each predicts an energy and its variance</span></div></div>
-      <div class="d3fig" data-fig="setup_ensemble" style="width: 400px; margin: 4px 0 0 30px"></div>
-      <p class="setup-txt"><span class="au">AU</span>: mean variance · <span class="eu">EU</span>: disagreement<br><span class="tu">TU</span> = AU + EU, the error bar we report</p>
+  <h2>Five questions, one figure each</h2>
+  <div class="rq-grid">
+    <div class="rq-box">
+      <div class="rq-head"><span class="rq-tag">RQ1 · Fig. 2</span><b>At the end of training, is the uncertainty better?</b></div>
+      <div class="d3fig" data-fig="mini2"></div>
     </div>
-    <div class="fragment fade-up" data-fragment-index="2">
-      <div class="fd"><div class="n">2</div><div><b>In and out of distribution</b><span>for both shifts, test sets the model has not seen</span></div></div>
-      <table class="setup-tab">
-        <tr><th>shift</th><th>in distribution</th><th>out of distribution</th></tr>
-        <tr><td><b>System</b></td><td>known molecules</td><td>new molecules</td></tr>
-        <tr><td><b>Energy</b></td><td>low-energy shapes</td><td>high-energy shapes</td></tr>
-      </table>
+    <div class="rq-box fragment fade-up" data-fragment-index="1">
+      <div class="rq-head"><span class="rq-tag">RQ2 · Fig. 3</span><b>Does the kind of novelty matter?</b></div>
+      <div class="d3fig" data-fig="mini3"></div>
     </div>
-    <div class="fragment fade-up" data-fragment-index="3">
-      <div class="fd"><div class="n">3</div><div><b>Two scores, lower is better</b><span><b class="inl">Ranking</b>: does the uncertainty sort configurations from easy to hard? <b class="inl">Calibration</b>: is the error bar as large as the error?</span></div></div>
-      <div class="d3fig" data-fig="setup_scores" style="width: 340px; margin: 2px 0 0 60px"></div>
+    <div class="rq-box fragment fade-up" data-fragment-index="2">
+      <div class="rq-head"><span class="rq-tag">RQ3 · Fig. 4</span><b>During training, when is calibration lost?</b></div>
+      <div class="d3fig" data-fig="mini4"></div>
+    </div>
+    <div class="rq-box fragment fade-up" data-fragment-index="3">
+      <div class="rq-head"><span class="rq-tag">RQ3 · Fig. 5</span><b>On accurate labels, does pretraining change it?</b></div>
+      <div class="d3fig" data-fig="mini5"></div>
+    </div>
+    <div class="rq-box fragment fade-up" data-fragment-index="4">
+      <div class="rq-head"><span class="rq-tag">RQ4 · Fig. 6</span><b>Is it a better guide for choosing new data?</b></div>
+      <div class="d3fig" data-fig="mini6"></div>
     </div>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
-  <div class="foot">Curves: measured AU and EU ranking error (AUSE) on the energy-shift OOD test set, mean over 5 splits; columns 1 and 3 are schematic. ANI-1x.</div>
-  <aside class="notes">[6:50 → 7:50] So here is our experiment. Two recipes: from scratch on the accurate labels only, and
-    pretrained on the cheap labels then fine-tuned on the accurate ones. And we don't look only at the end: we measure the
-    uncertainty all along training, pretraining included; here, how well AU and EU rank the errors on the high-energy shapes.
-    (click) The uncertainty comes from an ensemble of ten MACE models; each one predicts an energy and its own variance. AU
-    is their average variance, EU their disagreement, and TU, the error bar we report, is the sum. (click) We test in and out
-    of distribution for both shifts: known versus new molecules, and low- versus high-energy shapes. (click) And two scores,
-    lower is better for both: ranking, does the uncertainty sort the configurations from easy to hard; calibration, is the
-    error bar as large as the error. Each test set becomes one point in this plane. First, the end of training.</aside>
+  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
+  <div class="foot"><span class="hf">Teal</span>: HF-only · <span class="lfhf">Red</span>: LF→HF · reduced versions of the paper's Figs. 2–6 (energy-shift OOD test set where one is picked) · means over 5 splits</div>
+  <aside class="notes">[6:50 → 7:50] To answer it we asked five questions, one figure each in the paper. One: at the end of
+    training, is the uncertainty better? Here the ranking error on the four test sets, teal from scratch, red pretrained.
+    (click) Two: does the kind of novelty matter? Each point moves from in distribution to out of distribution, for new
+    molecules and for higher energies. (click) Three: during training, when is calibration lost? The whole pretrained run,
+    pretraining then fine-tuning, for AU, EU and TU. (click) Four: on the accurate labels, does pretraining change that? The
+    two recipes side by side. (click) Five: is the uncertainty a better guide for choosing new data? The gain over random
+    picks. I'll show you two of them now; the rest is at the poster.</aside>
 </section>
 
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
