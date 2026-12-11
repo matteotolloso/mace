@@ -954,7 +954,8 @@
     },
   };
 
-  /* Slide 3: model right near its data, wrong far from it; a trajectory falls into a spurious minimum. */
+  /* Slide 6: model right near its data, wrong far from it; a trajectory falls into a spurious minimum.
+     Static (user, 2026-12-11): the slide shows the final state directly, no animation. */
   FIGS.failure = {
     w: 960, h: 600,
     build(svg) {
@@ -977,7 +978,7 @@
       halo(text(err, xh + 46, L.Y((E_MOD(HOLE) + E_REF(HOLE)) / 2), "error", { size: 24, weight: 700, color: "#c0443d", baseline: "central" }));
       const hl = halo(text(L.g, xh - 30, L.Y(E_MOD(HOLE)) + 6, "spurious minimum", { size: 24, weight: 700, color: "#c0443d", anchor: "end", baseline: "central" })).attr("opacity", 0);
       const place = (x) => ball.attr("cx", L.X(x)).attr("cy", L.Y(E_MOD(x)) - 17);
-      return [
+      const parts = [
         (anim) => { ref = refCurve(L, anim, 200); dots = dataDots(L, anim, 900); tr(leg, anim, 500, 300).attr("opacity", 1); },
         (anim) => { model = modelCurve(L, anim); tr(leg2, anim, 500).attr("opacity", 1); },
         (anim) => {
@@ -990,6 +991,7 @@
           tr(err, anim, 500, 3300).attr("opacity", 1);
         },
       ];
+      return [(anim) => parts.forEach((f) => f(false))];
     },
   };
 
