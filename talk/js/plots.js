@@ -1025,39 +1025,99 @@
     },
   };
 
-  /* Recap before the results: the two recipes as training timelines, uncertainty measured all along. Schematic. */
+  /* Slide 12 recap: the two recipes as training timelines. An epoch cursor sweeps both at once (as in the
+     decomposition figure) and draws the measured AU and EU ranking error (AUSE, Energy-OOD test set, mean over
+     5 splits; LF→HF from D.decomposition, HF-only from D.hf_dynamics) above each bar. */
   FIGS.setup = {
-    w: 1440, h: 380,
+    w: 1440, h: 300,
     build(svg) {
       const g = svg.append("g"), arr = arrowDefs(svg, "#444");
-      const x0 = 250, U = 270, bh = 62, rows = [["HF-only", 80, [["HF", 3]]], ["LF→HF", 230, [["LF", 3], ["HF", 1]]]];
+      const x0 = 250, U = 270, bh = 42, sh = 62;
+      const X = d3.scaleLinear().domain([0, 400]).range([x0, x0 + 4 * U]);
       const SEG = { LF: { fill: "#f7f5d4", stroke: "#b8b06a", label: "cheap labels" }, HF: { fill: "#d9f1cc", stroke: "#74ab5f", label: "accurate labels" } };
-      const parts = [];
-      rows.forEach(([name, y, segs]) => {
-        text(g, x0 - 30, y + bh / 2, name, { anchor: "end", size: 32, weight: 700, color: PCOL[name], baseline: "central" });
-        let x = x0;
-        segs.forEach(([k, n]) => {
-          const w = n * U, S = SEG[k];
-          const r = g.append("rect").attr("x", x).attr("y", y).attr("height", bh).attr("rx", 10).attr("width", 0)
+      const dec = D.decomposition.energy.ood.AUSE, hfd = D.hf_dynamics.energy["HF-only"].AUSE;
+      const rows = [
+        ["HF-only", 36, [["HF", 0, 300]], hfd],
+        ["LF→HF", 154, [["LF", 0, 300], ["HF", 300, 400]], dec],
+      ];
+      const vals = rows.flatMap((r) => ["AU", "EU"].flatMap((k) => r[3][k].mean)).filter(Number.isFinite);
+      const lo = d3.min(vals), hi = d3.max(vals);
+      const panels = [];
+      rows.forEach(([name, y, segs, ser]) => {
+        const yb = y + sh;  // bar top; curves live in [y, yb - 8]
+        text(g, x0 - 30, yb + bh / 2, name, { anchor: "end", size: 32, weight: 700, color: PCOL[name], baseline: "central" });
+        const P = sweepPanel(g, X, y, yb + bh);
+        segs.forEach(([k, a, b]) => {
+          const S = SEG[k];
+          P.data.append("rect").attr("x", X(a)).attr("y", yb).attr("width", X(b) - X(a)).attr("height", bh).attr("rx", 9)
             .attr("fill", S.fill).attr("stroke", S.stroke).attr("stroke-width", 2.4);
-          const lab = text(g, x + w / 2, y + bh / 2, S.label, { anchor: "middle", size: 25, baseline: "central", color: INK }).attr("opacity", 0);
-          const dots = d3.range(0.5, n * 6, 1).map((i) => g.append("circle").attr("cx", x + (i * w) / (n * 6)).attr("cy", y - 16).attr("r", 0)
-            .attr("fill", "#5b6b71").attr("stroke", "white").attr("stroke-width", 1));
-          const t0 = (x - x0) * 2.2;
-          parts.push((anim) => {
-            tr(r, anim, w * 2.2, t0, d3.easeLinear).attr("width", w);
-            tr(lab, anim, 400, t0 + w * 1.1).attr("opacity", 1);
-            dots.forEach((d, i) => tr(d, anim, 250, t0 + ((i + 0.5) / dots.length) * w * 2.2).attr("r", 7));
-          });
-          x += w;
+          text(P.data, (X(a) + X(b)) / 2, yb + bh / 2, S.label, { anchor: "middle", size: 24, baseline: "central" });
         });
+        const Y = d3.scaleLinear().domain([lo, hi]).range([yb - 8, y]);
+        ["AU", "EU"].forEach((k) => {
+          const pts = ser[k].epoch.map((e, i) => [e, ser[k].mean[i]]).filter((d) => Number.isFinite(d[1]));
+          P.data.append("path").attr("d", d3.line().x((d) => X(d[0])).y((d) => Y(d[1]))(pts)).attr("fill", "none")
+            .attr("stroke", SCOL[k]).attr("stroke-width", 3).attr("stroke-dasharray", DASH[k]);
+        });
+        panels.push(P);
       });
-      g.append("line").attr("x1", x0).attr("x2", x0 + 4 * U + 60).attr("y1", 330).attr("y2", 330).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
-      text(g, x0 + 4 * U + 60, 362, "training epochs", { anchor: "end", size: 23, color: MUTED });
-      const key = g.append("g").attr("opacity", 0);
-      key.append("circle").attr("cx", x0 + 2).attr("cy", 22).attr("r", 7).attr("fill", "#5b6b71");
-      text(key, x0 + 18, 22, "AU, EU and TU measured on every test set, all along training", { size: 24, baseline: "central", color: INK, weight: 600 });
-      return [(anim) => { parts.forEach((f) => f(anim)); tr(key, anim, 500, 400).attr("opacity", 1); }];
+      g.append("line").attr("x1", x0).attr("x2", X(400) + 50).attr("y1", 272).attr("y2", 272).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
+      [0, 100, 200, 300, 400].forEach((e) => {
+        g.append("line").attr("x1", X(e)).attr("x2", X(e)).attr("y1", 272).attr("y2", 279).attr("stroke", "#444").attr("stroke-width", 1.4);
+        text(g, X(e), 296, String(e), { anchor: "middle", size: 19, color: MUTED });
+      });
+      text(g, x0 - 30, 278, "epoch", { anchor: "end", size: 21, color: MUTED, baseline: "central" });
+      legend(svg, [
+        { line: true, color: SCOL.AU, dash: DASH.AU, label: "AU" }, { line: true, color: SCOL.EU, dash: DASH.EU, label: "EU" },
+      ], x0, 16, 21, 22);
+      text(g, x0 + 165, 16, "ranking error on the high-energy test set, measured all along training", { size: 21, color: MUTED, baseline: "central" });
+      const counter = text(g, X(400), 16, "", { anchor: "end", size: 22, weight: 700, color: INK, baseline: "central" });
+      const run = sweeper(panels, counter, (e) => (e >= 399.5 ? "" : `epoch ${Math.round(e)}`));
+      return [(anim) => run(0, 400, 4200, anim, 300)];
+    },
+  };
+
+  /* Slide 12, column 1: the ensemble figure played straight through (members, EU, AU, TU) at click 1. */
+  FIGS.setup_ensemble = {
+    w: 920, h: 470,
+    build(svg) {
+      const g = svg.append("g").attr("opacity", 0), s = FIGS.ensemble.build(g);
+      return [() => {}, (anim) => {
+        tr(g, anim, 200).attr("opacity", 1);
+        if (!anim) { s.forEach((f) => f(false)); return; }
+        s[0](true);
+        [[s[1], 2100], [s[2], 2700], [s[3], 3300]].forEach(([f, t]) => setTimeout(() => { if (g.node().isConnected) f(true); }, t));
+      }];
+    },
+  };
+
+  /* Slide 12, column 3: how to read the two scores (as in the rankcal figure): a hollow in-distribution point
+     travels to a filled out-of-distribution one. Schematic. */
+  FIGS.setup_scores = {
+    w: 460, h: 250,
+    build(svg) {
+      const g = svg.append("g").attr("opacity", 0), arr = arrowDefs(svg, "#444");
+      const ax = 70, ay = 210, aw = 360, ah = 190;
+      g.append("line").attr("x1", ax).attr("x2", ax + aw).attr("y1", ay).attr("y2", ay).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
+      g.append("line").attr("x1", ax).attr("x2", ax).attr("y1", ay).attr("y2", ay - ah).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
+      text(g, ax + aw, ay + 28, "calibration error (ENCE)", { anchor: "end", size: 21 });
+      text(g, ax - 18, ay - ah / 2, "ranking error (AUSE)", { anchor: "middle", size: 21, rotate: -90 });
+      text(g, ax + 12, ay - 12, "better", { size: 19, italic: true, color: MUTED });
+      const a = [ax + 90, ay - 120], b = [ax + 290, ay - 85];
+      const line = g.append("line").attr("x1", a[0]).attr("y1", a[1]).attr("x2", a[0]).attr("y2", a[1]).attr("stroke", INK).attr("stroke-width", 2.4).attr("opacity", 0.7);
+      const hollow = marker(g, "TU", a[0], a[1], 22, INK, { hollow: true, scale: 0.001 });
+      const gf = g.append("g").attr("opacity", 0), filled = marker(gf, "TU", a[0], a[1], 22, INK);
+      const lid = text(g, a[0], a[1] - 26, "in distribution", { anchor: "middle", size: 20, color: MUTED }).attr("opacity", 0);
+      const lood = text(g, b[0], b[1] + 38, "out of distribution", { anchor: "middle", size: 20, color: MUTED }).attr("opacity", 0);
+      const noop = () => {};
+      return [noop, noop, noop, (anim) => {
+        tr(g, anim, 200).attr("opacity", 1);
+        grow(hollow, anim, 200); tr(lid, anim, 400, 300).attr("opacity", 1);
+        tr(gf, anim, 200, 1000).attr("opacity", 1);
+        tr(filled.outer, anim, 1400, 1000, d3.easeCubicInOut).attr("transform", `translate(${b[0]},${b[1]})`);
+        tr(line, anim, 1400, 1000, d3.easeCubicInOut).attr("x2", b[0]).attr("y2", b[1]);
+        tr(lood, anim, 400, 2300).attr("opacity", 1);
+      }];
     },
   };
 

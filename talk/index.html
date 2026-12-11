@@ -203,20 +203,38 @@
 </section>
 
 <!-- ============================================================ 12 Setup recap -->
-<section data-timing="40">
+<section data-timing="60">
   <h2>Two recipes, watched as they learn</h2>
-  <div class="d3fig" data-fig="setup" style="width: 1440px; margin: 50px auto 0 auto"></div>
-  <div class="cards" style="margin-top: 50px">
-    <div class="card enter d2"><p style="margin: 0"><b>Same uncertainty</b><br><span style="color: var(--muted)">ensemble of 10 MACE models: <span class="au" style="font-weight: 700">AU</span>, <span class="eu" style="font-weight: 700">EU</span>, TU</span></p></div>
-    <div class="card enter d3"><p style="margin: 0"><b>Four test sets</b><br><span style="color: var(--muted)">in and out of distribution, for both shifts</span></p></div>
-    <div class="card enter d4"><p style="margin: 0"><b>Two scores</b><br><span style="color: var(--muted)">ranking (AUSE) and calibration (ENCE)</span></p></div>
+  <div class="d3fig" data-fig="setup" style="width: 1440px; margin: 10px auto 0 auto"></div>
+  <div class="setup-cols" style="margin-top: 22px">
+    <div class="fragment fade-up" data-fragment-index="1">
+      <div class="fd"><div class="n">1</div><div><b>Ensemble of 10 MACE models</b><span>mean-variance estimators: each predicts an energy and its variance</span></div></div>
+      <div class="d3fig" data-fig="setup_ensemble" style="width: 400px; margin: 4px 0 0 30px"></div>
+      <p class="setup-txt"><span class="au">AU</span>: mean variance · <span class="eu">EU</span>: disagreement<br><span class="tu">TU</span> = AU + EU, the error bar we report</p>
+    </div>
+    <div class="fragment fade-up" data-fragment-index="2">
+      <div class="fd"><div class="n">2</div><div><b>In and out of distribution</b><span>for both shifts, test sets the model has not seen</span></div></div>
+      <table class="setup-tab">
+        <tr><th>shift</th><th>in distribution</th><th>out of distribution</th></tr>
+        <tr><td><b>System</b></td><td>known molecules</td><td>new molecules</td></tr>
+        <tr><td><b>Energy</b></td><td>low-energy shapes</td><td>high-energy shapes</td></tr>
+      </table>
+    </div>
+    <div class="fragment fade-up" data-fragment-index="3">
+      <div class="fd"><div class="n">3</div><div><b>Two scores, lower is better</b><span><b class="inl">Ranking</b>: does the uncertainty sort configurations from easy to hard? <b class="inl">Calibration</b>: is the error bar as large as the error?</span></div></div>
+      <div class="d3fig" data-fig="setup_scores" style="width: 340px; margin: 2px 0 0 60px"></div>
+    </div>
   </div>
-  <div class="foot">Schematic. ANI-1x · 5 data splits · results: 95% intervals over the splits.</div>
-  <aside class="notes">[6:50 → 7:30] So here is the experiment. Two recipes: from scratch on the accurate labels only, and pretrained
-    on the cheap labels then fine-tuned on the accurate ones. Both use the same uncertainty, an ensemble of ten MACE models
-    giving AU, EU and their sum TU; we test them in and out of distribution for both shifts, and score ranking and
-    calibration. And we don't look only at the end: we measure AU and EU all along training, pretraining included. First,
-    the end of training.</aside>
+  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
+  <div class="foot">Curves: measured AU and EU ranking error (AUSE) on the energy-shift OOD test set, mean over 5 splits; columns 1 and 3 are schematic. ANI-1x.</div>
+  <aside class="notes">[6:50 → 7:50] So here is our experiment. Two recipes: from scratch on the accurate labels only, and
+    pretrained on the cheap labels then fine-tuned on the accurate ones. And we don't look only at the end: we measure the
+    uncertainty all along training, pretraining included; here, how well AU and EU rank the errors on the high-energy shapes.
+    (click) The uncertainty comes from an ensemble of ten MACE models; each one predicts an energy and its own variance. AU
+    is their average variance, EU their disagreement, and TU, the error bar we report, is the sum. (click) We test in and out
+    of distribution for both shifts: known versus new molecules, and low- versus high-energy shapes. (click) And two scores,
+    lower is better for both: ranking, does the uncertainty sort the configurations from easy to hard; calibration, is the
+    error bar as large as the error. Each test set becomes one point in this plane. First, the end of training.</aside>
 </section>
 
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
@@ -233,7 +251,7 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[7:30 → 8:45] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
+  <aside class="notes">[7:50 → 9:05] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
     better everywhere. Panel a: pretraining lowers the error on every test set, as expected. (click) Ranking: better for all
     three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
     the model knows which predictions are wrong, not always by how much.</aside>
@@ -253,7 +271,7 @@
   </div>
   <span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[8:45 → 10:00] Back to our starting question. One round of active learning on high-energy shapes: pick new
+  <aside class="notes">[9:05 → 10:20] Back to our starting question. One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
     drops than with random picks. Teal, from scratch: every signal beats random, (click) and the epistemic part, EU, beats
     AU: a sign that this model still needs more data. (click) Red, pretrained: the three signals agree, and all of them gain
@@ -280,7 +298,7 @@
     <div class="enter d2" style="text-align: center"><div style="display: inline-block; background: #fff; padding: 18px; border-radius: 14px">
       <img src="assets/qr_code.svg" alt="QR code to github.com/matteotolloso/mace" style="width: 320px; height: 320px; display: block"></div></div>
   </div>
-  <aside class="notes">[10:00 → 10:40] At the poster: how ranking and calibration change along training, why the error bars become
+  <aside class="notes">[10:20 → 11:00] At the poster: how ranking and calibration change along training, why the error bars become
     too small, how the kind of shift matters, and whether recalibration fixes it. Code and splits are public. Thanks!</aside>
 </section>
 

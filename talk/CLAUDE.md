@@ -11,7 +11,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 10:40 (40 s over 10:00 since 2026-12-11, cuts pending), then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 11:00 (60 s over 10:00 since 2026-12-11, cuts pending), then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
@@ -164,6 +164,9 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
+| `setup` | Figs. 4–5 data | 1440 x 300 | 0 epoch sweep 0→400 over HF-only (0–300) and LF→HF (LF 0–300, HF 300–400) bars, drawing AU/EU AUSE on Energy-OOD (`decomposition.energy.ood`, `hf_dynamics.energy`) |
+| `setup_ensemble` | schematic | 920 x 470 | 0 hidden · 1 `ensemble` played through (members, EU, AU, TU) |
+| `setup_scores` | schematic | 460 x 250 | 0–2 hidden · 3 ranking/calibration plane, hollow ID point travels to filled OOD (right, slightly down, as the energy shift) |
 | `mechanism` | schematic | 860 x 620 | 0 train error + AU · 1 unseen error · 2 gap "error bars too small" |
 
 Schematics use synthetic, seeded numbers and must stay labelled as illustration/schematic on
@@ -174,7 +177,7 @@ calibration panels; RMSE and ENCE on log axes; plot fonts 19–21 px in a 900-un
 
 ### Slide catalogue (`index.html`)
 
-Main slides (timed, sum 640 s since the recap slide 12 was added on 2026-12-11: 40 s over 10:00, cuts pending with the user):
+Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 60 s over 10:00, cuts pending with the user):
 
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
@@ -189,7 +192,7 @@ Main slides (timed, sum 640 s since the recap slide 12 was added on 2026-12-11: 
 | 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 12 and defined in the footer of slide 13) |
-| 12 | Two recipes, watched as they learn (setup recap, user 2026-12-11: HF-only vs LF→HF as training timelines, AU/EU/TU measured all along training; cards: ensemble of 10, four test sets, AUSE/ENCE) | 40 | `setup`, no clicks |
+| 12 | Two recipes, watched as they learn (setup recap, user 2026-12-11: audience may not have the picture yet, so explained; animations borrowed from slides 21-22) | 60 | `setup` (epoch sweep over both timelines, real AU/EU AUSE curves); clicks 1 ensemble of 10 MVE + `setup_ensemble`, 2 ID/OOD table for both shifts, 3 two scores + `setup_scores` (ID→OOD travel, schematic) |
 | 13 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
 | 14 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; clicks 1 EU-beats-AU finding (HF-only only), 2 LF→HF gains + "signals agree, gain more", 3 So |
 | 15 | More at the poster (dark, QR) | 40 | — |
@@ -199,7 +202,7 @@ decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, n
 `data-timing`), then Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID,
 training curves, scope.
 
-Main-slide `data-timing` must sum to 600 (currently 640, see above); speaker notes of the main slides carry
+Main-slide `data-timing` must sum to 600 (currently 660, see above); speaker notes of the main slides carry
 `[m:ss → m:ss]` cumulative cues that must match the timings.
 
 ## Style rules
