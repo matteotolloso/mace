@@ -69,8 +69,6 @@
   <h2>Learning from simulations: cheap or accurate</h2>
   <div class="d3fig" data-fig="fidelity" style="width: 1440px; margin: 40px auto 0 auto"></div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <p class="one fragment fade-up" data-fragment-index="1" style="text-align: center; margin-top: 30px">High fidelity is closer to reality, and far more expensive: <b>few accurate labels</b>.</p>
-  <div class="foot">Schematic.</div>
   <aside class="notes">[1:15 → 1:55] Where does the model learn the energy from? From quantum-chemistry simulations of each
     configuration. The cheap ones, like DFT, are low fidelity: approximate, but we can afford many. (click) The accurate ones,
     like coupled cluster, are high fidelity: much closer to reality, and much more expensive, so we only get a few.</aside>
@@ -78,12 +76,12 @@
 
 <!-- ============================================================ 5 Recipe -->
 <section data-timing="30">
-  <h2>Best of both: pretrain cheap, fine-tune accurate</h2>
+  <h2>Pretrain cheap, fine-tune accurate</h2>
   <div style="display: grid; grid-template-columns: 560px 1fr; gap: 70px; margin-top: 20px; align-items: center">
     <img class="enter d1" src="assets/training.png" alt="Pretraining on many low-fidelity labels, then fine-tuning on few high-fidelity ones" style="height: 600px; width: auto; display: block; margin: 0 auto">
     <div class="findings big" style="gap: 36px">
       <div class="fd enter d2"><div class="n">1</div><div><b>Pretrain on many low-fidelity labels</b><span>learn the general picture cheaply</span></div></div>
-      <div class="fd enter d3"><div class="n">2</div><div><b>Fine-tune on few high-fidelity labels</b><span>more accurate; also how foundation models are adapted</span></div></div>
+      <div class="fd enter d3"><div class="n">2</div><div><b>Fine-tune on few high-fidelity labels</b><span> how foundation models are adapted</span></div></div>
     </div>
   </div>
   <aside class="notes">[1:55 → 2:25] Why choose? The standard path takes the best of both: pretrain on the many cheap labels, then fine-tune on the
@@ -97,14 +95,13 @@
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="failure"></div>
     <div class="findings big" style="margin-top: 60px; gap: 34px">
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>Right near its data</b><span>unconstrained far from it</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n bad">2</div><div><b>No warning</b><span>unphysical structures, or quietly wrong results</span></div></div>
+      <div class="fd"><div class="n">1</div><div><b>Right near its data</b><span>unconstrained far from it</span></div></div>
+      <div class="fd"><div class="n bad">2</div><div><b>No warning</b><span>unphysical structures, or quietly wrong results</span></div></div>
     </div>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Illustration, not data.</div>
-  <aside class="notes">[2:25 → 2:55] The model is right near its training data, (click) and unconstrained far from it.
-    (click) A simulation can wander there and fall into a minimum that does not exist. Nothing warns us: the model fails
+  <aside class="notes">[2:25 → 2:55] The model is right near its training data, and unconstrained far from it.
+    A simulation can wander there and fall into a minimum that does not exist. Nothing warns us: the model fails
     silently and the simulation goes on.</aside>
 </section>
 
