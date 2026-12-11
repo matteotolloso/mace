@@ -128,3 +128,12 @@ section.dark .poster-q li::marker { color: var(--orange); }
 .fd b .au, .fd b .eu { display: inline; font-size: inherit; margin: 0; } .fd b .au { color: var(--au); } .fd b .eu { color: var(--eu); }
 section.dark h1 .hl-mf { color: #7fd3c6; } section.dark h1 .hl-uq { color: #f08a5d; }
 .eq-int { font-size: 26px; color: var(--muted); text-align: center; margin: 2px 0 0 0; }
+
+/* Slide 12 setup recap */
+.setup-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 8px; }
+.setup-cols .fd b { font-size: 26px; } .setup-cols .fd span { font-size: 21px; }
+.setup-cols .fd span b.inl { display: inline; font-size: inherit; color: var(--ink, #1f2d33); }
+.setup-txt { font-size: 21px; margin: 4px 0 0 0; color: var(--muted); }
+.setup-tab { margin: 26px 0 0 0; border-collapse: collapse; font-size: 21px; }
+.setup-tab th { font-weight: 600; color: var(--muted); text-align: left; padding: 6px 14px 6px 0; font-size: 19px; white-space: nowrap; }
+.setup-tab td { padding: 10px 14px 10px 0; border-top: 1px solid #d8e2e4; }
