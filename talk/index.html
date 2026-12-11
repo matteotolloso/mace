@@ -96,7 +96,7 @@
     <div class="d3fig" data-fig="failure"></div>
     <div class="findings big" style="margin-top: 60px; gap: 34px">
       <div class="fd"><div class="n">1</div><div><b>Right near its data</b><span>unconstrained far from it</span></div></div>
-      <div class="fd"><div class="n bad">2</div><div><b>No warning</b><span>unphysical structures, or quietly wrong results</span></div></div>
+      <div class="fd"><div class="n bad">2</div><div><b>No warning</b><span>unphysical structures</span></div></div>
     </div>
   </div>
   <div class="foot">Illustration, not data.</div>
@@ -107,7 +107,7 @@
 
 <!-- ============================================================ 7 The wish -->
 <section data-timing="30">
-  <h2>What if the model told us its own error?</h2>
+  <h2>We want the model to signal its error</h2>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="wish_band"></div>
     <div style="margin-top: 150px; margin-left: -40px">
@@ -121,7 +121,7 @@
 
 <!-- ============================================================ 8 Ideal error bar / ranking -->
 <section data-timing="50">
-  <h2>What makes a good error bar?</h2>
+  <h2>What makes a good uncertainty?</h2>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="jobs"></div>
     <div class="findings big" style="margin-top: 70px; gap: 40px">
@@ -141,12 +141,12 @@
 
 <!-- ============================================================ 9 Two sources + decomposition -->
 <section data-timing="60">
-  <h2>Where does uncertainty come from?</h2>
+  <h2>Two sources of uncertainy</h2>
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 50px; margin-top: 10px">
     <div class="d3fig" data-fig="sources"></div>
     <div class="findings big" style="margin-top: 40px; gap: 34px">
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>no data to learn from; reducible: shrinks with more data</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: inherent randomness</b><span>noise in the data; irreducible: more data does not remove it</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>reducible: shrinks with more data</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: noise in the data</b><span> irreducible: more data does not remove it</span></div></div>
     </div>
   </div>
   <div class="fragment fade-up" data-fragment-index="3" style="margin-top: 6px">
@@ -166,7 +166,7 @@
 
 <!-- ============================================================ 10 Shifts -->
 <section data-timing="45">
-  <h2>What does “far from the data” mean?</h2>
+  <h2>We identified two types of shift</h2>
   <div class="d3fig" data-fig="shifts" style="width: 1460px; margin-top: 30px"></div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 18px">
@@ -229,18 +229,19 @@
   <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
     <div class="d3fig" data-fig="acquisition_a"></div>
     <div class="findings big" style="margin-top: 90px; gap: 34px">
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>Uncertainty beats random</b><span>for both recipes</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Pretraining gives a larger gain</b><span>2.3–2.5 vs 0.8–1.6 meV/atom</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>From scratch, EU beats AU</b><span>a sign the model needs more data</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Pretrained: signals agree, gain more</b><span>2.3–2.5 vs 0.8–1.6 meV/atom</span></div></div>
       <div class="so big fragment fade-up" data-fragment-index="3"><span class="k">So:</span> pretrained uncertainty is the better guide to the next simulation.</div>
     </div>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
   <aside class="notes">[8:05 → 9:20] Back to our starting question. One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
-    drops than with random picks. Teal, from scratch: uncertainty already helps. (click) Red, pretrained: uncertainty beats
-    random for both recipes. (click) And the gain is larger after pretraining, 2.3 to 2.5 versus 0.8 to 1.6 meV/atom, even
-    though the pretrained model was already more accurate. (click) So pretrained uncertainty is the better guide to the next
+    drops than with random picks. Teal, from scratch: every signal beats random, (click) and the epistemic part, EU, beats
+    AU: a sign that this model still needs more data. (click) Red, pretrained: the three signals agree, and all of them gain
+    more than from scratch, 2.3 to 2.5 versus 0.8 to 1.6 meV/atom, even though the pretrained model was already more
+    accurate. This is still the main message. (click) So pretrained uncertainty is the better guide to the next
     simulation: better ranking pays off, even when calibration does not hold.</aside>
 </section>
 
