@@ -207,36 +207,36 @@
   <h2>Five questions, one figure each</h2>
   <div class="rq-grid">
     <div class="rq-box">
-      <div class="rq-head"><span class="rq-tag">RQ1 · Fig. 2</span><b>At the end of training, is the uncertainty better?</b></div>
+      <div class="rq-head"><b>At the end of training, does pretraining on cheap labels change the quality of the error bars?</b></div>
       <div class="d3fig" data-fig="mini2"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="1">
-      <div class="rq-head"><span class="rq-tag">RQ2 · Fig. 3</span><b>Does the kind of novelty matter?</b></div>
+      <div class="rq-head"><b>Do the error bars react the same way to new molecules and to high-energy shapes?</b></div>
       <div class="d3fig" data-fig="mini3"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="2">
-      <div class="rq-head"><span class="rq-tag">RQ3 · Fig. 4</span><b>During training, when is calibration lost?</b></div>
+      <div class="rq-head"><b>How do the aleatoric and epistemic parts evolve while the model learns?</b></div>
       <div class="d3fig" data-fig="mini4"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="3">
-      <div class="rq-head"><span class="rq-tag">RQ3 · Fig. 5</span><b>On accurate labels, does pretraining change it?</b></div>
+      <div class="rq-head"><b>On the accurate labels, do the two recipes learn differently?</b></div>
       <div class="d3fig" data-fig="mini5"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="4">
-      <div class="rq-head"><span class="rq-tag">RQ4 · Fig. 6</span><b>Is it a better guide for choosing new data?</b></div>
+      <div class="rq-head"><b>Which uncertainty best chooses the next configurations to compute?</b></div>
       <div class="d3fig" data-fig="mini6"></div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
-  <div class="foot"><span class="hf">Teal</span>: HF-only · <span class="lfhf">Red</span>: LF→HF · reduced versions of the paper's Figs. 2–6 (energy-shift OOD test set where one is picked) · means over 5 splits</div>
-  <aside class="notes">[6:50 → 7:50] To answer it we asked five questions, one figure each in the paper. One: at the end of
-    training, is the uncertainty better? Here the ranking error on the four test sets, teal from scratch, red pretrained.
-    (click) Two: does the kind of novelty matter? Each point moves from in distribution to out of distribution, for new
-    molecules and for higher energies. (click) Three: during training, when is calibration lost? The whole pretrained run,
-    pretraining then fine-tuning, for AU, EU and TU. (click) Four: on the accurate labels, does pretraining change that? The
-    two recipes side by side. (click) Five: is the uncertainty a better guide for choosing new data? The gain over random
-    picks. I'll show you two of them now; the rest is at the poster.</aside>
+  <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
+  <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. Teal is the model
+    trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: at the end of training,
+    does pretraining change the quality of the error bars, how well they rank and how well they are sized? (click) Two: do
+    the error bars react the same way to new molecules and to high-energy shapes? (click) Three: how do the aleatoric and
+    epistemic parts evolve while the model learns, from pretraining to fine-tuning? (click) Four: on the accurate labels,
+    do the two recipes learn differently? (click) Five: which uncertainty best chooses the next
+    configurations to compute? I'll show you two answers now; the rest is at the poster.</aside>
 </section>
 
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->

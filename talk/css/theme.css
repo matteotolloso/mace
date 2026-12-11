@@ -133,6 +133,5 @@ section.dark h1 .hl-mf { color: #7fd3c6; } section.dark h1 .hl-uq { color: #f08a
 .rq-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 24px; margin-top: 22px; }
 .rq-box { grid-column: span 2; background: var(--card); border-radius: 16px; padding: 14px 18px 8px 18px; }
 .rq-box:nth-child(4) { grid-column: 2 / span 2; } .rq-box:nth-child(5) { grid-column: 4 / span 2; }
-.rq-head { min-height: 74px; } .rq-head b { display: block; font-size: 24px; line-height: 1.22; }
-.rq-tag { display: block; font-size: 17px; font-weight: 700; color: var(--orange); letter-spacing: .02em; margin-bottom: 2px; }
+.rq-head { min-height: 62px; margin-bottom: 6px; } .rq-head b { display: block; font-size: 24px; line-height: 1.22; }
 .rq-box .d3fig { width: 100%; }
