@@ -129,11 +129,10 @@ section.dark .poster-q li::marker { color: var(--orange); }
 section.dark h1 .hl-mf { color: #7fd3c6; } section.dark h1 .hl-uq { color: #f08a5d; }
 .eq-int { font-size: 26px; color: var(--muted); text-align: center; margin: 2px 0 0 0; }
 
-/* Slide 12 setup recap */
-.setup-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 8px; }
-.setup-cols .fd b { font-size: 26px; } .setup-cols .fd span { font-size: 21px; }
-.setup-cols .fd span b.inl { display: inline; font-size: inherit; color: var(--ink, #1f2d33); }
-.setup-txt { font-size: 21px; margin: 4px 0 0 0; color: var(--muted); }
-.setup-tab { margin: 26px 0 0 0; border-collapse: collapse; font-size: 21px; }
-.setup-tab th { font-weight: 600; color: var(--muted); text-align: left; padding: 6px 14px 6px 0; font-size: 19px; white-space: nowrap; }
-.setup-tab td { padding: 10px 14px 10px 0; border-top: 1px solid #d8e2e4; }
+/* Slide 12 recap: five research-question boxes (3 + 2) */
+.rq-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 24px; margin-top: 22px; }
+.rq-box { grid-column: span 2; background: var(--card); border-radius: 16px; padding: 14px 18px 8px 18px; }
+.rq-box:nth-child(4) { grid-column: 2 / span 2; } .rq-box:nth-child(5) { grid-column: 4 / span 2; }
+.rq-head { min-height: 74px; } .rq-head b { display: block; font-size: 24px; line-height: 1.22; }
+.rq-tag { display: block; font-size: 17px; font-weight: 700; color: var(--orange); letter-spacing: .02em; margin-bottom: 2px; }
+.rq-box .d3fig { width: 100%; }
