@@ -11,7 +11,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 14 main slides timed to 10:00, then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 10:40 (40 s over 10:00 since 2026-12-11, cuts pending), then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
@@ -119,6 +119,7 @@ Only these, all from the ledger table above; any new number needs a ledger sourc
 | TU ENCE ID→OOD ≈4× (HF-only), ≈7× (LF→HF); plot labels ×3.7 / ×7.0 computed from `data/` | Energy-ID/OOD TU ENCE: 0.444→1.637, 0.427→2.969 |
 | AU ENCE ≈80 / 200 after 100 fine-tuning epochs vs ≈14 / 70 after 300 from scratch | HF-stage dynamics: 81.909, 207.071 vs 13.640, 72.040 |
 | AU ~100× worse (error bars far too small) | LF→HF fine-tuning AU ENCE, e.g. id 0.210→67.2, ood 3.4→207 (paper: "two orders of magnitude") |
+| From scratch EU beats AU; pretrained, the three signals agree (slide 14, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
 | Acquisition gain 2.3–2.5 vs 0.8–1.6 meV/atom | AU/EU/TU gains 2.316/2.497/2.347 vs 0.807/1.603/1.140 |
 | RMSE before acquisition ≈59 vs ≈75 meV/atom | rmse_before 58.940 vs 75.485 |
 
@@ -173,7 +174,7 @@ calibration panels; RMSE and ENCE on log axes; plot fonts 19–21 px in a 900-un
 
 ### Slide catalogue (`index.html`)
 
-Main slides (timed, sum 600 s):
+Main slides (timed, sum 640 s since the recap slide 12 was added on 2026-12-11: 40 s over 10:00, cuts pending with the user):
 
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
@@ -182,22 +183,23 @@ Main slides (timed, sum 600 s):
 | 3 | The slope of the energy moves the atoms (F = −∇E) | 30 | `forces`; click 1 MD |
 | 4 | Learning from simulations: cheap or accurate (LF/HF) | 40 | `fidelity`; click 1 HF path |
 | 5 | Best of both: pretrain cheap, fine-tune accurate | 30 | training.png; two steps, no LF→HF/HF-only box |
-| 6 | When the model is wrong, nothing warns us | 30 | `failure`; clicks 1 model, 2 trajectory |
+| 6 | When the model is wrong, nothing warns us | 30 | `failure`, static (user 2026-12-11: final state shown directly, no clicks) |
 | 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
 | 8 | What makes a good error bar? (calibration · ENCE, ranking · AUSE; no ideal / good-start labels on the slide) | 50 | `jobs`; click 1 ranking |
 | 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
-| 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are defined in the footer of slide 12) |
-| 12 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
-| 13 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning) | 75 | `acquisition_a`; clicks 1 LF→HF gains + finding, 2 larger gain, 3 So |
-| 14 | More at the poster (dark, QR) | 40 | — |
+| 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 12 and defined in the footer of slide 13) |
+| 12 | Two recipes, watched as they learn (setup recap, user 2026-12-11: HF-only vs LF→HF as training timelines, AU/EU/TU measured all along training; cards: ensemble of 10, four test sets, AUSE/ENCE) | 40 | `setup`, no clicks |
+| 13 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
+| 14 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; clicks 1 EU-beats-AU finding (HF-only only), 2 LF→HF gains + "signals agree, gain more", 3 So |
+| 15 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
 `data-timing`), then Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID,
 training curves, scope.
 
-Main-slide `data-timing` must keep summing to 600; speaker notes of the main slides carry
+Main-slide `data-timing` must sum to 600 (currently 640, see above); speaker notes of the main slides carry
 `[m:ss → m:ss]` cumulative cues that must match the timings.
 
 ## Style rules

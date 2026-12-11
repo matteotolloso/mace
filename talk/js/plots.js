@@ -1025,6 +1025,42 @@
     },
   };
 
+  /* Recap before the results: the two recipes as training timelines, uncertainty measured all along. Schematic. */
+  FIGS.setup = {
+    w: 1440, h: 380,
+    build(svg) {
+      const g = svg.append("g"), arr = arrowDefs(svg, "#444");
+      const x0 = 250, U = 270, bh = 62, rows = [["HF-only", 80, [["HF", 3]]], ["LF→HF", 230, [["LF", 3], ["HF", 1]]]];
+      const SEG = { LF: { fill: "#f7f5d4", stroke: "#b8b06a", label: "cheap labels" }, HF: { fill: "#d9f1cc", stroke: "#74ab5f", label: "accurate labels" } };
+      const parts = [];
+      rows.forEach(([name, y, segs]) => {
+        text(g, x0 - 30, y + bh / 2, name, { anchor: "end", size: 32, weight: 700, color: PCOL[name], baseline: "central" });
+        let x = x0;
+        segs.forEach(([k, n]) => {
+          const w = n * U, S = SEG[k];
+          const r = g.append("rect").attr("x", x).attr("y", y).attr("height", bh).attr("rx", 10).attr("width", 0)
+            .attr("fill", S.fill).attr("stroke", S.stroke).attr("stroke-width", 2.4);
+          const lab = text(g, x + w / 2, y + bh / 2, S.label, { anchor: "middle", size: 25, baseline: "central", color: INK }).attr("opacity", 0);
+          const dots = d3.range(0.5, n * 6, 1).map((i) => g.append("circle").attr("cx", x + (i * w) / (n * 6)).attr("cy", y - 16).attr("r", 0)
+            .attr("fill", "#5b6b71").attr("stroke", "white").attr("stroke-width", 1));
+          const t0 = (x - x0) * 2.2;
+          parts.push((anim) => {
+            tr(r, anim, w * 2.2, t0, d3.easeLinear).attr("width", w);
+            tr(lab, anim, 400, t0 + w * 1.1).attr("opacity", 1);
+            dots.forEach((d, i) => tr(d, anim, 250, t0 + ((i + 0.5) / dots.length) * w * 2.2).attr("r", 7));
+          });
+          x += w;
+        });
+      });
+      g.append("line").attr("x1", x0).attr("x2", x0 + 4 * U + 60).attr("y1", 330).attr("y2", 330).attr("stroke", "#444").attr("stroke-width", 1.6).attr("marker-end", arr);
+      text(g, x0 + 4 * U + 60, 362, "training epochs", { anchor: "end", size: 23, color: MUTED });
+      const key = g.append("g").attr("opacity", 0);
+      key.append("circle").attr("cx", x0 + 2).attr("cy", 22).attr("r", 7).attr("fill", "#5b6b71");
+      text(key, x0 + 18, 22, "AU, EU and TU measured on every test set, all along training", { size: 24, baseline: "central", color: INK, weight: 600 });
+      return [(anim) => { parts.forEach((f) => f(anim)); tr(key, anim, 500, 400).attr("opacity", 1); }];
+    },
+  };
+
   /* System shift: molecules never seen in training. */
   FIGS.shift_system = {
     w: 680, h: 360,

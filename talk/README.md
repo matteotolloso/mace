@@ -22,7 +22,7 @@ the folder works offline and can be copied as a whole.
 | Key | Action |
 |---|---|
 | → / Space / clicker | next step (plot animation or text), then next slide |
-| `S` | speaker view: notes, next slide, timer and pacing (10:00 over the 14 main slides) |
+| `S` | speaker view: notes, next slide, timer and pacing (10:40 over the 15 main slides; target 10:00) |
 | `R` | replay the plot animation of the current slide |
 | `F` / `B` / `Esc` | full screen / black screen / overview |
 
