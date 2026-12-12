@@ -35,18 +35,20 @@
 </section>
 
 <!-- ============================================================ 2 Atomistic model -->
-<section data-timing="30">
+<section class="title-first" data-timing="30">
   <h2>Atoms in, energy out</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="d3fig" data-fig="pes_model" style="width: 1460px; margin: 90px auto 0 auto"></div>
   <div class="foot">A machine-learned interatomic potential. MACE: Batatia et al., NeurIPS 2022.</div>
-  <aside class="notes">[0:15 → 0:45] Atoms in, energy out: that is an atomistic model. It takes the atoms of a configuration, which element they
+  <aside class="notes">[0:15 → 0:45] Atoms in, energy out. (click) That is an atomistic model: it takes the atoms of a configuration, which element they
     are and where they are, and a neural network, in our case MACE, returns one number: the energy of that specific
     configuration.</aside>
 </section>
 
 <!-- ============================================================ 3 Forces -> MD -->
-<section data-timing="30">
+<section class="title-first" data-timing="30">
   <h2>The slope of the energy moves the atoms</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 40px">
     <div class="d3fig" data-fig="forces"></div>
     <div style="margin-top: 40px">
@@ -59,24 +61,26 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration.</div>
-  <aside class="notes">[0:45 → 1:15] Why do we want the energy? Because its slope moves the atoms: its gradient with respect to the positions gives the force on each
+  <aside class="notes">[0:45 → 1:15] Why do we want the energy? (click) Because its slope moves the atoms: its gradient with respect to the positions gives the force on each
     atom. (click) Move the atoms along the forces, step after step, millions of times: that is molecular dynamics, near
     quantum accuracy for a fraction of the cost.</aside>
 </section>
 
 <!-- ============================================================ 4 Fidelities -->
-<section data-timing="40">
+<section class="title-first" data-timing="40">
   <h2>Learning from simulations: cheap or accurate</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="d3fig" data-fig="fidelity" style="width: 1440px; margin: 40px auto 0 auto"></div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <aside class="notes">[1:15 → 1:55] Where does the model learn the energy from? From quantum-chemistry simulations of each
+  <aside class="notes">[1:15 → 1:55] Where does the model learn the energy from? (click) From quantum-chemistry simulations of each
     configuration. The cheap ones, like DFT, are low fidelity: approximate, but we can afford many. (click) The accurate ones,
     like coupled cluster, are high fidelity: much closer to reality, and much more expensive, so we only get a few.</aside>
 </section>
 
 <!-- ============================================================ 5 Recipe -->
-<section data-timing="30">
+<section class="title-first" data-timing="30">
   <h2>Pretrain cheap, fine-tune accurate</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div style="display: grid; grid-template-columns: 560px 1fr; gap: 70px; margin-top: 20px; align-items: center">
     <img class="enter d1" src="assets/training.png" alt="Pretraining on many low-fidelity labels, then fine-tuning on few high-fidelity ones" style="height: 600px; width: auto; display: block; margin: 0 auto">
     <div class="findings big" style="gap: 36px">
@@ -84,14 +88,15 @@
       <div class="fd enter d3"><div class="n">2</div><div><b>Fine-tune on few high-fidelity labels</b><span> how foundation models are adapted</span></div></div>
     </div>
   </div>
-  <aside class="notes">[1:55 → 2:25] Why choose? The standard path takes the best of both: pretrain on the many cheap labels, then fine-tune on the
+  <aside class="notes">[1:55 → 2:25] Why choose? (click) The standard path takes the best of both: pretrain on the many cheap labels, then fine-tune on the
     few accurate ones; the same pattern as adapting a foundation model to your own data. It gives better accuracy. We compare
     it with training on the accurate labels only.</aside>
 </section>
 
 <!-- ============================================================ 6 Silent failure -->
-<section data-timing="30">
+<section class="title-first" data-timing="30">
   <h2>When the model is wrong, nothing warns us</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="failure"></div>
     <div class="findings big" style="margin-top: 60px; gap: 34px">
@@ -100,14 +105,15 @@
     </div>
   </div>
   <div class="foot">Illustration, not data.</div>
-  <aside class="notes">[2:25 → 2:55] The model is right near its training data, and unconstrained far from it.
+  <aside class="notes">[2:25 → 2:55] When the model is wrong, nothing warns us. (click) The model is right near its training data, and unconstrained far from it.
     A simulation can wander there and fall into a minimum that does not exist. Nothing warns us: the model fails
     silently and the simulation goes on.</aside>
 </section>
 
 <!-- ============================================================ 7 The wish -->
-<section data-timing="30">
+<section class="title-first" data-timing="30">
   <h2>We want the model to signal its error</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="wish_band"></div>
     <div style="margin-top: 150px; margin-left: -40px">
@@ -115,13 +121,14 @@
     </div>
   </div>
   <div class="foot">Illustration, not data.</div>
-  <aside class="notes">[2:55 → 3:25] What if the model told us its own error? An error bar on every prediction, small near the data
+  <aside class="notes">[2:55 → 3:25] What if the model told us its own error? (click) An error bar on every prediction, small near the data
     and large far from it. Then we would know when to stop the simulation, or where to compute new data.</aside>
 </section>
 
 <!-- ============================================================ 8 Ideal error bar / ranking -->
-<section data-timing="50">
+<section class="title-first" data-timing="50">
   <h2>What makes a good uncertainty?</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 900px 1fr">
     <div class="d3fig" data-fig="jobs"></div>
     <div class="findings big" style="margin-top: 70px; gap: 40px">
@@ -131,7 +138,7 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration, not data. AUSE: area under the sparsification error; ENCE: expected normalized calibration error; lower is better for both.</div>
-  <aside class="notes">[3:25 → 4:15] What makes a good error bar? Seven predictions: grey is the actual error, orange the error bar. Ideally the error
+  <aside class="notes">[3:25 → 4:15] What makes a good error bar? (click) Seven predictions: grey is the actual error, orange the error bar. Ideally the error
     bar is exactly the error: the model knows by how much it is wrong. That's calibration, scored by ENCE. (click) In
     practice the size is often off; here the error bars are far too small. But they are still in the right order: sort the
     predictions by error bar and the errors come out sorted too. That's ranking, scored by AUSE, and it is already a good
@@ -140,8 +147,9 @@
 </section>
 
 <!-- ============================================================ 9 Two sources + decomposition -->
-<section data-timing="60">
+<section class="title-first" data-timing="60">
   <h2>Two sources of uncertainy</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 50px; margin-top: 10px">
     <div class="d3fig" data-fig="sources"></div>
     <div class="findings big" style="margin-top: 40px; gap: 34px">
@@ -156,7 +164,7 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Illustration. Decomposition: Kendall &amp; Gal 2017. We estimate it with an ensemble of 10 MACE models, each predicting an energy and its variance.</div>
-  <aside class="notes">[4:15 → 5:15] Where does uncertainty come from? Classically, two sources. (click) Epistemic: lack of
+  <aside class="notes">[4:15 → 5:15] Where does uncertainty come from? (click) Classically, two sources. (click) Epistemic: lack of
     knowledge. Here there is no data, so the model cannot know; with more data it shrinks. (click) Aleatoric: inherent
     randomness. Here the data themselves are noisy, and no amount of data removes that. (click) Formally, the law of total
     variance splits the total uncertainty, TU, in two: the spread we expect for a given model, aleatoric, plus the spread
@@ -165,8 +173,9 @@
 </section>
 
 <!-- ============================================================ 10 Shifts -->
-<section data-timing="45">
+<section class="title-first" data-timing="45">
   <h2>We identified two types of shift</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="d3fig" data-fig="shifts" style="width: 1460px; margin-top: 30px"></div>
   <span class="fragment step" data-fragment-index="1"></span>
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 18px">
@@ -174,14 +183,15 @@
     <div class="so fragment fade-up" data-fragment-index="1"><span class="k">Energy shift:</span> new shapes</div>
   </div>
   <div class="foot">Schematic. Energy shift: trained on the lower-energy shapes of each molecule, tested on the higher-energy ones.</div>
-  <aside class="notes">[5:15 → 6:00] What does "far from the data" mean? Two kinds of shift. First, molecules the model has never seen: new
+  <aside class="notes">[5:15 → 6:00] What does "far from the data" mean? (click) Two kinds of shift. First, molecules the model has never seen: new
     chemistry, so we expect the epistemic part to react. (click) Second, the same molecules in higher-energy, distorted shapes,
     like those a hot simulation visits. Errors will be larger; do the error bars grow with them?</aside>
 </section>
 
 <!-- ============================================================ 11 Acquisition question -->
-<section data-timing="50">
+<section class="title-first" data-timing="50">
   <h2>What to compute next, and at which fidelity?</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1460px; display: block; margin: 150px auto 0 auto">
     <defs><marker id="acqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5a9"/></marker></defs>
     <line x1="470" y1="105" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="105" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/>
@@ -195,7 +205,7 @@
     <text x="1230" y="384" text-anchor="middle" font-size="26" font-weight="600" fill="#5b6b71" font-family="Inter, sans-serif">two choices</text>
   </svg>
   <div class="foot">Our starting question (schematic). ANI-1x · ensembles of 10 · 5 data splits.</div>
-  <aside class="notes">[6:00 → 6:50] What should we compute next, and at which fidelity? That is what we asked when we started.
+  <aside class="notes">[6:00 → 6:50] What should we compute next, and at which fidelity? (click) That is what we asked when we started.
     Active learning already uses uncertainty to pick where to run the next simulation. But our uncertainty has two parts,
     epistemic and aleatoric, and with several fidelities we have two choices: which configuration, and whether to compute it
     cheap or accurate. Can the two parts guide both choices? But first, we had to understand what pretraining on low fidelity does to the
@@ -203,8 +213,9 @@
 </section>
 
 <!-- ============================================================ 12 Recap: five questions, five figures -->
-<section data-timing="60">
+<section class="title-first" data-timing="60">
   <h2>Research questions</h2>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="rq-grid">
     <div class="rq-box">
       <div class="rq-head"><b>At the end of training, does pretraining on cheap labels change the quality of the error bars?</b></div>
@@ -230,7 +241,7 @@
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
   <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
-  <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. Teal is the model
+  <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. (click) Teal is the model
     trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: at the end of training,
     does pretraining change the quality of the error bars, how well they rank and how well they are sized? (click) Two: do
     the error bars react the same way to new molecules and to high-energy shapes? (click) Three: how do the aleatoric and
@@ -240,9 +251,10 @@
 </section>
 
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
-<section data-timing="75">
+<section class="title-first" data-timing="75">
   <h2>Pretraining improves ranking, not always calibration</h2>
   <p class="sub">At the end of training</p>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result">
     <div class="d3fig" data-fig="final_short"></div>
     <div class="findings" style="margin-top: 40px; gap: 30px">
@@ -253,16 +265,17 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[7:50 → 9:05] Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
+  <aside class="notes">[7:50 → 9:05] (click) Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
     better everywhere. Panel a: pretraining lowers the error on every test set, as expected. (click) Ranking: better for all
     three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
     the model knows which predictions are wrong, not always by how much.</aside>
 </section>
 
 <!-- ============================================================ 14 Teaser 2 (paper Fig. 6a) -->
-<section data-timing="75">
+<section class="title-first" data-timing="75">
   <h2>Pretrained uncertainty picks better new data</h2>
   <p class="sub">One round of active learning on high-energy shapes</p>
+  <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
     <div class="d3fig" data-fig="acquisition_a"></div>
     <div class="findings big" style="margin-top: 90px; gap: 34px">
@@ -273,7 +286,7 @@
   </div>
   <span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[9:05 → 10:20] Back to our starting question. One round of active learning on high-energy shapes: pick new
+  <aside class="notes">[9:05 → 10:20] Back to our starting question. (click) One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
     drops than with random picks. Teal, from scratch: every signal beats random, (click) and the epistemic part, EU, beats
     AU: a sign that this model still needs more data. (click) Red, pretrained: the three signals agree, and all of them gain
@@ -636,12 +649,22 @@
   document.querySelectorAll(".d3fig").forEach((el) => figures.set(el, new UQFigures.Figure(el)));
   const figuresIn = (slide) => [...slide.querySelectorAll(".d3fig")].map((el) => figures.get(el));
   const stepsShown = (slide) => slide.querySelectorAll(".fragment.step.visible").length;
+  /* Title-first slides open with the title only; the gate fragment (first click) shows the content. */
+  function gate(slide) {
+    const open = !slide.classList.contains("title-first") || !!slide.querySelector(".fragment.gate.visible");
+    slide.classList.toggle("gate-open", open);
+    if (!open) figuresIn(slide).forEach((f) => f.clear());
+    return open;
+  }
   function sync(slide) {
+    if (!gate(slide)) return;
     const n = stepsShown(slide);
     figuresIn(slide).forEach((f) => f.goto(n, n === 0));  // animate on entry, jump when coming back
   }
   function onFragment() {
-    const slide = Reveal.getCurrentSlide(), n = stepsShown(slide);
+    const slide = Reveal.getCurrentSlide();
+    if (!gate(slide)) return;
+    const n = stepsShown(slide);
     figuresIn(slide).forEach((f) => { if (f.n !== n) f.goto(n, n === f.n + 1); });
   }
   Reveal.initialize({
@@ -657,7 +680,7 @@
   Reveal.on("fragmentshown", onFragment);
   Reveal.on("fragmenthidden", onFragment);
   Reveal.addKeyBinding({keyCode: 82, key: "R", description: "Replay the animation"},
-    () => figuresIn(Reveal.getCurrentSlide()).forEach((f) => f.replay()));
+    () => { const s = Reveal.getCurrentSlide(); if (s.classList.contains("gate-open")) figuresIn(s).forEach((f) => f.replay()); });
 </script>
 </body>
 </html>

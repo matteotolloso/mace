@@ -136,6 +136,12 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
   slide becomes visible (count of visible `.step` spans; their index only sets the click).
   Put the step span and the finding it illustrates on the same `data-fragment-index`.
   Fragments that are not `.step` (findings, So box) never trigger plot steps.
+- Title first (user, 2026-12-12): main slides 2–14 carry `class="title-first"` and a
+  `<span class="fragment gate" data-fragment-index="0">` after the `h2` (and `.sub`). They open
+  with the title only; the gate (first click) fades the content in and plays figure step 0 and the
+  `.enter` animations. Click numbers in the catalogue below count after the gate (so "click 1" is
+  the second press). Speaker notes put `(click)` after the hook sentence. New main slides follow
+  the same pattern; print/PDF shows everything.
 - Keys: `S` speaker view (notes + pacing), `R` replay current plot animation, `F` full screen.
 - Print/PDF (`?print-pdf`): every figure is drawn in its final state (`Figure.last()`).
 - Epoch sweeps clip each panel to the current epoch (`sweepPanel`/`sweeper`) and show a live
