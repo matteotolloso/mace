@@ -165,6 +165,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a noisy region + one prediction · 1 EU band "lack of knowledge" · 2 AU band "inherent randomness" (no ensemble yet) |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
+| `sources_eu` | schematic | 960 x 560 | slide 9: 0 `sources` steps 0+1 (data, then EU band) · 1 AU band |
 | `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
 | `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only: 0 HF-only gains · 1 LF→HF gains |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
@@ -193,7 +194,7 @@ Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 
 | 6 | When the model is wrong, nothing warns us | 30 | `failure`, static (user 2026-12-11: final state shown directly, no clicks) |
 | 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
 | 8 | What makes a good error bar? (calibration · ENCE, ranking · AUSE; no ideal / good-start labels on the slide) | 50 | `jobs`; click 1 ranking |
-| 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU) | 60 | `sources`; clicks 1 EU, 2 AU, 3 theory formula |
+| 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU; no "Theory:" label, user 2026-12-12) | 60 | `sources_eu`: content click shows data + EU band + EU point together; clicks 1 AU, 2 formula |
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 12 and defined in the footer of slide 13) |
 | 12 | Research questions (recap; title by the user 2026-12-11, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |

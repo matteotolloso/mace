@@ -1313,6 +1313,18 @@
       }, s[1], s[3]];
     },
   };
+  /* Slide 9 (user 2026-12-12): data, prediction and the EU band in one step (the click that shows the content), then AU. */
+  FIGS.sources_eu = {
+    w: 960, h: 560,
+    build(svg) {
+      const g = svg.append("g"), s = FIGS.sources.build(g);
+      return [(anim) => {
+        s[0](anim);
+        if (!anim) { s[1](false); return; }
+        setTimeout(() => { if (g.node().isConnected) s[1](true); }, 2700);
+      }, s[2]];
+    },
+  };
   /* Paper Fig. 6a only (teaser 2 in the 10-minute talk): 0 HF-only gains · 1 LF→HF gains. */
   FIGS.acquisition_a = { w: 500, h: 620, build(svg) { return FIGS.acquisition.build(svg, true); } };
   FIGS.wish_band = { w: 960, h: 600, build(svg) { const s = FIGS.wish.build(svg); return [s[0]]; } };
