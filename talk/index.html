@@ -161,12 +161,13 @@
 <!-- ============================================================ 10 Acquisition question -->
 <section data-timing="50">
   <h2>What to compute next, and at which fidelity?</h2>
-  <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1460px; display: block; margin: 150px auto 0 auto">
+  <p class="sub">Efficient active learning?</p>
+  <svg class="enter d1" viewBox="0 0 1460 390" style="width: 1460px; display: block; margin: 100px auto 0 auto">
     <defs><marker id="acqArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa5a9"/></marker></defs>
     <line x1="470" y1="105" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="105" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="105" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/><line x1="470" y1="285" x2="1010" y2="285" stroke="#9aa5a9" stroke-width="3.5" stroke-dasharray="10,8" marker-end="url(#acqArr)"/>
     <rect x="40" y="40" width="420" height="130" rx="18" fill="#fbecdc" stroke="#d9822b" stroke-width="3"/><text x="250" y="98" text-anchor="middle" font-size="38" font-weight="700" fill="#d9822b" font-family="Inter, sans-serif">Epistemic</text><text x="250" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">lack of knowledge</text>
     <rect x="40" y="220" width="420" height="130" rx="18" fill="#e1eaf6" stroke="#2f6fc0" stroke-width="3"/><text x="250" y="278" text-anchor="middle" font-size="38" font-weight="700" fill="#2f6fc0" font-family="Inter, sans-serif">Aleatoric</text><text x="250" y="318" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">inherent randomness</text>
-    <rect x="1020" y="40" width="420" height="130" rx="18" fill="#e9f1f0" stroke="#13897d" stroke-width="3"/><text x="1230" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="#1f2d33" font-family="Inter, sans-serif">Which configuration?</text><text x="1230" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">where to simulate next</text>
+    <rect x="1020" y="40" width="420" height="130" rx="18" fill="#e9f1f0" stroke="#13897d" stroke-width="3"/><text x="1230" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="#1f2d33" font-family="Inter, sans-serif">Which configuration?</text><text x="1230" y="138" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">cover molecular space</text>
     <rect x="1020" y="220" width="420" height="130" rx="18" fill="#e9f1f0" stroke="#13897d" stroke-width="3"/><text x="1230" y="278" text-anchor="middle" font-size="34" font-weight="700" fill="#1f2d33" font-family="Inter, sans-serif">Which fidelity?</text><text x="1230" y="318" text-anchor="middle" font-size="26" fill="#5b6b71" font-family="Inter, sans-serif">cheap or accurate</text>
     <circle cx="740" cy="195" r="52" fill="#ffffff" stroke="#13897d" stroke-width="4"/>
     <text x="740" y="221" text-anchor="middle" font-size="76" font-weight="800" fill="#13897d" font-family="Inter, sans-serif">?</text>
@@ -183,7 +184,7 @@
 
 <!-- ============================================================ 11 Recap: five questions, five figures -->
 <section data-timing="60">
-  <h2>Experimental setting</h2>
+  <h2>Experiments</h2>
   <div class="rq-grid">
     <div class="rq-box">
       <div class="rq-head"><b>How does pretraining on cheap labels change the quality of the uncertainty?</b></div>
