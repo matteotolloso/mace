@@ -144,6 +144,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
   (`decomposition`), 25 (`acquisition`).
 - Keys: `S` speaker view (notes + pacing), `R` replay current plot animation, `F` full screen.
 - Print/PDF (`?print-pdf`): every figure is drawn in its final state (`Figure.last()`).
+- The title slide carries a `.pdf-only` link to the online deck (matteotolloso.github.io/talks/uqmf), shown only in print/PDF.
 - Epoch sweeps clip each panel to the current epoch (`sweepPanel`/`sweeper`) and show a live
   "epoch N" label; focus steps dim other panels (`DIM` = 0.14) or other signals.
 
