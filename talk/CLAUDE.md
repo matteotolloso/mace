@@ -11,7 +11,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 15 main slides timed to 11:00 (60 s over 10:00 since 2026-12-11, cuts pending), then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 14 main slides timed to 10:10 (slide 8 "What makes a good error bar?" removed 2026-12-12 by the user), then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
@@ -26,7 +26,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Titles are hooks (user, 2026-12-10): each intro title is the sentence the speaker starts from, no subtitle
   (folded into the title); questions mark the turning points (7 wish, 8 good error bar, 9 sources, 10 shifts,
   11 acquisition), so the audience notices the change of slide and the story reads as a chain of questions.
-  The two teasers keep "finding as title" without subtitle (user removed them 2026-12-12; slide 14 titled "Data selection cycle").
+  The two teasers keep "finding as title" without subtitle (user removed them 2026-12-12; slide 13 titled "Data selection cycle").
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
@@ -119,7 +119,7 @@ Only these, all from the ledger table above; any new number needs a ledger sourc
 | TU ENCE ID→OOD ≈4× (HF-only), ≈7× (LF→HF); plot labels ×3.7 / ×7.0 computed from `data/` | Energy-ID/OOD TU ENCE: 0.444→1.637, 0.427→2.969 |
 | AU ENCE ≈80 / 200 after 100 fine-tuning epochs vs ≈14 / 70 after 300 from scratch | HF-stage dynamics: 81.909, 207.071 vs 13.640, 72.040 |
 | AU ~100× worse (error bars far too small) | LF→HF fine-tuning AU ENCE, e.g. id 0.210→67.2, ood 3.4→207 (paper: "two orders of magnitude") |
-| From scratch EU beats AU; pretrained, the three signals agree (slide 14, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
+| From scratch EU beats AU; pretrained, the three signals agree (slide 13, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
 | Acquisition gain 2.3–2.5 vs 0.8–1.6 meV/atom | AU/EU/TU gains 2.316/2.497/2.347 vs 0.807/1.603/1.140 |
 | RMSE before acquisition ≈59 vs ≈75 meV/atom | rmse_before 58.940 vs 75.485 |
 
@@ -166,13 +166,13 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `sources` | schematic | 960 x 560 | 0 1-D data with a gap and a noisy region + one prediction · 1 EU band "lack of knowledge" · 2 AU band "inherent randomness" (no ensemble yet) |
 | `shift_system`, `shift_energy` | schematic | 680 x 360 | 0 training vs new molecules / low vs high energy |
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
-| `sources_eu` | schematic | 960 x 560 | slide 9: 0 `sources` steps 0+1 (data, then EU band) · 1 AU band |
+| `sources_eu` | schematic | 960 x 560 | slide 8: 0 `sources` steps 0+1 (data, then EU band) · 1 AU band |
 | `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
 | `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only: 0 HF-only gains · 1 LF→HF gains |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
-| `mini2`…`mini6` | Figs. 2–6, reduced | 460 x 230 | slide 12 boxes; `miniN` plays at step N−2 (box 1 on entry): 2 TU AUSE on four test sets · 3 TU ID→OOD travel, both shifts · 4 LF→HF Energy-OOD ENCE AU/EU/TU sweep 0–399 · 5 Energy-OOD AU ENCE on accurate labels, both recipes, sweep · 6 acquisition gains |
+| `mini2`…`mini6` | Figs. 2–6, reduced | 460 x 230 | slide 11 boxes; `miniN` plays at step N−2 (box 1 on entry): 2 TU AUSE on four test sets · 3 TU ID→OOD travel, both shifts · 4 LF→HF Energy-OOD ENCE AU/EU/TU sweep 0–399 · 5 Energy-OOD AU ENCE on accurate labels, both recipes, sweep · 6 acquisition gains |
 | `mechanism` | schematic | 860 x 620 | 0 train error + AU · 1 unseen error · 2 gap "error bars too small" |
 
 Schematics use synthetic, seeded numbers and must stay labelled as illustration/schematic on
@@ -183,7 +183,7 @@ calibration panels; RMSE and ENCE on log axes; plot fonts 19–21 px in a 900-un
 
 ### Slide catalogue (`index.html`)
 
-Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 60 s over 10:00, cuts pending with the user):
+Main slides (timed, sum 610 s since the ranking/calibration slide was removed on 2026-12-12):
 
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
@@ -194,21 +194,20 @@ Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 
 | 5 | Best of both: pretrain cheap, fine-tune accurate | 30 | training.png; two steps, no LF→HF/HF-only box |
 | 6 | When the model is wrong, nothing warns us | 30 | `failure`, static (user 2026-12-11: final state shown directly, no clicks) |
 | 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
-| 8 | What makes a good error bar? (calibration · ENCE, ranking · AUSE; no ideal / good-start labels on the slide) | 50 | `jobs`; click 1 ranking |
-| 9 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU; no "Theory:" label, user 2026-12-12) | 60 | `sources_eu`: content click shows data + EU band + EU point together; clicks 1 AU, 2 formula |
-| 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
-| 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 12 and defined in the footer of slide 13) |
-| 12 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
-| 13 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (fold 1: RMSE then AUSE on entry, item 1 visible); clicks 1 ENCE, 2 conclusion |
-| 14 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
-| 15 | More at the poster (dark, QR) | 40 | — |
+| 8 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU; no "Theory:" label, user 2026-12-12) | 60 | `sources_eu`: content click shows data + EU band + EU point together; clicks 1 AU, 2 formula |
+| 9 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
+| 10 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
+| 11 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
+| 12 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (fold 1: RMSE then AUSE on entry, item 1 visible); clicks 1 ENCE, 2 conclusion |
+| 13 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
+| 14 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
 `data-timing`), then Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID,
 training curves, scope.
 
-Main-slide `data-timing` must sum to 600 (currently 660, see above); speaker notes of the main slides carry
+Main-slide `data-timing` must sum to 600 (currently 610, see above); speaker notes of the main slides carry
 `[m:ss → m:ss]` cumulative cues that must match the timings.
 
 ## Style rules
