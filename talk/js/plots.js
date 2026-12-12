@@ -845,21 +845,22 @@
       coordLabel(labs, P[1][0], P[1][1] + 66, 2);
       coordLabel(labs, P[2][0], P[2][1] - 34, 3);
       coordLabel(labs, P[3][0], P[3][1] + 50, 4);
-      const a1 = g.append("line").attr("x1", 350).attr("x2", 350).attr("y1", cy).attr("y2", cy).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr);
+      const a1 = g.append("line").attr("x1", 350).attr("x2", 350).attr("y1", cy).attr("y2", cy).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr).attr("opacity", 0);
       const box = g.append("g").attr("opacity", 0);
       box.append("rect").attr("x", 420).attr("y", cy - 60).attr("width", 190).attr("height", 120).attr("rx", 16).attr("fill", "#e9f1f0").attr("stroke", "#13897d").attr("stroke-width", 2.4);
       text(box, 515, cy - 8, "ML model", { anchor: "middle", size: 27, weight: 700 });
       text(box, 515, cy + 28, "(MACE)", { anchor: "middle", size: 22, color: MUTED });
-      const a2 = g.append("line").attr("x1", 620).attr("x2", 620).attr("y1", cy).attr("y2", cy).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr);
+      const a2 = g.append("line").attr("x1", 620).attr("x2", 620).attr("y1", cy).attr("y2", cy).attr("stroke", "#444").attr("stroke-width", 2.6).attr("marker-end", arr).attr("opacity", 0);
       const eLab = g.append("g").attr("opacity", 0);
       text(eLab, 790, cy + 22, "E", { anchor: "middle", size: 72, weight: 800, color: "#13897d" });
       text(eLab, 790, cy + 72, "energy of the", { anchor: "middle", size: 23, color: MUTED });
       text(eLab, 790, cy + 100, "specific configuration", { anchor: "middle", size: 23, color: MUTED });
       return [(anim) => {
         tr(m.grp, anim, 500, 200).attr("opacity", 1); tr(labs, anim, 500, 600).attr("opacity", 1);
-        tr(a1, anim, 500, 1000).attr("x2", 408);
+        // arrows hidden while zero-length (else the arrowhead floats where the box appears)
+        tr(a1, anim, 500, 1000).attr("x2", 408).attr("opacity", 1);
         tr(box, anim, 500, 1300).attr("opacity", 1);
-        tr(a2, anim, 500, 1700).attr("x2", 690);
+        tr(a2, anim, 500, 1700).attr("x2", 690).attr("opacity", 1);
         tr(eLab, anim, 500, 2100).attr("opacity", 1);
       }];
     },
@@ -937,10 +938,12 @@
         const e = p.append("text").attr("x", 958).attr("y", y).attr("dominant-baseline", "central").attr("font-size", 44).attr("font-weight", 800).attr("font-style", "italic").attr("fill", INK);
         e.append("tspan").text("E");
         e.append("tspan").text(o.sub).attr("baseline-shift", "sub").attr("font-size", 24).attr("font-style", "normal");
-        p.append("path").attr("d", `M1040,${y} C1070,${y} 1070,250 1092,250`).attr("fill", "none").attr("stroke", "#444").attr("stroke-width", 2.4).attr("marker-end", arr);
+        // curve from E to a junction left of the box; the LF group also draws the shared stem + arrowhead
+        p.append("path").attr("d", `M1036,${y} C1064,${y} 1040,250 1066,250`).attr("fill", "none").attr("stroke", "#444").attr("stroke-width", 2.4);
+        if (o.stem) p.append("line").attr("x1", 1064).attr("x2", 1092).attr("y1", 250).attr("y2", 250).attr("stroke", "#444").attr("stroke-width", 2.4).attr("marker-end", arr);
         return p;
       };
-      const lf = path(130, { fill: "#f7f5d4", stroke: "#b8b06a", name: "Low fidelity", method: "e.g. DFT", method2: "density functional theory", acc: 3, cost: 1, sub: "LF" });
+      const lf = path(130, { fill: "#f7f5d4", stroke: "#b8b06a", name: "Low fidelity", method: "e.g. DFT", method2: "density functional theory", acc: 3, cost: 1, sub: "LF", stem: true });
       const hf = path(370, { fill: "#d9f1cc", stroke: "#74ab5f", name: "High fidelity", method: "e.g. CCSD(T)", method2: "coupled cluster", acc: 5, cost: 5, sub: "HF" });
       const box = g.append("g").attr("opacity", 0);
       box.append("rect").attr("x", 1100).attr("y", 185).attr("width", 215).attr("height", 130).attr("rx", 16).attr("fill", "#e9f1f0").attr("stroke", "#13897d").attr("stroke-width", 2.4);
