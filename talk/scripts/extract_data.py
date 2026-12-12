@@ -103,9 +103,6 @@ def acquisition():
             row = rows[(REGIME[p], "energy_ood", f"{s.lower()}_gain_over_random_meV_per_atom")]
             gains[p][s] = {"mean": row["mean"], "lo": row["ci95_lower"], "hi": row["ci95_upper"],
                            "splits": r(row["split_values"])}
-        # RMSE of the starting model (before acquisition) on the held-out Energy-OOD half
-        before = rows[(REGIME[p], "energy_ood", "rmse_before_meV_per_atom")]
-        gains[p]["rmse_before"] = {"mean": before["mean"], "lo": before["ci95_lower"], "hi": before["ci95_upper"]}
     bins = np.linspace(0.55, 1.0, 10)
 
     def hist(strategy):

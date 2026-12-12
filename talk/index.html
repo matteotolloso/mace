@@ -230,7 +230,7 @@
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · error before: RMSE of the starting model there (meV/atom) · means over 5 splits</div>
+  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · error: RMSE of the starting model on in-distribution test shapes (meV/atom) · means over 5 splits</div>
   <aside class="notes">[7:00 → 8:15] Back to our starting question. One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
     drops than with random picks. Green, from scratch: every signal beats random, and the epistemic part, EU, beats
