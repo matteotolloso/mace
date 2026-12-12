@@ -239,7 +239,7 @@
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
   <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
-  <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. (click) Teal is the model
+  <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. (click) Green is the model
     trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: at the end of training,
     does pretraining change the quality of the error bars, how well they rank and how well they are sized? (click) Two: do
     the error bars react the same way to new molecules and to high-energy shapes? (click) Three: how do the aleatoric and
@@ -262,8 +262,8 @@
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
-  <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[7:50 → 9:05] (click) Final models. Teal from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
+  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
+  <aside class="notes">[7:50 → 9:05] (click) Final models. Green from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
     better everywhere. Panel a: pretraining lowers the error on every test set, as expected. (click) Ranking: better for all
     three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
     the model knows which predictions are wrong, not always by how much.</aside>
@@ -286,7 +286,7 @@
   <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
   <aside class="notes">[9:05 → 10:20] Back to our starting question. (click) One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
-    drops than with random picks. Teal, from scratch: every signal beats random, (click) and the epistemic part, EU, beats
+    drops than with random picks. Green, from scratch: every signal beats random, (click) and the epistemic part, EU, beats
     AU: a sign that this model still needs more data. (click) Red, pretrained: the three signals agree, and all of them gain
     more than from scratch, 2.3 to 2.5 versus 0.8 to 1.6 meV/atom, even though the pretrained model was already more
     accurate. This is still the main message. (click) So pretrained uncertainty is the better guide to the next
