@@ -52,17 +52,16 @@
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 40px">
     <div class="d3fig" data-fig="forces"></div>
     <div style="margin-top: 40px">
-      <div class="enter d2" style="font-size: 40px; margin: 0 0 34px 0">\[\mathbf{F}_i = -\nabla_i E = -\left(\frac{\partial E}{\partial x_i},\, \frac{\partial E}{\partial y_i}\right)\]</div>
+      <div style="font-size: 40px; margin: 0 0 34px 0">\[\mathbf{F}_i = -\nabla_i E = -\left(\frac{\partial E}{\partial x_i},\, \frac{\partial E}{\partial y_i}\right)\]</div>
       <div class="findings big" style="gap: 34px">
-        <div class="fd enter d3"><div class="n">1</div><div><b>Force on each atom</b><span>minus the gradient of the energy: it pushes the atoms downhill</span></div></div>
-        <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>Molecular dynamics</b><span>move the atoms along the forces, step after step, millions of times</span></div></div>
+        <div class="fd"><div class="n">1</div><div><b>Force on each atom</b><span>minus the gradient of the energy: it pushes the atoms downhill</span></div></div>
+        <div class="fd"><div class="n">2</div><div><b>Molecular dynamics</b><span>move the atoms along the forces, step after step, millions of times</span></div></div>
       </div>
     </div>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span>
   <div class="foot">Illustration.</div>
   <aside class="notes">[0:45 → 1:15] Why do we want the energy? (click) Because its slope moves the atoms: its gradient with respect to the positions gives the force on each
-    atom. (click) Move the atoms along the forces, step after step, millions of times: that is molecular dynamics, near
+    atom. Move the atoms along the forces, step after step, millions of times: that is molecular dynamics, near
     quantum accuracy for a fraction of the cost.</aside>
 </section>
 

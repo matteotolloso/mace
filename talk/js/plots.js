@@ -894,21 +894,15 @@
       const tip = [+arrows[2].attr("x2"), +arrows[2].attr("y2")];
       place(0, 0);
       halo(text(fLab, tip[0] + 14, tip[1] - 6, "force", { size: 27, weight: 700, color: "#e05a2b", baseline: "central" }));
+      /* Static (user, 2026-12-12): forces and a full MD period of trails shown together, no animation. */
       const T = 1;
-      return [
-        (anim) => {
-          if (!anim) { place(0, 1); fLab.attr("opacity", 1); return; }
-          g.transition().delay(500).duration(900).ease(d3.easeCubicOut).tween("grow", () => (u) => place(0, u));
-          tr(fLab, anim, 500, 1300).attr("opacity", 1);
-        },
-        (anim) => {
-          tr(fLab, anim, 300).attr("opacity", 0);
-          const hist = FORM.el.map(() => []);
-          const draw = (t) => { const P = place(t); P.forEach((p, i) => hist[i].push(p)); tpaths.forEach((p, i) => p.attr("d", d3.line()(hist[i]))); };
-          if (!anim) { for (let k = 0; k <= 250; k++) draw((k / 250) * T); return; }
-          g.transition().duration(5000).ease(d3.easeLinear).tween("md", () => (u) => draw(u * T));
-        },
-      ];
+      return [() => {
+        const hist = FORM.el.map(() => []);
+        for (let k = 0; k <= 250; k++) { const P = place((k / 250) * T); P.forEach((pt, i) => hist[i].push(pt)); }
+        tpaths.forEach((pa, i) => pa.attr("d", d3.line()(hist[i])));
+        place(0, 1);
+        fLab.attr("opacity", 1);
+      }];
     },
   };
 
