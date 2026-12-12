@@ -218,26 +218,7 @@
     compute? I'll show you two answers now; the rest is at the poster.</aside>
 </section>
 
-<!-- ============================================================ 12 Teaser 1 (paper Fig. 2) -->
-<section data-timing="75">
-  <h2>Pretraining improves ranking, not always calibration</h2>
-  <div class="result">
-    <div class="d3fig" data-fig="final_short" data-fold="1" data-fold-delays="1500"></div>
-    <div class="findings" style="margin-top: 40px; gap: 30px">
-      <div class="fd"><div class="n">1</div><div><b>Better ranking on every test set</b><span>for AU, EU and TU (b)</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n bad">2</div><div><b>Calibration is mixed</b><span>worse at high energy (c)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="2">It knows <b>which</b> predictions are wrong, not always <b>by how much</b>.</div>
-    </div>
-  </div>
-  <span class="fragment step" data-fragment-index="1"></span>
-  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · ● AU ■ EU ◆ TU · left is better · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[7:00 → 8:15] Final models. Green from scratch, red pretrained; circles AU, squares EU, diamonds TU; left is
-    better everywhere. Panel a: pretraining lowers the error on every test set, as expected. Ranking: better for all
-    three signals, on every test set. (click) Calibration, TU highlighted: mixed; at high energy it gets worse. (click) So
-    the model knows which predictions are wrong, not always by how much.</aside>
-</section>
-
-<!-- ============================================================ 13 Teaser 2 (paper Fig. 6a) -->
+<!-- ============================================================ 12 Teaser (paper Fig. 6a) -->
 <section data-timing="75">
   <h2>Data selection cycle</h2>
   <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
@@ -249,8 +230,8 @@
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <div class="foot">Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
-  <aside class="notes">[8:15 → 9:30] Back to our starting question. One round of active learning on high-energy shapes: pick new
+  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
+  <aside class="notes">[7:00 → 8:15] Back to our starting question. One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
     drops than with random picks. Green, from scratch: every signal beats random, and the epistemic part, EU, beats
     AU: a sign that this model still needs more data. (click) Red, pretrained: the three signals agree, and all of them gain
@@ -259,7 +240,7 @@
     simulation: better ranking pays off, even when calibration does not hold.</aside>
 </section>
 
-<!-- ============================================================ 14 Poster -->
+<!-- ============================================================ 13 Poster -->
 <section class="dark" data-background-color="#0f2a33" data-timing="40">
   <div style="display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; height: 820px">
     <div>
@@ -277,7 +258,7 @@
     <div class="enter d2" style="text-align: center"><div style="display: inline-block; background: #fff; padding: 18px; border-radius: 14px">
       <img src="assets/qr_code.svg" alt="QR code to github.com/matteotolloso/mace" style="width: 320px; height: 320px; display: block"></div></div>
   </div>
-  <aside class="notes">[9:30 → 10:10] At the poster: how ranking and calibration change along training, why the error bars become
+  <aside class="notes">[8:15 → 8:55] At the poster: how ranking and calibration change along training, why the error bars become
     too small, how the kind of shift matters, and whether recalibration fixes it. Code and splits are public. Thanks!</aside>
 </section>
 

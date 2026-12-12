@@ -11,12 +11,12 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 
 ## What it is
 
-- reveal.js deck (`index.html`), 1600 x 900, 14 main slides timed to 10:10 (slide 8 "What makes a good error bar?" removed 2026-12-12 by the user), then a "More results"
+- reveal.js deck (`index.html`), 1600 x 900, 13 main slides timed to 8:55 (removed 2026-12-12 by the user: slide 8 "What makes a good error bar?" and the Fig. 2 teaser "Pretraining improves ranking, not always calibration"), then a "More results"
   section (the former 20-minute result slides, untimed) and 6 backup slides.
 - Goal of the 10-minute version (user, 2026-12-05): catch attention and bring people to the poster.
   Concepts are introduced one per slide (user: fewer concepts per slide; fidelities early) so
-  experts get curious and newcomers can follow; only two
-  results are shown (teasers: final ranking/calibration, Fig. 2; active-learning gain, Fig. 6a); the rest is for the poster, spare time or questions.
+  experts get curious and newcomers can follow; only one
+  result is shown since 2026-12-12 (teaser: active-learning gain, Fig. 6a; the Fig. 2 ranking/calibration teaser was removed); the rest is for the poster, spare time or questions.
 - Intro revised 2026-12-06 (user): no dataset sizes in the main slides (technical detail for the
   poster); fidelities as "the model learns from simulations, low or high fidelity"; ranking and
   calibration first as the ideal (error bar = error), ranking as "often a good start" (sorting by error bar sorts the errors); AU/EU first
@@ -26,7 +26,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Titles are hooks (user, 2026-12-10): each intro title is the sentence the speaker starts from, no subtitle
   (folded into the title); questions mark the turning points (7 wish, 8 good error bar, 9 sources, 10 shifts,
   11 acquisition), so the audience notices the change of slide and the story reads as a chain of questions.
-  The two teasers keep "finding as title" without subtitle (user removed them 2026-12-12; slide 13 titled "Data selection cycle").
+  The teaser keeps "finding as title" without subtitle (user removed them 2026-12-12; slide 12 titled "Data selection cycle").
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
@@ -119,7 +119,7 @@ Only these, all from the ledger table above; any new number needs a ledger sourc
 | TU ENCE ID→OOD ≈4× (HF-only), ≈7× (LF→HF); plot labels ×3.7 / ×7.0 computed from `data/` | Energy-ID/OOD TU ENCE: 0.444→1.637, 0.427→2.969 |
 | AU ENCE ≈80 / 200 after 100 fine-tuning epochs vs ≈14 / 70 after 300 from scratch | HF-stage dynamics: 81.909, 207.071 vs 13.640, 72.040 |
 | AU ~100× worse (error bars far too small) | LF→HF fine-tuning AU ENCE, e.g. id 0.210→67.2, ood 3.4→207 (paper: "two orders of magnitude") |
-| From scratch EU beats AU; pretrained, the three signals agree (slide 13, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
+| From scratch EU beats AU; pretrained, the three signals agree (slide 12, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
 | Acquisition gain 2.3–2.5 vs 0.8–1.6 meV/atom | AU/EU/TU gains 2.316/2.497/2.347 vs 0.807/1.603/1.140 |
 | RMSE before acquisition ≈59 vs ≈75 meV/atom | rmse_before 58.940 vs 75.485 |
 
@@ -183,7 +183,7 @@ calibration panels; RMSE and ENCE on log axes; plot fonts 19–21 px in a 900-un
 
 ### Slide catalogue (`index.html`)
 
-Main slides (timed, sum 610 s since the ranking/calibration slide was removed on 2026-12-12):
+Main slides (timed, sum 535 s since the ranking/calibration slide and the Fig. 2 teaser were removed on 2026-12-12):
 
 | # | Title | Timing s | Figure / clicks |
 |---|---|---|---|
@@ -198,16 +198,15 @@ Main slides (timed, sum 610 s since the ranking/calibration slide was removed on
 | 9 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 10 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
 | 11 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
-| 12 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (fold 1: RMSE then AUSE on entry, item 1 visible); clicks 1 ENCE, 2 conclusion |
-| 13 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
-| 14 | More at the poster (dark, QR) | 40 | — |
+| 12 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
+| 13 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
 `data-timing`), then Backup: reliability (energy), recalibration, EU/AU ratio, acquisition ID,
 training curves, scope.
 
-Main-slide `data-timing` must sum to 600 (currently 610, see above); speaker notes of the main slides carry
+Main-slide `data-timing` must sum to 600 (currently 535, see above); speaker notes of the main slides carry
 `[m:ss → m:ss]` cumulative cues that must match the timings.
 
 ## Style rules
