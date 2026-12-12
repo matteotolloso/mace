@@ -105,11 +105,6 @@ section.present .bar { width: var(--w); }
 .reveal .slides section .fragment.fade-up { transform: translateY(14px); transition: all .55s cubic-bezier(.2,.7,.2,1); }
 .reveal .slides section .fragment.fade-up.visible { transform: none; }
 
-/* Title-first slides: only the title (and subtitle) until the first click */
-.reveal .slides section.title-first > :not(h2):not(.sub):not(aside) { transition: opacity .45s ease; }
-.reveal .slides section.title-first:not(.gate-open) > :not(h2):not(.sub):not(aside) { opacity: 0; }
-.reveal .slides section.title-first:not(.gate-open) .enter { animation: none; }
-html.print-pdf .reveal .slides section.title-first > * { opacity: 1 !important; }
 html.print-pdf .enter { animation: none !important; }
 html.print-pdf .bar { width: var(--w); transition: none; }
 html.print-pdf .reveal .slides section { padding: 34px 70px 0 70px !important; height: 900px !important; }

@@ -136,12 +136,12 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
   slide becomes visible (count of visible `.step` spans; their index only sets the click).
   Put the step span and the finding it illustrates on the same `data-fragment-index`.
   Fragments that are not `.step` (findings, So box) never trigger plot steps.
-- Title first (user, 2026-12-12): main slides 2–14 carry `class="title-first"` and a
-  `<span class="fragment gate" data-fragment-index="0">` after the `h2` (and `.sub`). They open
-  with the title only; the gate (first click) fades the content in and plays figure step 0 and the
-  `.enter` animations. Click numbers in the catalogue below count after the gate (so "click 1" is
-  the second press). Speaker notes put `(click)` after the hook sentence. New main slides follow
-  the same pattern; print/PDF shows everything.
+- Style rules (user, 2026-12-12; replaced a short-lived title-first version): the first animation of every
+  slide plays with the title on entry (no click before it), and on slides with numbered findings item 1 is
+  visible from the start (never a fragment). When item 1 belongs to a figure step k, the figure slot carries
+  `data-fold="k"` (+ `data-fold-delays` in ms): steps 0..k play chained on entry and later steps shift down
+  (`Figure.rebuild` in `js/plots.js`). Used on slides 13 (`final_short`), 21 (`rankcal`), 22
+  (`decomposition`), 25 (`acquisition`).
 - Keys: `S` speaker view (notes + pacing), `R` replay current plot animation, `F` full screen.
 - Print/PDF (`?print-pdf`): every figure is drawn in its final state (`Figure.last()`).
 - Epoch sweeps clip each panel to the current epoch (`sweepPanel`/`sweeper`) and show a live
@@ -198,8 +198,8 @@ Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 
 | 10 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 11 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 12 and defined in the footer of slide 13) |
 | 12 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
-| 13 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short`; clicks 1 AUSE, 2 ENCE, 3 So |
-| 14 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; clicks 1 EU-beats-AU finding (HF-only only), 2 LF→HF gains + "signals agree, gain more", 3 So |
+| 13 | Teaser: pretraining improves ranking, not always calibration | 75 | `final_short` (fold 1: RMSE then AUSE on entry, item 1 visible); clicks 1 ENCE, 2 conclusion |
+| 14 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data") | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
 | 15 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and

@@ -1350,6 +1350,22 @@
       const svg = d3.select(this.el).append("svg").attr("viewBox", `0 0 ${this.spec.w} ${this.spec.h}`)
         .attr("role", "img").attr("aria-label", this.el.dataset.fig);
       this.steps = this.spec.build(svg);
+      /* data-fold="k": steps 0..k play together on slide entry (item 1 of the findings is visible from the
+         start, user 2026-12-12), chained by data-fold-delays (ms after each step); later steps shift down. */
+      const k = +(this.el.dataset.fold || 0);
+      if (k > 0) {
+        const steps = this.steps, delays = (this.el.dataset.foldDelays || "").split(",").map(Number), node = svg.node();
+        const first = (anim) => {
+          if (!anim) { for (let i = 0; i <= k; i++) steps[i](false); return; }
+          steps[0](true);
+          let t = 0;
+          for (let i = 1; i <= k; i++) {
+            t += delays[i - 1] || 1200;
+            setTimeout(() => { if (node.isConnected) steps[i](true); }, t);
+          }
+        };
+        this.steps = [first, ...steps.slice(k + 1)];
+      }
     }
     /* Show step n: animate only when advancing by one, otherwise jump there. */
     goto(n, anim) {
@@ -1371,13 +1387,6 @@
       this.goto(n, true);
     }
     last() { this.goto(99, false); }
-    /* Empty the slot (title-first slides before their first click). */
-    clear() {
-      d3.select(this.el).selectAll("*").interrupt();
-      this.el.innerHTML = "";
-      this.steps = null;
-      this.n = -1;
-    }
   }
 
   window.UQFigures = { Figure, FIGS };
