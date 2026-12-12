@@ -477,8 +477,10 @@
       const A = D.acquisition, H = 620;
       const ax0 = 86, ax1 = 470, top = 64, base = H - 104;
       const Y = d3.scaleLinear().domain([-0.3, 3.4]).range([base, top]);
-      const xs = { "HF-only": [0, 1, 2], "LF→HF": [3.45, 4.45, 5.45] };
-      const X = d3.scaleLinear().domain([-0.6, 6.05]).range([ax0, ax1]);
+      // Slide version (onlyA): AU and EU only, no TU (user 2026-12-12)
+      const sigs = onlyA ? ["AU", "EU"] : SIGNALS;
+      const xs = onlyA ? { "HF-only": [0, 1], "LF→HF": [2.6, 3.6] } : { "HF-only": [0, 1, 2], "LF→HF": [3.45, 4.45, 5.45] };
+      const X = d3.scaleLinear().domain(onlyA ? [-0.7, 4.3] : [-0.6, 6.05]).range([ax0, ax1]);
       const g = svg.append("g");
       grid(g, Y, [0, 0.5, 1, 1.5, 2, 2.5, 3], ax0, ax1, false);
       yAxis(g, Y, ax0, [0, 1, 2, 3], d3.format("~g"));
@@ -488,7 +490,7 @@
       text(g, 22, (top + base) / 2, "gain over random (meV/atom)  →", { rotate: -90, anchor: "middle", size: 19 });
       const steps = { "HF-only": [], "LF→HF": [] };
       PROTOCOLS.forEach((p) => {
-        SIGNALS.forEach((s, i) => {
+        sigs.forEach((s, i) => {
           const v = A.gains[p][s], x = X(xs[p][i]);
           text(g, x, base + 30, s, { anchor: "middle", size: 20, color: "#444" });
           // Slide version (onlyA): means only, no split dots and no intervals (user 2026-12-12)

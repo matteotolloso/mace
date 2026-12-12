@@ -168,7 +168,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
 | `sources_eu` | schematic | 960 x 560 | slide 8: 0 `sources` steps 0+1 (data, then EU band) · 1 AU band |
 | `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
-| `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only, means only (no split dots, no intervals; "error before" RMSE under each recipe, user 2026-12-12): 0 HF-only gains · 1 LF→HF gains |
+| `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only, AU and EU means only (no TU, no split dots, no intervals; "error before" RMSE under each recipe, user 2026-12-12): 0 HF-only gains · 1 LF→HF gains |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
