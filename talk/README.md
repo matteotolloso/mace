@@ -28,7 +28,7 @@ the folder works offline and can be copied as a whole.
 
 Plot animations start by themselves when a slide opens (the training-dynamics slides
 play the epochs as a sweep); each click then shows the next finding and its plot step. `slides.pdf` is the
-static fallback: every slide in its final state.
+static fallback: every slide in its final state; `slides_main.pdf` has only the 13 main slides (no "More results", no backup).
 
 ## Folder
 
@@ -43,7 +43,7 @@ static fallback: every slide in its final state.
 | `lib/` | reveal.js 5.2.1, D3 7.9.0, KaTeX 0.16.11, Inter and Source Serif 4 fonts |
 | `scripts/extract_data.py` | regenerates `data/` (mace env, CPU, ~1 min) |
 | `scripts/make_assets.py` | regenerates the Fig. 1 crops and the QR code (needs `pymupdf`, `qrcode`) |
-| `scripts/export_pdf.py` | regenerates `slides.pdf` (needs Playwright + Chromium) |
+| `scripts/export_pdf.py` | regenerates `slides.pdf` and `slides_main.pdf` (main slides only) (needs Playwright + Chromium) |
 | `scripts/screenshots.py` | screenshots of every slide (first and final state) for visual checks |
 
 ## Where the numbers come from

@@ -49,9 +49,10 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 | `lib/` | vendored: reveal.js 5.2.1 (+ notes, zoom, math plugins), D3 7.9.0, KaTeX 0.16.11, Inter + Source Serif 4 fonts |
 | `scripts/extract_data.py` | regenerates `data/` (mace env) |
 | `scripts/make_assets.py` | regenerates Fig. 1 crops + QR (tool env) |
-| `scripts/export_pdf.py` | writes `slides.pdf`, every slide in final state (tool env) |
+| `scripts/export_pdf.py` | writes `slides.pdf`, every slide in final state, and `slides_main.pdf`, the timed main slides only (tool env) |
 | `scripts/screenshots.py` | first/final screenshots of every slide + contact sheets (tool env) |
 | `slides.pdf` | static fallback for uploads; regenerate after every change |
+| `slides_main.pdf` | main slides only (title → poster, no "More results", no backup; user 2026-12-12); written with `slides.pdf` |
 
 ## Environments
 
@@ -221,7 +222,7 @@ Main-slide `data-timing` must sum to 600 (currently 535, see above); speaker not
   entry; text appears in sync with clicks.
 - After any layout change, run `scripts/screenshots.py` and look at every sheet: no text
   overlaps (legends vs labels, takeaways vs axis labels), nothing cut at the bottom, and the
-  final state of each slide fits. Then regenerate `slides.pdf`.
+  final state of each slide fits. Then regenerate `slides.pdf` (and `slides_main.pdf`).
 
 ## Known caveats
 
