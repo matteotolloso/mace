@@ -1074,7 +1074,7 @@
         items.push({ line, h, gf, f, a, b, d: k * 1100 + pi * 150 });
       });
     });
-    text(g, ML + pw + gap / 2, MB + 24, "calibration error →", { anchor: "middle", size: 17, color: MUTED });
+    text(g, ML + pw + gap / 2, MB + 24, "calibration error ←", { anchor: "middle", size: 17, color: MUTED });
     text(g, ML + pw + gap / 2, MB + 46, "◇ in distribution  →  ◆ out of distribution", { anchor: "middle", size: 16, color: MUTED });
     return (anim) => items.forEach((it) => {
       grow(it.h, anim, it.d);
