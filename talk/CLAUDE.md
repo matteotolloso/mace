@@ -160,7 +160,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `acquisition` | Fig. 6 | 900 x 620 | 0 HF-only gains · 1 LF→HF gains · 2 histograms + legend |
 | `pes_model` | schematic | 940 x 340 | 0 formaldehyde with (x_i, y_i) labels → model → E "energy of the specific configuration" |
 | `forces` | schematic | 760 x 520 | one static step: molecule with force arrows + "force" label and one full period of MD trails (two vibration modes) |
-| `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data · 1 high-fidelity path |
+| `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data (curves from E_LF and E_HF join one straight arrow into the box, 2026-12-12) · 1 high-fidelity path |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
 | `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum (`wish_band`, slide 7: step 0 only) |
 | `jobs` | schematic | 960 x 600 | 0 seven predictions, error bar = error, drawn at once, no text labels · 1 error bars shrink to 0.38x (too small) but keep the order; sorted by error bar, errors sorted too |
