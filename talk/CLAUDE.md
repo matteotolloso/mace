@@ -157,7 +157,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `hfstage` | Fig. 5 | 900 x 700 | 0 ranking row sweep · 1 calibration row sweep |
 | `acquisition` | Fig. 6 | 900 x 620 | 0 HF-only gains · 1 LF→HF gains · 2 histograms + legend |
 | `pes_model` | schematic | 940 x 340 | 0 formaldehyde with (x_i, y_i) labels → model → E "energy of the specific configuration" |
-| `forces` | schematic | 760 x 520 | 0 same molecule, force arrows grow · 1 MD: two vibration modes with trails (periodic, ends where it started) |
+| `forces` | schematic | 760 x 520 | one static step: molecule with force arrows + "force" label and one full period of MD trails (two vibration modes) |
 | `fidelity` | schematic | 1320 x 500 | 0 configuration → low-fidelity box (accuracy/cost meters) → E_LF → training data · 1 high-fidelity path |
 | `failure` | schematic | 960 x 600 | 0 reference + training data · 1 model curve · 2 trajectory into spurious minimum + error |
 | `wish` (`wish_band`) | schematic | 960 x 600 | 0 error band grows away from data · 1 error bar vs error at the spurious minimum (`wish_band`, slide 7: step 0 only) |
@@ -187,7 +187,7 @@ Main slides (timed, sum 660 s since the recap slide 12 was added on 2026-12-11: 
 |---|---|---|---|
 | 1 | Title (dark), "Multi-Fidelity" and "Uncertainty Quantification" highlighted | 15 | — |
 | 2 | Atoms in, energy out | 30 | `pes_model`, no clicks |
-| 3 | The slope of the energy moves the atoms (F = −∇E) | 30 | `forces`; click 1 MD |
+| 3 | The slope of the energy moves the atoms (F = −∇E) | 30 | `forces`, static (user 2026-12-12: forces, MD trails and both points shown together) |
 | 4 | Learning from simulations: cheap or accurate (LF/HF) | 40 | `fidelity`; click 1 HF path |
 | 5 | Best of both: pretrain cheap, fine-tune accurate | 30 | training.png; two steps, no LF→HF/HF-only box |
 | 6 | When the model is wrong, nothing warns us | 30 | `failure`, static (user 2026-12-11: final state shown directly, no clicks) |
