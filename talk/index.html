@@ -212,15 +212,15 @@
 
 <!-- ============================================================ 12 Recap: five questions, five figures -->
 <section class="title-first" data-timing="60">
-  <h2>Research questions</h2>
+  <h2>Experimental setting</h2>
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="rq-grid">
     <div class="rq-box">
-      <div class="rq-head"><b>At the end of training, does pretraining on cheap labels change the quality of the error bars?</b></div>
+      <div class="rq-head"><b>Does pretraining on cheap labels change the quality of the uncertainty?</b></div>
       <div class="d3fig" data-fig="mini2"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="1">
-      <div class="rq-head"><b>Do the error bars react the same way to new molecules and to high-energy shapes?</b></div>
+      <div class="rq-head"><b>How does uncertainty react to different shifts?</b></div>
       <div class="d3fig" data-fig="mini3"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="2">
@@ -228,7 +228,7 @@
       <div class="d3fig" data-fig="mini4"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="3">
-      <div class="rq-head"><b>On the accurate labels, do the two recipes learn differently?</b></div>
+      <div class="rq-head"><b>How does pretraining affect high-fidelity learning?</b></div>
       <div class="d3fig" data-fig="mini5"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="4">
@@ -238,14 +238,14 @@
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
   <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
-  <div class="foot"><span class="hf">Teal</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
+  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
   <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. (click) Green is the model
-    trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: at the end of training,
-    does pretraining change the quality of the error bars, how well they rank and how well they are sized? (click) Two: do
-    the error bars react the same way to new molecules and to high-energy shapes? (click) Three: how do the aleatoric and
-    epistemic parts evolve while the model learns, from pretraining to fine-tuning? (click) Four: on the accurate labels,
-    do the two recipes learn differently? (click) Five: which uncertainty best chooses the next
-    configurations to compute? I'll show you two answers now; the rest is at the poster.</aside>
+    trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: does pretraining on
+    cheap labels change the quality of the uncertainty, how well it ranks the errors and how well it sizes them? (click)
+    Two: how does uncertainty react to different shifts, new molecules or high-energy shapes? (click) Three: how do the
+    aleatoric and epistemic parts evolve while the model learns, from pretraining to fine-tuning? (click) Four: how does
+    pretraining affect high-fidelity learning? (click) Five: which uncertainty best chooses the next configurations to
+    compute? I'll show you two answers now; the rest is at the poster.</aside>
 </section>
 
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
