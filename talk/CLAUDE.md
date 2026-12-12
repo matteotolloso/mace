@@ -198,7 +198,7 @@ Main slides (timed, sum 535 s since the ranking/calibration slide and the Fig. 2
 | 7 | What if the model told us its own error? | 30 | `wish_band`, no clicks |
 | 8 | Where does uncertainty come from? (classical EU, AU; then law of total variance, TU = AU + EU; no "Theory:" label, user 2026-12-12) | 60 | `sources_eu`: content click shows data + EU band + EU point together; clicks 1 AU, 2 formula |
 | 9 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
-| 10 | What to compute next, and at which fidelity? (subtitle "Efficient active learning?", user 2026-12-12; starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
+| 10 | What to compute next, and at which fidelity? ("Efficient active learning?" in teal below the diagram, user 2026-12-13; starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
 | 11 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
 | 12 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data"; 2026-12-12 takeaways by the user, shortened: 1 "Less data seen: EU flags what is missing", 2 "More cheap data seen: better selection" (pretrained gains more, from a lower error)) | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
 | 13 | More at the poster (dark, QR to arXiv with caption "Paper: arXiv 2610.35560") | 40 | — |
@@ -218,6 +218,7 @@ Main-slide `data-timing` must sum to 600 (currently 535, see above); speaker not
 - Result slide skeleton: `h2` finding · `p.sub` "RQn · question" · `.rq-track` (current `on`) ·
   `.result` grid (figure 880 px | findings) · `.fd` items (`.n` teal, `.n.bad` orange) ·
   `.so` box (conclusion sentence, no "So:" label; "In practice:" kept on the mechanism extra) · `.foot` encoding line.
+- Footers (`.foot`) are hidden on every slide since 2026-12-13 (user: no gray text below the slides; CSS rule in `theme.css`, the text stays in `index.html`). Do not add visible footers.
 - Keep slides full: no slide should open nearly empty. Figures show axes and first data on
   entry; text appears in sync with clicks.
 - After any layout change, run `scripts/screenshots.py` and look at every sheet: no text
