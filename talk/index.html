@@ -216,7 +216,7 @@
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="rq-grid">
     <div class="rq-box">
-      <div class="rq-head"><b>Does pretraining on cheap labels change the quality of the uncertainty?</b></div>
+      <div class="rq-head"><b>How does pretraining on cheap labels change the quality of the uncertainty?</b></div>
       <div class="d3fig" data-fig="mini2"></div>
     </div>
     <div class="rq-box fragment fade-up" data-fragment-index="1">
@@ -240,7 +240,7 @@
   <span class="fragment step" data-fragment-index="3"></span><span class="fragment step" data-fragment-index="4"></span>
   <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained on cheap labels · paper Figs. 2–6, reduced · means over 5 splits</div>
   <aside class="notes">[6:50 → 7:50] To get there, five questions, one figure each in the paper. (click) Green is the model
-    trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: does pretraining on
+    trained from scratch on the accurate labels, red the one pretrained on cheap labels first. One: how does pretraining on
     cheap labels change the quality of the uncertainty, how well it ranks the errors and how well it sizes them? (click)
     Two: how does uncertainty react to different shifts, new molecules or high-energy shapes? (click) Three: how do the
     aleatoric and epistemic parts evolve while the model learns, from pretraining to fine-tuning? (click) Four: how does
@@ -251,14 +251,13 @@
 <!-- ============================================================ 13 Teaser 1 (paper Fig. 2) -->
 <section class="title-first" data-timing="75">
   <h2>Pretraining improves ranking, not always calibration</h2>
-  <p class="sub">At the end of training</p>
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result">
     <div class="d3fig" data-fig="final_short"></div>
     <div class="findings" style="margin-top: 40px; gap: 30px">
       <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>Better ranking on every test set</b><span>for AU, EU and TU (b)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n bad">2</div><div><b>Calibration is mixed</b><span>worse at high energy (c)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="3"><span class="k">So:</span> it knows <b>which</b> predictions are wrong, not always <b>by how much</b>.</div>
+      <div class="so fragment fade-up" data-fragment-index="3">It knows <b>which</b> predictions are wrong, not always <b>by how much</b>.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
@@ -271,15 +270,14 @@
 
 <!-- ============================================================ 14 Teaser 2 (paper Fig. 6a) -->
 <section class="title-first" data-timing="75">
-  <h2>Pretrained uncertainty picks better new data</h2>
-  <p class="sub">One round of active learning on high-energy shapes</p>
+  <h2>Data selection cycle</h2>
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
     <div class="d3fig" data-fig="acquisition_a"></div>
     <div class="findings big" style="margin-top: 90px; gap: 34px">
       <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">1</div><div><b>From scratch, EU beats AU</b><span>a sign the model needs more data</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Pretrained: signals agree, gain more</b><span>2.3–2.5 vs 0.8–1.6 meV/atom</span></div></div>
-      <div class="so big fragment fade-up" data-fragment-index="3"><span class="k">So:</span> pretrained uncertainty is the better guide to the next simulation.</div>
+      <div class="so big fragment fade-up" data-fragment-index="3">Pretrained uncertainty is the better guide to the next simulation.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="2"></span>
@@ -423,7 +421,7 @@
       <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>Better ranking on every test set</b><span>for AU, EU and TU alike (b)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">3</div><div><b>EU catches up</b><span>from weakest signal to close to TU (b)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="3"><div class="n bad">4</div><div><b>Calibration is mixed</b><span>TU worse at high energy (c)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="4"><span class="k">So:</span> pretraining helps the model know <b>which</b> predictions are wrong, not always <b>by how much</b>.</div>
+      <div class="so fragment fade-up" data-fragment-index="4">Pretraining helps the model know <b>which</b> predictions are wrong, not always <b>by how much</b>.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
@@ -448,7 +446,7 @@
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Higher energies: ranking improves too</b><span>larger errors are easier to order (b)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="3"><div class="n bad">3</div><div><b>But calibration breaks</b><span>TU calibration error ~4–7× worse (b)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="4"><div class="n bad">4</div><div><b>Recalibration does not fix it</b><span>a fit in domain cannot stretch to bigger errors (backup)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="5"><span class="k">So:</span> the models know <b>which</b> high-energy configurations are wrong, but not <b>by how much</b>.</div>
+      <div class="so fragment fade-up" data-fragment-index="5">The models know <b>which</b> high-energy configurations are wrong, but not <b>by how much</b>.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
@@ -473,7 +471,7 @@
       <div class="fd fragment fade-up" data-fragment-index="4"><div class="n bad">3</div><div><b>But calibration breaks in fine-tuning</b><span>good during pretraining, then much worse (d, f)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="5"><div class="n bad">4</div><div><b>The culprit is AU</b><span>error bars far too small (~100× worse)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="6"><div class="n">5</div><div><b>EU holds</b><span>stays near its pretraining level and limits the damage</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="7"><span class="k">So:</span> most calibration is lost in the accurate-label stage, through AU.</div>
+      <div class="so fragment fade-up" data-fragment-index="7">Most calibration is lost in the accurate-label stage, through AU.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span><span class="fragment step" data-fragment-index="3"></span>
@@ -524,7 +522,7 @@
       <div class="fd enter d2"><div class="n">1</div><div><b>AU learns from training errors</b><span>each variance head is fitted to its own squared training residuals</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="1"><div class="n bad">2</div><div><b>Those errors shrink, unseen ones less</b><span>scarce accurate data are fitted closely</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n bad">3</div><div><b>Small error bars carry over</b><span>overconfident on new data; a known pitfall of mean–variance training</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="3"><span class="k">So:</span> with exact labels, AU measures in-sample difficulty, not irreducible noise.</div>
+      <div class="so fragment fade-up" data-fragment-index="3">With exact labels, AU measures in-sample difficulty, not irreducible noise.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
@@ -547,7 +545,7 @@
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n">2</div><div><b>Pretraining gives a larger gain</b><span>2.3–2.5 vs 0.8–1.6 meV/atom (a)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="3"><div class="n">3</div><div><b>…from a better start</b><span>already more accurate before acquisition (≈59 vs ≈75 meV/atom)</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="4"><div class="n">4</div><div><b>Same kind of data picked</b><span>mostly high-energy configurations (b)</span></div></div>
-      <div class="so fragment fade-up" data-fragment-index="5"><span class="k">So:</span> pretrained uncertainty is the better guide to which simulation to run next.</div>
+      <div class="so fragment fade-up" data-fragment-index="5">Pretrained uncertainty is the better guide to which simulation to run next.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="4"></span>

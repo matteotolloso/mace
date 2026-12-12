@@ -26,12 +26,12 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 - Titles are hooks (user, 2026-12-10): each intro title is the sentence the speaker starts from, no subtitle
   (folded into the title); questions mark the turning points (7 wish, 8 good error bar, 9 sources, 10 shifts,
   11 acquisition), so the audience notices the change of slide and the story reads as a chain of questions.
-  The two teasers keep "finding as title" plus a context subtitle.
+  The two teasers keep "finding as title" without subtitle (user removed them 2026-12-12; slide 14 titled "Data selection cycle").
 - Result slides redraw paper Figs. 2–6 live with D3 (`js/plots.js`) from exported numbers
   (`data/paper_figures.js`), animated step by step.
 - Structure and wording follow the author's PhD-review deck (`PhD_Year2_Tolloso_v5`, pages
   10–17): finding as title, RQ as plain-language question, RQ tracker, numbered findings
-  (teal = good news, orange = caveat), "So:" box, encoding footer. Keep that pattern.
+  (teal = good news, orange = caveat), conclusion box (no "So:" label since 2026-12-12, user), encoding footer. Keep that pattern.
 - No build step: edit `index.html` / `js/plots.js` / `css/theme.css` and reload the browser.
   It runs from `file://` (data are a `.js` file, not fetched), offline, any modern browser.
 
@@ -216,7 +216,7 @@ Main-slide `data-timing` must sum to 600 (currently 660, see above); speaker not
   orange `#e05a2b`, card `#e9f1f0`, dark slides `#0f2a33`. Plot colours stay the paper's.
 - Result slide skeleton: `h2` finding · `p.sub` "RQn · question" · `.rq-track` (current `on`) ·
   `.result` grid (figure 880 px | findings) · `.fd` items (`.n` teal, `.n.bad` orange) ·
-  `.so` box ("So:" / "In practice:") · `.foot` encoding line.
+  `.so` box (conclusion sentence, no "So:" label; "In practice:" kept on the mechanism extra) · `.foot` encoding line.
 - Keep slides full: no slide should open nearly empty. Figures show axes and first data on
   entry; text appears in sync with clicks.
 - After any layout change, run `scripts/screenshots.py` and look at every sheet: no text
