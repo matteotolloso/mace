@@ -1365,6 +1365,13 @@
       this.goto(n, true);
     }
     last() { this.goto(99, false); }
+    /* Empty the slot (title-first slides before their first click). */
+    clear() {
+      d3.select(this.el).selectAll("*").interrupt();
+      this.el.innerHTML = "";
+      this.steps = null;
+      this.n = -1;
+    }
   }
 
   window.UQFigures = { Figure, FIGS };
