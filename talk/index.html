@@ -150,20 +150,19 @@
   <h2>Two sources of uncertainy</h2>
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="result" style="grid-template-columns: 760px 1fr; gap: 50px; margin-top: 10px">
-    <div class="d3fig" data-fig="sources"></div>
+    <div class="d3fig" data-fig="sources_eu"></div>
     <div class="findings big" style="margin-top: 40px; gap: 34px">
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>reducible: shrinks with more data</span></div></div>
+      <div class="fd"><div class="n" style="background: var(--eu)">1</div><div><b><span class="eu">Epistemic</span>: lack of knowledge</b><span>reducible: shrinks with more data</span></div></div>
       <div class="fd fragment fade-up" data-fragment-index="2"><div class="n" style="background: var(--au)">2</div><div><b><span class="au">Aleatoric</span>: noise in the data</b><span> irreducible: more data does not remove it</span></div></div>
     </div>
   </div>
   <div class="fragment fade-up" data-fragment-index="3" style="margin-top: 6px">
-    <p class="eq-label" style="font-size: 26px; text-align: center"><b>Theory:</b> law of total variance, over the model parameters θ</p>
     <div style="font-size: 36px; margin: -10px 0 0 0">\[\underbrace{\mathrm{Var}(E\mid x)}_{\textbf{TU}} = \underbrace{\textcolor{#2f6fc0}{\mathbb{E}_\theta\big[\mathrm{Var}(E\mid x,\theta)\big]}}_{\textcolor{#2f6fc0}{\textbf{AU}}} + \underbrace{\textcolor{#d9822b}{\mathrm{Var}_\theta\big[\mathbb{E}(E\mid x,\theta)\big]}}_{\textcolor{#d9822b}{\textbf{EU}}}\]</div>
     <p class="eq-int"><span class="au">aleatoric</span>: spread for a given model &nbsp;·&nbsp; <span class="eu">epistemic</span>: spread across models</p>
   </div>
-  <span class="fragment step" data-fragment-index="1"></span><span class="fragment step" data-fragment-index="2"></span>
+  <span class="fragment step" data-fragment-index="2"></span>
   <div class="foot">Illustration. Decomposition: Kendall &amp; Gal 2017. We estimate it with an ensemble of 10 MACE models, each predicting an energy and its variance.</div>
-  <aside class="notes">[4:15 → 5:15] Where does uncertainty come from? (click) Classically, two sources. (click) Epistemic: lack of
+  <aside class="notes">[4:15 → 5:15] Where does uncertainty come from? (click) Classically, two sources. Epistemic: lack of
     knowledge. Here there is no data, so the model cannot know; with more data it shrinks. (click) Aleatoric: inherent
     randomness. Here the data themselves are noisy, and no amount of data removes that. (click) Formally, the law of total
     variance splits the total uncertainty, TU, in two: the spread we expect for a given model, aleatoric, plus the spread
@@ -173,7 +172,7 @@
 
 <!-- ============================================================ 10 Shifts -->
 <section class="title-first" data-timing="45">
-  <h2>We identified two types of shift</h2>
+  <h2>Two types of shift</h2>
   <span class="fragment gate" data-fragment-index="0"></span>
   <div class="d3fig" data-fig="shifts" style="width: 1460px; margin-top: 30px"></div>
   <span class="fragment step" data-fragment-index="1"></span>
