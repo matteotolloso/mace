@@ -1245,7 +1245,7 @@
   };
 
   /* Slide 9: a 1-D toy with the classical definitions. A gap in the data (lack of knowledge: EU) and a
-     noisy region (inherent randomness: AU). One prediction, no ensemble (the decomposition is shown as theory under it, slide 9). */
+     noisy region (inherent randomness: AU). One prediction, no ensemble (the decomposition is shown as theory under it, slide 8). */
   FIGS.sources = {
     w: 960, h: 560,
     build(svg) {
