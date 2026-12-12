@@ -224,13 +224,13 @@
   <div class="result" style="grid-template-columns: 560px 1fr; gap: 70px">
     <div class="d3fig" data-fig="acquisition_a"></div>
     <div class="findings big" style="margin-top: 90px; gap: 34px">
-      <div class="fd"><div class="n">1</div><div><b>A model that has seen less data signals what is missing with a better EU</b><span>from scratch, without the cheap data: EU beats AU</span></div></div>
-      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>A model that has seen more cheap data is better at selecting accurate data for new training</b><span>pretrained: 2.3–2.5 vs 0.8–1.6 meV/atom</span></div></div>
+      <div class="fd"><div class="n">1</div><div><b>Less data seen: EU flags what is missing</b><span>from scratch, EU beats AU</span></div></div>
+      <div class="fd fragment fade-up" data-fragment-index="1"><div class="n">2</div><div><b>More cheap data seen: better selection</b><span>pretrained gains more, from a lower error</span></div></div>
       <div class="so big fragment fade-up" data-fragment-index="2">Pretrained uncertainty is the better guide to the next simulation.</div>
     </div>
   </div>
   <span class="fragment step" data-fragment-index="1"></span>
-  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · dots: splits · bars: 95% intervals over 5 splits</div>
+  <div class="foot"><span class="hf">Green</span>: HF-only, accurate labels only · <span class="lfhf">Red</span>: LF→HF, pretrained then fine-tuned · Gain: error drop vs random picks, on held-out high-energy shapes (higher is better) · error before: RMSE of the starting model there (meV/atom) · means over 5 splits</div>
   <aside class="notes">[7:00 → 8:15] Back to our starting question. One round of active learning on high-energy shapes: pick new
     configurations by largest error bar or at random, compute accurate labels, retrain, and measure how much more the error
     drops than with random picks. Green, from scratch: every signal beats random, and the epistemic part, EU, beats
