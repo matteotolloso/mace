@@ -487,7 +487,7 @@
       g.append("line").attr("x1", ax0).attr("x2", ax1).attr("y1", base).attr("y2", base).attr("stroke", "#444").attr("stroke-width", 1.3);
       g.append("line").attr("x1", ax0).attr("x2", ax1).attr("y1", Y(0)).attr("y2", Y(0)).attr("stroke", "#555").attr("stroke-width", 1.5);
       title(g, ax0 - 30, top - 26, onlyA ? "" : "a", "Held-out Energy-OOD");
-      text(g, 22, (top + base) / 2, "gain over random (meV/atom)  →", { rotate: -90, anchor: "middle", size: 19 });
+      text(g, 22, (top + base) / 2, onlyA ? "gain over random acquisition (meV/atom)  →" : "gain over random (meV/atom)  →", { rotate: -90, anchor: "middle", size: 19 });
       const steps = { "HF-only": [], "LF→HF": [] };
       PROTOCOLS.forEach((p) => {
         sigs.forEach((s, i) => {
