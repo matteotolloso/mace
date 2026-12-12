@@ -121,7 +121,7 @@ Only these, all from the ledger table above; any new number needs a ledger sourc
 | AU ~100× worse (error bars far too small) | LF→HF fine-tuning AU ENCE, e.g. id 0.210→67.2, ood 3.4→207 (paper: "two orders of magnitude") |
 | From scratch EU beats AU; pretrained, the three signals agree (slide 12, no number on the slide) | ledger: paired gain EU−AU 0.796 ± 0.545 (HF-only) / 0.182 ± 0.226 (LF→HF) meV/atom |
 | Acquisition gain 2.3–2.5 vs 0.8–1.6 meV/atom | AU/EU/TU gains 2.316/2.497/2.347 vs 0.807/1.603/1.140 |
-| RMSE before acquisition ≈59 vs ≈75 meV/atom | rmse_before 58.940 vs 75.485 |
+| RMSE before acquisition ≈59 vs ≈75 meV/atom; slide 12 plot labels "error before: 75.5 / 58.9" from `data/` (`acquisition.gains[p].rmse_before`) | rmse_before 58.940 vs 75.485 (`summary_ci95.json`, `rmse_before_meV_per_atom`, energy_ood) |
 
 Wording deliberately differs from the PhD deck where the data disagree: "Pretraining gives a
 larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during training" (not
@@ -168,7 +168,7 @@ larger gain" (not "doubles": EU ratio is 1.6×); "ranking settles during trainin
 | `shifts` | schematic | 1420 x 370 | 0 `shift_system` · 1 `shift_energy` beside it |
 | `sources_eu` | schematic | 960 x 560 | slide 8: 0 `sources` steps 0+1 (data, then EU band) · 1 AU band |
 | `ensemble_dec` | schematic | 920 x 470 | unused since 2026-12-10 (former slide 10). `ensemble` in decomposition order: 0 empty axis · 1 members + AU · 2 EU · 3 TU |
-| `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only: 0 HF-only gains · 1 LF→HF gains |
+| `acquisition_a` | Fig. 6a | 500 x 620 | `acquisition` panel a only, means only (no split dots, no intervals; "error before" RMSE under each recipe, user 2026-12-12): 0 HF-only gains · 1 LF→HF gains |
 | `final_short` | Fig. 2 | 900 x 640 | `final` steps 0, 1, 3 (no EU focus) |
 | `metrics` | schematic | 1460 x 470 | 0 sparsification + AUSE area · 1 reliability diagram |
 | `ensemble` | schematic | 920 x 470 | 0 members · 1 EU · 2 AU · 3 TU mixture |
@@ -198,7 +198,7 @@ Main slides (timed, sum 535 s since the ranking/calibration slide and the Fig. 2
 | 9 | What does "far from the data" mean? (two shifts) | 45 | `shifts`; click 1 energy shift |
 | 10 | What to compute next, and at which fidelity? (starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
 | 11 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
-| 12 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data"; 2026-12-12 both takeaways reworded by the user: 1 less data seen → missing signalled by a better EU, 2 more cheap data → better at selecting accurate data) | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
+| 12 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data"; 2026-12-12 takeaways by the user, shortened: 1 "Less data seen: EU flags what is missing", 2 "More cheap data seen: better selection" (pretrained gains more, from a lower error)) | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
 | 13 | More at the poster (dark, QR) | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and

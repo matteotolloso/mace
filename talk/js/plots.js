@@ -491,9 +491,10 @@
         SIGNALS.forEach((s, i) => {
           const v = A.gains[p][s], x = X(xs[p][i]);
           text(g, x, base + 30, s, { anchor: "middle", size: 20, color: "#444" });
-          const dots = v.splits.map((sv, j) => g.append("circle").attr("cx", X(xs[p][i] + (j - 2) * 0.075))
+          // Slide version (onlyA): means only, no split dots and no intervals (user 2026-12-12)
+          const dots = onlyA ? [] : v.splits.map((sv, j) => g.append("circle").attr("cx", X(xs[p][i] + (j - 2) * 0.075))
             .attr("cy", Y(0)).attr("r", 4.5).attr("fill", "#9a9a9a").attr("stroke", "white").attr("stroke-width", 0.8).attr("opacity", 0));
-          const ci = g.append("line").attr("x1", x).attr("x2", x).attr("y1", Y(0)).attr("y2", Y(0))
+          const ci = onlyA ? null : g.append("line").attr("x1", x).attr("x2", x).attr("y1", Y(0)).attr("y2", Y(0))
             .attr("stroke", PCOL[p]).attr("stroke-width", 3).attr("opacity", 0);
           const gm = g.append("g").attr("opacity", 0);
           const mk = marker(gm, s, x, Y(0), 17, PCOL[p]);
@@ -502,10 +503,11 @@
             dots.forEach((dot, j) => tr(dot, anim, 700, d + j * 40).attr("opacity", 1).attr("cy", Y(v.splits[j])));
             tr(gm, anim, 200, d).attr("opacity", 1);
             tr(mk.outer, anim, 800, d, d3.easeBackOut).attr("transform", `translate(${x},${Y(v.mean)})`);
-            tr(ci, anim, 700, d + 300).attr("opacity", 1).attr("y1", Y(v.lo)).attr("y2", Y(v.hi));
+            if (ci) tr(ci, anim, 700, d + 300).attr("opacity", 1).attr("y1", Y(v.lo)).attr("y2", Y(v.hi));
           });
         });
         text(g, X(d3.mean(xs[p])), base + 66, p, { anchor: "middle", size: 22, weight: 700, color: PCOL[p] });
+        if (onlyA) text(g, X(d3.mean(xs[p])), base + 94, `error before: ${A.gains[p].rmse_before.mean.toFixed(1)}`, { anchor: "middle", size: 18, color: "#666" });
       });
       if (onlyA) return [(anim) => steps["HF-only"].forEach((f) => f(anim)), (anim) => steps["LF→HF"].forEach((f) => f(anim))];
       // (b) energy quantiles of the selected configurations, one panel per protocol
