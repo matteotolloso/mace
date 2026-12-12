@@ -509,7 +509,8 @@
           });
         });
         text(g, X(d3.mean(xs[p])), base + 66, p, { anchor: "middle", size: 22, weight: 700, color: PCOL[p] });
-        if (onlyA) text(g, X(d3.mean(xs[p])), base + 94, `error before: ${A.gains[p].rmse_before.mean.toFixed(1)}`, { anchor: "middle", size: 18, color: "#666" });
+        // starting model's in-distribution error (Fig. 2, Energy-ID RMSE), user 2026-12-12
+        if (onlyA) text(g, X(d3.mean(xs[p])), Y(3.15), `error: ${D.final["Energy-ID"][p].RMSE[0].toFixed(1)}`, { anchor: "middle", size: 20, weight: 600, color: PCOL[p] });
       });
       if (onlyA) return [(anim) => steps["HF-only"].forEach((f) => f(anim)), (anim) => steps["LF→HF"].forEach((f) => f(anim))];
       // (b) energy quantiles of the selected configurations, one panel per protocol

@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "papers/iclr27/figures (Figs. 2-6 loaders and statistics)",
-  "commit": "6941b0d",
+  "commit": "8e973ad",
   "splits": 5,
   "members": 10,
   "support_filter": true,
@@ -16415,11 +16415,6 @@
       0.866105,
       1.42286
      ]
-    },
-    "rmse_before": {
-     "mean": 75.4847532523229,
-     "lo": 68.07105255055208,
-     "hi": 82.89845395409372
     }
    },
    "LF→HF": {
@@ -16458,11 +16453,6 @@
       2.10817,
       1.18003
      ]
-    },
-    "rmse_before": {
-     "mean": 58.939965219236015,
-     "lo": 52.274498497900936,
-     "hi": 65.6054319405711
     }
    }
   },
