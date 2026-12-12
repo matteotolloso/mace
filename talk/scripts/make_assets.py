@@ -22,10 +22,10 @@ for name, box in CROPS.items():
     page.get_pixmap(clip=pymupdf.Rect(*box), dpi=300, alpha=False).save(TALK / "assets" / f"{name}.png")
     print("wrote", name)
 
-# QR code to the public code repository (closing slide); needs `qrcode`.
+# QR code to the arXiv paper (closing slide; user 2026-12-13, was the code repository); needs `qrcode`.
 import qrcode
 import qrcode.image.svg
 
-qrcode.make("https://github.com/matteotolloso/mace", image_factory=qrcode.image.svg.SvgPathImage,
+qrcode.make("https://arxiv.org/pdf/2610.35560", image_factory=qrcode.image.svg.SvgPathImage,
             border=1).save(TALK / "assets" / "qr_code.svg")
 print("wrote qr_code")

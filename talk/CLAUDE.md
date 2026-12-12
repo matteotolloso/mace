@@ -44,7 +44,7 @@ edit and rebuild the talk is here; the only inputs from outside are the paper's 
 | `css/theme.css` | typography, palette, layout classes (`.result`, `.findings`, `.fd`, `.so`, `.foot`, `.rq-track`, `.card`, `.unc-card`) |
 | `data/paper_figures.{json,js}` | every plotted value (JSON readable copy; JS = `window.PAPER_DATA`) |
 | `assets/mve_box.png`, `assets/training.png` | crops of the paper's Fig. 1 |
-| `assets/qr_code.svg` | QR to https://github.com/matteotolloso/mace |
+| `assets/qr_code.svg` | QR to the paper, https://arxiv.org/pdf/2610.35560 (user 2026-12-13; was the code repository) |
 | `assets/paper_figs/*.png` | appendix figures for backup slides, copied from `../papers/iclr27/figures/out/` |
 | `lib/` | vendored: reveal.js 5.2.1 (+ notes, zoom, math plugins), D3 7.9.0, KaTeX 0.16.11, Inter + Source Serif 4 fonts |
 | `scripts/extract_data.py` | regenerates `data/` (mace env) |
@@ -201,7 +201,7 @@ Main slides (timed, sum 535 s since the ranking/calibration slide and the Fig. 2
 | 10 | What to compute next, and at which fidelity? (subtitle "Efficient active learning?", user 2026-12-12; starting question: can the two parts, EU and AU, guide the two choices, which configuration and which fidelity; the advertisement, user 2026-12-10; no generic active-learning loop) | 50 | inline SVG diagram, no clicks (HF-only / LF→HF are drawn on slide 11 and defined in the footer of slide 12) |
 | 11 | Experimental setting (recap; title and questions 1, 2, 4 by the user 2026-12-12, user 2026-12-11: one box per paper result figure, open question + reduced animation; questions must not spoil the results and must be clear to an audience that half-forgot the intro; no "RQ · Fig." tags; replaced a timeline/explanation version the user found confusing) | 60 | boxes 3 + 2, `mini2`…`mini6`; box 1 on entry, clicks 1–4 boxes 2–5 |
 | 12 | Teaser: pretrained uncertainty picks better new data (paper Fig. 6a; replaced the `hfstage` teaser 2026-12-10, user prefers active learning; 2026-12-11 point 1 = from scratch EU beats AU, "a sign the model needs more data"; 2026-12-12 takeaways by the user, shortened: 1 "Less data seen: EU flags what is missing", 2 "More cheap data seen: better selection" (pretrained gains more, from a lower error)) | 75 | `acquisition_a`; item 1 EU-beats-AU (HF-only) visible on entry; clicks 1 LF→HF gains + "signals agree, gain more", 2 conclusion |
-| 13 | More at the poster (dark, QR) | 40 | — |
+| 13 | More at the poster (dark, QR to arXiv with caption "Paper: arXiv 2610.35560") | 40 | — |
 
 Then "More results" (dark divider) with the former slides E3–E12 (metrics, model and
 decomposition, setup, RQ1–RQ4, mechanism, take-home; notes marked `[extra]`, no
