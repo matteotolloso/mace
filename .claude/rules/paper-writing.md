@@ -1,27 +1,27 @@
 ---
 paths:
   - "papers/**"
-  - "ICLR27-UQ-MF/**"
+  - "manuscript/**"
 ---
 
 # Paper writing (Overleaf-synchronized manuscript)
 
 ## Where things live
 
-- The manuscript is `ICLR27-UQ-MF/`, an **independent Git repository** synced with
+- The manuscript is `manuscript/`, an **independent Git repository** synced with
   Overleaf through GitHub and ignored by this repository; commit and push paper
   changes from inside it. Main file `iclr2027_conference.tex` (inputs
   `math_commands.tex`, `iclr2027_conference.{sty,bst,bib}`, `fancyhdr.sty`,
   `natbib.sty`; figures in `figures/`). Keep that layout: Overleaf compiles from its
   root. Anything committed there appears in Overleaf: commit only what the paper needs;
   build products, notes and Claude files are in its `.git/info/exclude` (never pushed).
-- Figures are produced in this repository by `papers/iclr27/figures/*.py` into
-  `papers/iclr27/figures/out/` (`uq figures iclr27`, CPU only); every quoted number is
-  printed by `papers/iclr27/figures/paper_numbers.py` (ledger entry "ICLR27 main-text
-  numbers"). Copy a PDF into `ICLR27-UQ-MF/figures/` only to replace a paper figure,
+- Figures are produced in this repository by `papers/figures/*.py` into
+  `papers/figures/out/` (`uq figures`, CPU only); every quoted number is
+  printed by `papers/figures/paper_numbers.py` (ledger entry "ICLR27 main-text
+  numbers"). Copy a PDF into `manuscript/figures/` only to replace a paper figure,
   and record which script and commit produced it. The submitted state is tag
   `iclr27-submission`.
-- `papers/iclr27/README.md` maps every figure to its script, panels and caveats.
+- `papers/figures/README.md` maps every figure to its script, panels and caveats.
   Before using any output from `experiments/<id>/evaluation/`, read
   `docs/evaluation-outputs.md` (`../docs/evaluation-outputs.md` from the manuscript
   folder): prefer `-log-scale` epoch-quality variants; do not use `finetune.svg`,
@@ -30,7 +30,7 @@ paths:
 
 ## ICLR27 figure map
 
-| Manuscript | Script (`papers/iclr27/figures/`) |
+| Manuscript | Script (`papers/figures/`) |
 |---|---|
 | Fig. 1 | drawn by hand (`Workflow.pdf`) |
 | Fig. 2 | `fig2_final_summary` |
@@ -51,7 +51,7 @@ AU/EU/TU and metrics `uq/evaluation/{reliability,epoch_quality}.py`; splits
   lists; flag numbers that cannot be traced instead of repeating them.
 - Paths in the manuscript's provenance comments predate 2026-09-26 (`new_figures/...`,
   `experiment_X/...`); translate them with `uq where`.
-- Draft sections outside the manuscript (e.g. `papers/iclr27/drafts/results.tex`) are
+- Draft sections outside the manuscript (e.g. `papers/figures/drafts/results.tex`) are
   not part of it until the user asks to merge them.
 - The active-learning study is a proof of concept (paper Fig. 6 and one appendix
   figure only); keep other AL claims out unless the user extends the paper.

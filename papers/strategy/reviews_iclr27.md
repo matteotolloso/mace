@@ -7,7 +7,7 @@ forum URL are left out on purpose (the tree was mirrored anonymously during revi
 **Outcome (user, 2026-11-19):** ratings after the discussion 2 / 2 / 2 (ge6X raised 1 -> 2);
 the authors withdraw to prepare the journal version (`README.md` of this folder).
 
-**Point IDs** (`G*`, `J*`, `Q*`) are used by `REVIEWS.md` and `../iclr27/REBUTTAL.md`. Never renumber
+**Point IDs** (`G*`, `J*`, `Q*`) are used by `REVIEWS.md` and `REBUTTAL_iclr27.md`. Never renumber
 them; add new IDs at the end if a reviewer posts follow-ups.
 
 | Reviewer | Rating | Confidence | Presentation | Informativeness | Soundness |

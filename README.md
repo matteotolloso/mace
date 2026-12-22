@@ -44,12 +44,13 @@ data/           datasets: <dataset>/dataset.yaml + split_<s>/ (large files git-i
 experiments/    <dataset>/<model>-<uq>/<protocol>/{experiment.yaml, config.yaml, evaluation/}
 runs/           checkpoints, logs, W&B, active-learning runs (git-ignored, ~650 GB)
 results/        results.md = ledger of every citable result; tables/, figures/
-papers/iclr27/  figure scripts + outputs of the ICLR 2027 paper, drafts, rebuttal record
+papers/figures/ figure scripts + outputs of the paper
+papers/arxiv/   how to build the arXiv bundle
 papers/strategy/ reviews, assessment, development plan, journal shortlist (JOURNAL.md)
 notebooks/      exploratory analyses
 docs/           documentation (start at docs/README.md)
 mace/ tests/    upstream MACE (+ MVE head) and its tests
-ICLR27-UQ-MF/   manuscript, separate Git repository synced with Overleaf (ignored here)
+manuscript/     the paper, separate Git repository synced with Overleaf (ignored here)
 ```
 
 ## Experiments
@@ -73,7 +74,7 @@ ICLR27-UQ-MF/   manuscript, separate Git repository synced with Overleaf (ignore
 2. **Train**: `uq train <experiment> --gpus 6 7` trains missing members, parents first ([experiments](docs/experiments.md)).
 3. **Evaluate**: `uq evaluate <experiment> --gpu 6` runs every split, then the five-split aggregate ([evaluation](docs/evaluation.md)).
 4. **Record**: add the result to `results/results.md` with commit, command, data, seeds, metrics and output paths.
-5. **Figures**: paper figures are rebuilt from tracked outputs on CPU (`uq figures iclr27`).
+5. **Figures**: paper figures are rebuilt from tracked outputs on CPU (`uq figures`).
 
 New datasets, models, UQ methods and studies: [docs/extending.md](docs/extending.md).
 

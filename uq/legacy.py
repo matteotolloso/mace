@@ -92,11 +92,17 @@ RULES: List[Tuple[re.Pattern, Callable[[re.Match], str]]] = [
      lambda m: f"runs/active-learning/ani1x-energy{m['rest'] or ''}"),
     (re.compile(r"^wandb(?P<rest>/.*)?$"), lambda m: f"runs/wandb{m['rest'] or ''}"),
     (re.compile(r"^experiments/runs(?P<rest>/.*)?$"), lambda m: f"runs/_logs{m['rest'] or ''}"),
-    (re.compile(r"^new_figures/out(?P<rest>/.*)?$"), lambda m: f"papers/iclr27/figures/out{m['rest'] or ''}"),
-    (re.compile(r"^new_figures/results\.tex$"), lambda m: "papers/iclr27/drafts/results.tex"),
-    (re.compile(r"^new_figures/README\.md$"), lambda m: "papers/iclr27/README.md"),
+    (re.compile(r"^new_figures/out(?P<rest>/.*)?$"), lambda m: f"papers/figures/out{m['rest'] or ''}"),
+    (re.compile(r"^new_figures/results\.tex$"), lambda m: "papers/figures/drafts/results.tex"),
+    (re.compile(r"^new_figures/README\.md$"), lambda m: "papers/figures/README.md"),
     (re.compile(r"^new_figures/(?P<rest>[^/]+\.(?:py|sh|md))$"),
-     lambda m: f"papers/iclr27/figures/{m['rest']}"),
+     lambda m: f"papers/figures/{m['rest']}"),
+    # 2026-12-22: the ICLR folders became venue-independent.
+    (re.compile(r"^papers/iclr27/figures(?P<rest>/.*)?$"), lambda m: f"papers/figures{m['rest'] or ''}"),
+    (re.compile(r"^papers/iclr27/README\.md$"), lambda m: "papers/figures/README.md"),
+    (re.compile(r"^papers/iclr27/drafts(?P<rest>/.*)?$"), lambda m: f"papers/figures/drafts{m['rest'] or ''}"),
+    (re.compile(r"^papers/iclr27/REBUTTAL\.md$"), lambda m: "papers/strategy/REBUTTAL_iclr27.md"),
+    (re.compile(r"^ICLR27-UQ-MF(?P<rest>/.*)?$"), lambda m: f"manuscript{m['rest'] or ''}"),
 ]
 
 

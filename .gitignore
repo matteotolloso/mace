@@ -4,9 +4,7 @@
 !/runs/README.md
 # Large dataset files are ignored by data/.gitignore; *.xyz is ignored everywhere below.
 # Overleaf-synchronized manuscripts (ICLR27, arXiv, RPS workshop): independent Git repositories.
-/ICLR27-UQ-MF/
-/UQ-MF-Arxiv-/
-/RPS-UQ-MF/
+/manuscript/
 # results/: the ledger and curated tables/figures are tracked; MACE's default
 # results_dir (./results) would otherwise dump training outputs here.
 /results/*

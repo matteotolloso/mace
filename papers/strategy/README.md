@@ -16,8 +16,8 @@ posted, and revised the same day once the NeurIPS and RPS reviews were available
 ## One-screen summary
 
 - **State.** NeurIPS 2026: withdrawn after reviews 2 / 3 / 2 (first draft). RPS workshop @ NeurIPS
-  2026: accepted, oral (`RPS-UQ-MF/`, talk in `talk/`). arXiv version: `UQ-MF-Arxiv-/`. ICLR 2027: ratings 1 / 2 / 2, 2 / 2 / 2 after the rebuttal,
-  **withdrawn 2026-11-19** (`../iclr27/REBUTTAL.md`); next: a Q1 journal (`JOURNAL.md`).
+  2026: accepted, oral (source: GitHub `RPS-UQ-MF`; talk: Git history up to `76b8523` and the website). arXiv version: see `../arxiv/README.md`. ICLR 2027: ratings 1 / 2 / 2, 2 / 2 / 2 after the rebuttal,
+  **withdrawn 2026-11-19** (`REBUTTAL_iclr27.md`); next: a Q1 journal (`JOURNAL.md`).
 - **Assessment.** Sound and replicated since the September rebuild; the niche (uncertainty
   decomposition across a change of fidelity, along training) is still unoccupied. The limits are
   in the setting (energies only, an independently pretrained parent per member, one architecture,

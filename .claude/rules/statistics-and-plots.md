@@ -30,9 +30,9 @@ aggregates or figures.
   down. Matplotlib rotates y-label glyphs: write `←` to draw ↓ and `→` to draw ↑ in a
   rotated label. Calibration panels emphasize TU (AU/EU faded); ranking panels draw all
   three signals equally.
-- Paper figures (`papers/<venue>/figures/`) follow the same statistics and write
+- Paper figures (`papers/figures/`) follow the same statistics and write
   PDF/SVG/PNG to `figures/out/`. After changing evaluation or figure code, rebuild
-  (`uq aggregate`, `uq figures iclr27`) and confirm unchanged numbers (CSV bytes,
+  (`uq aggregate`, `uq figures`) and confirm unchanged numbers (CSV bytes,
   `paper_numbers.py` output) or record the change in the ledger.
 
 Verify with `python -m unittest uq.tests.test_evaluation`.

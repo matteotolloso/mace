@@ -12,7 +12,7 @@ Numbers in Section 2 are the project's own and carry their ledger entry.
 
 ## 1. Verified references (key, citation, how it was checked)
 
-`bib` = already in `ICLR27-UQ-MF/iclr2027_conference.bib` (used in the submitted paper).
+`bib` = already in `manuscript/iclr2027_conference.bib` (used in the submitted paper).
 `web 2026-11-06` = checked against the publisher/arXiv page on that date (title, authors, venue;
 quoted phrases copied from the abstract). `memory` = not yet checked: verify before use.
 

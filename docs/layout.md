@@ -20,13 +20,14 @@ page are the only places to update.
 ├── experiments/         one folder per experiment (tracked): experiment.yaml, config.yaml, evaluation/
 ├── runs/                heavy, regenerable artifacts (git-ignored, ~650 GB): checkpoints, W&B, AL runs
 ├── results/             results.md (the ledger of citable results), tables/, figures/
-├── papers/iclr27/       figure scripts and outputs of the ICLR 2027 submission, drafts, REBUTTAL.md
+├── papers/figures/      figure scripts and outputs of the paper (README = figure map)
+├── papers/arxiv/        arXiv bundle script and notes
 ├── papers/strategy/     assessment of the work, review synthesis, development plan, findings, literature
 ├── notebooks/           exploratory notebooks and one-off analyses
 ├── docs/                documentation (this folder)
 ├── environment.yml      exact conda environment of the ICLR27 results
 ├── mace/ tests/ scripts/ setup.cfg pyproject.toml   upstream MACE fork (keep in place)
-└── ICLR27-UQ-MF/        manuscript: separate Git repo synced with Overleaf (ignored here)
+└── manuscript/          the paper: separate Git repo synced with Overleaf (ignored here)
 ```
 
 ## Experiment ids
@@ -87,6 +88,6 @@ Set `UQ_RUNS=/other/disk/runs` to keep heavy artifacts elsewhere; nothing else c
 
 Tracked: code, specs, configs, evaluation outputs (per split and aggregates),
 dataset metadata and geometry caches, paper figure outputs, the ledger and
-`results/tables/`. Ignored: `runs/`, dataset `*.xyz`/`*.h5`, `ICLR27-UQ-MF/`,
+`results/tables/`. Ignored: `runs/`, dataset `*.xyz`/`*.h5`, `manuscript/`,
 logs and bytecode. The pre-2026-09 layout is at tag `iclr27-submission`;
 `uq where <old path>` translates old paths ([migration-2026-09.md](migration-2026-09.md)).

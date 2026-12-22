@@ -12,7 +12,7 @@ next version of the paper: [`PLAN.md`](PLAN.md) Section 2.
 - **Metrics: AUSE (ranking) and ENCE (calibration) only**, as in the main text; RMSE for accuracy.
   No Spearman in new figures, appendix text or (when revised) the rebuttal.
 - **Plot styles of the main text**: final-model comparisons as Fig. 2 dot plots
-  (`papers/iclr27/figures/dotplot.py`), training dynamics as Fig. 5 line plots
+  (`papers/figures/dotplot.py`), training dynamics as Fig. 5 line plots
   (`fig3_hf_dynamics.py` style). Tables only where a figure cannot work.
 - Final models = each member at its lowest validation loss (Gaussian NLL; validation MSE for
   `mace-mse`); say so in captions/text.

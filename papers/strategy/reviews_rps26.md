@@ -7,7 +7,7 @@ purpose: this tree is mirrored anonymously.
 Submission: *Multi-Fidelity Transfer Learning Reshapes Uncertainty Quantification in Atomistic
 Models*, workshop "Representations for the Physical Sciences" (RPS) at NeurIPS 2026: the short
 version, system-level shift only, reviewed in September 2026 **before** the five-split rebuild of
-the figures (the camera-ready in `RPS-UQ-MF/` uses the rebuilt ones). **Decision 2026-09-28:
+the figures (the camera-ready in the GitHub repository `RPS-UQ-MF` uses the rebuilt ones). **Decision 2026-09-28:
 Accept (Oral).**
 
 **Point IDs** (`RE*` reviewer EZy7, `RL*` LPEk, `RC*` ecuE, `RPC` program chairs) are used by

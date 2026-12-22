@@ -182,7 +182,7 @@ def cmd_figures(args) -> int:
 
     from uq import paths
 
-    script = paths.PAPERS / args.paper / "figures" / "make_all.sh"
+    script = paths.PAPERS / "figures" / "make_all.sh"
     if not script.is_file():
         raise SystemExit(f"no {paths.rel(script)}")
     return subprocess.call(["bash", str(script)])
@@ -332,8 +332,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("rest", nargs=argparse.REMAINDER)
     p.set_defaults(func=cmd_al)
 
-    p = sub.add_parser("figures", help="rebuild a paper's figures from caches (CPU)")
-    p.add_argument("paper", help="e.g. iclr27")
+    p = sub.add_parser("figures", help="rebuild the paper's figures from caches (CPU)")
     p.set_defaults(func=cmd_figures)
     return parser
 

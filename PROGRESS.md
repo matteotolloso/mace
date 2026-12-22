@@ -7,20 +7,20 @@ rebuttal, is `git show ebeb547:PROGRESS.md`.
 
 ## Current focus
 
-**Journal version of the paper.** Running: **pretraining with DFT forces** on one DGX GPU
-(Jobs table; measured on split 0: ~9-10 min per epoch with three packed, so ~2 days per LF member
-of 300 epochs and ~2 weeks for the 20 LF members of split 0 alone; split 0 complete with
-fine-tuning, evaluation and the fw1 arm around 5 January 2027 after the 16-day pause of Nov 24 to Dec 10;
-splits 1-4 ~15 days each on one GPU, so the whole campaign around early March 2027 (estimate of 2026-12-10,
-from 47.7 h per LF member packed on split 0). User, 2026-11-20: keep one GPU for now, may add GPUs later). Then: ICLR 2027 ended at 2 / 2 / 2 after the rebuttal and is being
-withdrawn (decision 2026-11-19); the target is now a Q1 journal. Start at
+**Journal version of the paper.** Running: **pretraining with DFT forces** (Jobs table). Split 0 is fully
+trained (2026-12-22) and being evaluated; its fw1 sensitivity arm trains alongside; then splits 1-4, on
+two GPUs. Rough estimate of 2026-12-22: ~8 days for the fw1 arm and ~8 days per split, so the campaign ends
+around early February 2027. ICLR 2027 ended at 2 / 2 / 2 and was withdrawn (2026-11-19); the target is now a Q1 journal. Start at
 `papers/strategy/JOURNAL.md` (journal shortlist, improvements in priority order), then
 `papers/strategy/PLAN.md` (work packages, gates, budget). **Nothing is launched: it waits for the
 user's approval of the priority list and decisions D1-D6, D8** (`PLAN.md` Section 8).
 
-Other workspaces: `talk/` (10-minute talk at the RPS workshop, NeurIPS 2026, restructured 2026-12-05 to build concepts and point to the poster; intro slides reworked 2026-12-06 with the user; 2026-12-10: titles are hooks (no subtitles in the intro), former slide 10 (ensemble practice) dropped and its theory formula moved under slide 9, now 14 main slides; slide 11 = starting question (EU/AU -> which configuration, which fidelity), teaser 2 = acquisition gain (Fig. 6a) instead of the training-dynamics teaser (kept in More results); 2026-12-10 also: slide 8 just "Calibration · ENCE / Ranking · AUSE" (bars drawn at once, reordering kept), slide 10 boxes "new chemistry" / "new shapes", slide 11 = EU/AU → configuration/fidelity diagram only (user loves it; no question below; HF-only/LF→HF defined in slide 12 footer); paused 2026-12-10, user continues later. Open: teasers 12-13 are the only main slides with a subtitle (offered to fold into the title, no answer yet); slide-by-slide state in `talk/CLAUDE.md` (slide catalogue); feedback in auto-memory `talk-intro-feedback`; website copy talks/uqmf synced 2026-12-11 (site commit 9087c01; re-copy after each deck change); 2026-12-11: slide 6 static, new recap slide 12 "Five questions, one figure each" (5 boxes: RQ + reduced animation of paper Figs. 2-6, one per click), acquisition teaser point 1 = from scratch EU beats AU; now 15 main slides, 11:00, 60 s to cut (pending with the user); own `CLAUDE.md`), `RPS-UQ-MF/`
-(workshop camera-ready), `UQ-MF-Arxiv-/` (arXiv version), `ICLR27-UQ-MF/` (latest full manuscript
-with Appendix M, posted rebuttal). Record of the ICLR rebuttal: `papers/iclr27/REBUTTAL.md`.
+**Repository cleaned on 2026-12-22 (user):** the paper is submitted nowhere. `manuscript/` (ex
+`ICLR27-UQ-MF/`, latest full text with Appendix M) is the base of the journal version; figures in
+`papers/figures/` (`uq figures`); review summary `papers/strategy/REVIEWS.md`; ICLR rebuttal record
+`papers/strategy/REBUTTAL_iclr27.md`. Removed: the local clones of the RPS and arXiv versions (GitHub
+repositories `RPS-UQ-MF` at `80867cd`, `UQ-MF-Arxiv-` at `f342f6b`), `talk/`, `poster_figures/` and its script
+(Git history: `git show 76b8523:talk/...`; the website keeps a copy of the talk). Old paths: `uq where <path>`.
 
 ## Jobs
 
@@ -97,3 +97,4 @@ was pruned after evaluation (every fifth epoch, each member's best, `.model`).
 - 2026-11-26 — poster figures round 4 (wider cards): Fig. 2 10.3 x 4.1, Fig. 3 9.3 x 4.1, Fig. 5 9.3 x 4.1,
   Fig. 6 10.3 x 4.1; Fig. 4 dropped from the poster (round-3 file kept, not rebuilt by default).
 - 2026-12-21 — forces campaign: disk-full crash of 2026-12-19 (split 0 member 9) fixed and resumed; training now on two GPUs (6 + 0) on the user's request.
+- 2026-12-22 — repository cleaned for the journal version (see Current focus); no result, dataset or checkpoint touched.

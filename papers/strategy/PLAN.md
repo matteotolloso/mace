@@ -215,7 +215,7 @@ such, ledger entry per result. Every job is registered before launch in the Jobs
 
 | When | What | Gate at the end |
 |---|---|---|
-| to 2026-11-18 | ICLR discussion (done: 2 / 2 / 2, withdrawn 2026-11-19, `../iclr27/REBUTTAL.md`) | — |
+| to 2026-11-18 | ICLR discussion (done: 2 / 2 / 2, withdrawn 2026-11-19, `REBUTTAL_iclr27.md`) | — |
 | 2026-11-18 to ~12-15 | CPU: A1, A2. DGX: P2.0, then P8a, P1, P2a-c, P3, P8b. Leonardo: P4 dataset variants, loss, smoke test, pilot. In parallel: choose and wire the second architecture (P5) | **Gate 1**: (i) does disagreement keep its ranking with a shared parent? (ii) does re-estimating the scale restore calibration where predicted? (iii) does the picture hold on fine-tuning geometries the parents never saw, and at matched RMSE? (iv) do force-trained parents change it (pilot)? Freeze the thesis, or rewrite it around what was found |
 | ~12-15 to ~2027-01-31 | P4 on five splits, P5, P6 | **Gate 2**: target journal and scope (Section 6, `JOURNAL.md`) |
 | 2027-02 to 2027-03 | W1-W4; Tier 2 only if chosen at Gate 2 | submission-ready draft |

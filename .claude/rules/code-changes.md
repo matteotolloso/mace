@@ -24,7 +24,7 @@ paths:
   `ScaleShiftMACE` (what `model: "MACE"` builds) and the plain `MACE` class consistent.
   Never change the behaviour of an already-trained configuration silently.
 - Do not hand-edit generated outputs (`experiments/*/evaluation/**`,
-  `papers/*/figures/out/**`, anything in `runs/`); regenerate them with their command.
+  `papers/figures/out/**`, anything in `runs/`); regenerate them with their command.
 - A change that alters numbers: rebuild the affected outputs (`uq aggregate`, figures)
   and add a ledger entry.
 - `uq/tests/snapshots/commands.json` pins the training/evaluation commands of every

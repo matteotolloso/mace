@@ -37,8 +37,9 @@ byte-identical; SVG/PDF identical up to timestamps and random element ids).
 | `dataset/ani1x-release.h5`, `dataset/ani1x-processed/` | `data/raw/ani1x-release.h5`, `data/legacy/ani1x-processed/` |
 | `eval/cache/geometry/<kind>_<s>_<file>.npz` | `data/ani1x-<kind>/split_<s>/geometry/<file>.npz` |
 | `new_figures/_cache/epochs/<X>_<s>.npz` | `experiments/<id>/evaluation/split_<s>/epoch_predictions_cc_test_ood.npz` |
-| `new_figures/` (scripts, `out/`, `paper_numbers.py`) | `papers/iclr27/figures/` |
-| `new_figures/README.md`, `new_figures/results.tex` | `papers/iclr27/README.md`, `papers/iclr27/drafts/results.tex` |
+| `new_figures/` (scripts, `out/`, `paper_numbers.py`) | `papers/figures/` (`papers/iclr27/figures/` until 2026-12-22) |
+| `new_figures/README.md`, `new_figures/results.tex` | `papers/figures/README.md`, `papers/figures/drafts/results.tex` |
+| `papers/iclr27/REBUTTAL.md`, `ICLR27-UQ-MF/` (until 2026-12-22) | `papers/strategy/REBUTTAL_iclr27.md`, `manuscript/` |
 | `active_learning/ani_energy/runs/` | `runs/active-learning/ani1x-energy/` |
 | `wandb/`, `experiments/runs/` | `runs/wandb/`, `runs/_logs/` |
 | `experiments/evaluation_figures.md` | `docs/evaluation-outputs.md` |
@@ -68,7 +69,7 @@ byte-identical; SVG/PDF identical up to timestamps and random element ids).
 | `bash dataset/make_dataset.sh`, `make_dataset_w.sh` | `uq data build <dataset>` |
 | `python eval/support_filter.py --build/--report` | `uq data support [--build]` |
 | `bash active_learning/ani_energy/run.sh gpu ...` / `run_all.sh gpu ...` | `uq al run gpu ...` / `uq al run-all gpu ...` |
-| `bash new_figures/make_all.sh` | `uq figures iclr27` |
+| `bash new_figures/make_all.sh` | `uq figures` |
 
 The new launchers issue the same commands as the old scripts (verified token by
 token: training 36/36 with `--wandb_dir runs/wandb` added, evaluation 574/574,

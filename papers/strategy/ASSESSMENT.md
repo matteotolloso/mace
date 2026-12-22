@@ -1,7 +1,7 @@
 # Assessment of the work against the current literature
 
 Written 2026-11-12 from: the ICLR 2027 manuscript with its revision appendix
-(`ICLR27-UQ-MF/iclr2027_conference.tex`, paper commit `1c358d9`), the posted rebuttal, the ledger
+(`manuscript/iclr2027_conference.tex`, paper commit `1c358d9`), the posted rebuttal, the ledger
 `results/results.md`, [`FINDINGS.md`](FINDINGS.md), the ICLR reviews, and a literature scan of the
 same day ([`LITERATURE.md`](LITERATURE.md) Section 4, search level). **Revised the same day after
 reading the NeurIPS 2026 and RPS 2026 reviews** ([`REVIEWS.md`](REVIEWS.md)): Sections 2, 5 and 6

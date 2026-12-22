@@ -5,14 +5,14 @@ trained on low-fidelity (DFT), high-fidelity (coupled-cluster) or both
 (pretrain -> fine-tune), studied through the aleatoric/epistemic decomposition under
 distribution shift and during training. ICLR 2027 (2 / 2 / 2) withdrawn on 2026-11-19; the
 work now heads for a Q1 journal. This repository holds code, data, experiments and results; the
-manuscripts are separate Git repos synced with Overleaf (`ICLR27-UQ-MF/` = latest full version,
-own CLAUDE.md; `UQ-MF-Arxiv-/`, `RPS-UQ-MF/`).
+manuscript is a separate Git repo synced with Overleaf (`manuscript/`, the ICLR 2027 text with the rebuttal
+additions = base of the journal version; own CLAUDE.md). The paper is under review nowhere (2026-12-22).
 
 **Start at `PROGRESS.md`** (current focus, job registry, finished studies; update it as you work).
 Current front: the journal version. `papers/strategy/` holds the assessment, the cross-venue review
 synthesis (verbatim reviews of NeurIPS 2026, RPS 2026, ICLR 2027), the development plan (`PLAN.md`,
 tasks to claim once the user approves it) and `JOURNAL.md` (Q1 shortlist, improvements in priority
-order). The ICLR rebuttal is condensed in `papers/iclr27/REBUTTAL.md`. Never message other agent
+order). The ICLR rebuttal is condensed in `papers/strategy/REBUTTAL_iclr27.md`. Never message other agent
 sessions; coordinate through those files.
 
 ## Orient cheaply (prefer these to reading files)
@@ -37,8 +37,9 @@ editable mode (`pip install --no-deps --no-build-isolation -e .` after adding a 
 | `data/<dataset>/` | `dataset.yaml` + `split_<s>/` (xyz/h5 ignored) |
 | `runs/` | ignored, ~650 GB: `<id>/split_<s>/{checkpoints,results,logs,models}`, `active-learning/`, `wandb/` |
 | `results/results.md` | ledger: the only source of citable numbers; `results/tables/` |
-| `papers/iclr27/` | figure scripts (`figures/`, outputs `figures/out/`), `paper_numbers.py`, drafts, `REBUTTAL.md` |
-| `papers/strategy/` | assessment, review synthesis, development plan, findings, literature (venue-independent) |
+| `papers/figures/` | figure scripts (outputs in `out/`), `paper_numbers.py`, README = figure map |
+| `papers/arxiv/` | arXiv bundle script and notes (arXiv version = older than `manuscript/`) |
+| `papers/strategy/` | review summary (`REVIEWS.md`) and verbatim reviews, assessment, development plan, findings, literature |
 | `mace/`, `tests/` | upstream MACE fork; MVE code only inside `### MVE ###` fences |
 
 ## Non-negotiable

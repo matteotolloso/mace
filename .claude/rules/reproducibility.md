@@ -22,7 +22,7 @@
 | Data | `data/<dataset>/split_<s>/` and the files/roles used |
 | Seeds | dataset split seeds `0..4`; member seeds `0..9` |
 | Metrics | names as computed in `uq/evaluation/`, with units |
-| Outputs | `experiments/<id>/evaluation/...`, `papers/<venue>/figures/out/...`, `runs/active-learning/...` |
+| Outputs | `experiments/<id>/evaluation/...`, `papers/figures/out/...`, `runs/active-learning/...` |
 
 ## Statistical unit
 

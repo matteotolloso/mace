@@ -7,7 +7,7 @@ forum URL are left out on purpose: this tree is mirrored anonymously.
 Submission: *Multi-Fidelity Training Reshapes Uncertainty Decomposition in Atomistic Models*
 (submitted 2026-05-05; primary area "Generalization and multi-task learning", secondary "AI/ML for
 physical sciences"). This is the "NeurIPS draft": one split seed, total-variance trim, no
-acquisition experiment (`../iclr27/README.md`). **Withdrawn by the authors on 2026-07-28**, after
+acquisition experiment (`../figures/README.md`). **Withdrawn by the authors on 2026-07-28**, after
 the reviews and the meta-review, with a comment that the concerns needed experiments and revisions
 that did not fit the rebuttal period.
 
