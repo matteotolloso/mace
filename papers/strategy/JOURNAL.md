@@ -5,6 +5,9 @@ turns `PLAN.md` (work packages `A*`, `P*`, `W*`) into one priority list for a Q1
 the shortlist of journals. Where the two differ, this file is newer. Nothing is launched until the
 user approves (decisions in `PLAN.md` Section 8; D7 is answered: route B, domain journal).
 
+**2026-12-23:** a change of direction is proposed in [`DIRECTION.md`](DIRECTION.md) and waits for the user's
+decision. The journal shortlist below stays valid; the priority order of Section 2 would change.
+
 ## 1. Q1 journals that fit
 
 Quartiles depend on the index (Clarivate JCR or Scopus/SCImago) and on the category: **check both

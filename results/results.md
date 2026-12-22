@@ -1503,3 +1503,51 @@ How to use it:
   LF->HF members are selected at median fine-tuning epoch 11, MVE D at 2).
 
 ---
+
+### 2026-12-23 Direction diagnostics (planning evidence for papers/strategy/DIRECTION.md)
+
+- **Status:** draft. Not for the paper: two sections are proxies or single-split first looks (marked below).
+- **Purpose:** six planning questions. How large is the DFT-to-CC label gap; what is left of the LF->HF gain at equal
+  labelling cost; is better ranking more than better accuracy; how many CC labels repair the scale of TU; are the force
+  labels of the running campaign clean; where does fine-tuning start with the current atomic reference energies.
+- **Code commit:** `65116b4054af9e12b5ad0c8b928ddcb7e6d6634f`; dirty tree: yes (new `uq/evaluation/direction_diagnostics.py`,
+  committed with this entry; untracked campaign outputs `experiments/ani1x-{system,energy}-forces/mace-mve/lf-only/evaluation/`).
+- **Command(s):** `python -m uq.evaluation.direction_diagnostics` (run twice, byte-identical output).
+- **Configuration:** recorded ensembles A-F, `hf-only-lr{1e-3,3e-3}`, `lf-to-hf-{lr1e-2,lr1e-4,beta-nll,reset-var}`,
+  pretrain-only on CC (`lfonly_*`), and split 0 of `ani1x-{system,energy}-forces/mace-mve/{lf-only,lf-to-hf}`; uncalibrated,
+  final per-member checkpoints. Label costs from outside the project: Vinod & Zaspel, arXiv:2606.02662v1, Table ST3
+  (40.34815 s wB97X/def2-TZVPP, 157.2737 s CCSD(T)*/CBS; ORCA, 20 molecules of 14 atoms).
+- **Dataset and split:** `data/ani1x-{system,energy}/split_{0..4}`; training-support filter as in the evaluations, except the
+  sections `fidelity_gap_signal` (rank statistics) and `label_gap` (labels only), unfiltered. `net_forces`: 29,780
+  configurations of 900 random systems of `data/raw/ani1x-release.h5`.
+- **Random seeds:** split seeds 0-4; member seeds 0-9; generator seed 0 for the subsampling sections.
+- **Compute:** cached data and logs, CPU only (~1.5 min).
+- **Metrics:** five-split means, 95% Student-t intervals (df = 4), geometric for RMSE, MAE, ENCE and ratios. Selected values:
+
+  | Section | Quantity | Value |
+  |---|---|---|
+  | label_gap | RMS DFT-CC difference after per-element refit, System-ID / System-OOD (meV/atom) | 18.67 [17.56, 19.85] / 18.87 [17.92, 19.87] |
+  | label_gap | same, Energy-ID / Energy-OOD | 13.28 [13.06, 13.52] / 25.55 [25.11, 26.01] |
+  | equal_cost (**proxy**) | MAE ratio LF->HF / equal-cost HF-only at cost ratio 3.9, System-ID / System-OOD | 0.82 [0.78, 0.85] / 0.95 [0.88, 1.02] |
+  | equal_cost (**proxy**) | same, Energy-ID / Energy-OOD | 0.84 [0.83, 0.86] / 0.81 [0.80, 0.83] |
+  | equal_cost (**proxy**) | AUSE TU, LF->HF minus equal-cost HF-only at 3.9, Energy-OOD | -0.000 [-0.011, +0.011] |
+  | accuracy_vs_ranking | AUSE TU of LF->HF, observed / predicted from the single-fidelity trend at equal MAE: System-ID, System-OOD, Energy-ID, Energy-OOD | 0.205 / 0.207, 0.163 / 0.195, 0.246 / 0.262, 0.143 / 0.114 |
+  | few_label_calibration | ENCE of TU, LF->HF on Energy-OOD: uncalibrated; one scalar from 50 ID labels; from 50 Energy-OOD labels | 2.97 [2.08, 4.24]; 5.74 [4.05, 8.15]; 1.05 [0.83, 1.32] |
+  | fidelity_gap_signal | partial Spearman of (fine-tuned - pretrained)^2 with the LF->HF error given TU, four tests | -0.039, -0.010, -0.040, -0.017 |
+  | net_forces | fraction of configurations with net force below 1 meV/A/atom, `wb97x_tz` / `wb97x_dz` | 0.0011 / 1.0000 |
+  | forces_first_look (**split 0 only**) | ENCE of TU, pretraining stage on DFT labels, energies only -> with forces: System-OOD, Energy-OOD | 0.499 -> 2.13, 2.9 -> 0.788 |
+  | forces_first_look (**split 0 only**) | CC validation RMSE of single fine-tuned members at the selected epoch, median, energies only / with forces: system, energy (meV/atom) | 18.84 / 4.17, 8.71 / 2.63 |
+  | finetuning_start | CC validation RMSE before the first fine-tuning step, `E0s: average`, median: system, energy (meV/atom) | 55.9, 46.6 |
+
+- **Output files:** `results/tables/direction_diagnostics.txt` (new; all sections). No existing output changed.
+- **Interpretation:** (1) Out of distribution the pretrained model's CC error is mostly DFT generalization error, not the
+  fidelity gap. (2) If CC energies are as hard to learn as DFT energies, most of the LF->HF accuracy gain disappears at the
+  published cost ratio, and part of the ranking gain with it; the ratio grows for larger molecules and stricter CC. (3) In
+  distribution, better ranking after pretraining is what the better accuracy predicts; on the OOD tests the deviation has
+  either sign. The trend rests on four ensembles, three of them nearly coincident. (4) The scale of TU can be repaired
+  with tens of labels from the target domain, not with in-distribution labels. (5) The def2-TZVPP forces are noisy, as
+  Kuryla et al. (arXiv:2510.19774) report. (6) Fine-tuning starts far above the pretrain-only error (System-ID 23.67,
+  Energy-ID 15.67 meV/atom, entry 2026-11-07; ensemble, ID test), so the first epochs repair an offset. Check of the
+  code: RMSE, AUSE and ENCE of the recorded ensembles match their earlier entries.
+
+---

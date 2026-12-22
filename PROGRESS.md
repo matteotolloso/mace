@@ -15,6 +15,11 @@ around early February 2027. ICLR 2027 ended at 2 / 2 / 2 and was withdrawn (2026
 `papers/strategy/PLAN.md` (work packages, gates, budget). **Nothing is launched: it waits for the
 user's approval of the priority list and decisions D1-D6, D8** (`PLAN.md` Section 8).
 
+**Direction review of 2026-12-23 (user's request), awaiting decisions N1-N6:** `papers/strategy/DIRECTION.md`
+proposes to centre the paper on the labelling budget and trustworthy error bars, with forces in the
+pretraining stage. Two pipeline findings to know before any new fine-tuning run: atomic reference energies and
+noisy force labels (`docs/known-issues.md`, items 6 and 7). Nothing was launched; the campaign is unchanged.
+
 **Repository cleaned on 2026-12-22 (user):** the paper is submitted nowhere. `manuscript/` (ex
 `ICLR27-UQ-MF/`, latest full text with Appendix M) is the base of the journal version; figures in
 `papers/figures/` (`uq figures`); review summary `papers/strategy/REVIEWS.md`; ICLR rebuttal record
@@ -98,3 +103,5 @@ was pruned after evaluation (every fifth epoch, each member's best, `.model`).
   Fig. 6 10.3 x 4.1; Fig. 4 dropped from the poster (round-3 file kept, not rebuilt by default).
 - 2026-12-21 — forces campaign: disk-full crash of 2026-12-19 (split 0 member 9) fixed and resumed; training now on two GPUs (6 + 0) on the user's request.
 - 2026-12-22 — repository cleaned for the journal version (see Current focus); no result, dataset or checkpoint touched.
+- 2026-12-23 — direction review: literature scan (`LITERATURE.md` Section 5), CPU diagnostics
+  (`uq/evaluation/direction_diagnostics.py`, ledger draft entry), proposal in `papers/strategy/DIRECTION.md`. No GPU used.

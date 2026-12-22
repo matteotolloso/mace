@@ -5,7 +5,8 @@ posted, and revised the same day once the NeurIPS and RPS reviews were available
 
 | File | What | Maintained by |
 |---|---|---|
-| [`JOURNAL.md`](JOURNAL.md) | **start here**: Q1 journal shortlist and the improvements for the journal version in priority order (2026-11-19) | revise when a gate result or the user's choice of venue changes it |
+| [`DIRECTION.md`](DIRECTION.md) | **newest (2026-12-23), awaiting the user's decision**: field check, answer to the user's five objections, proposed change of direction (labelling budget + trustworthy error bars, with forces) and plan; replaces the thesis and priorities below if approved | revise when a gate or a decision `N*` changes it |
+| [`JOURNAL.md`](JOURNAL.md) | **start here** until `DIRECTION.md` is approved: Q1 journal shortlist and the improvements for the journal version in priority order (2026-11-19) | revise when a gate result or the user's choice of venue changes it |
 | [`PLAN.md`](PLAN.md) | **the development plan**: thesis, work packages `P*` with tiers, gates, venues, budget, decisions `D*` for the user | every agent working on the next version (claim tasks there) |
 | [`ASSESSMENT.md`](ASSESSMENT.md) | validity and position of the work against the literature of November 2026; strengths, gaps, verdict | revise when a gate result or a new related paper changes it |
 | [`REVIEWS.md`](REVIEWS.md) | every ask of the nine reviewers at NeurIPS 2026, RPS 2026 and ICLR 2027, who raised it, what is fixed and what is open | revise when new reviews arrive |

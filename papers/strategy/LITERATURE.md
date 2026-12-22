@@ -121,3 +121,49 @@ not evidence that a paper does not exist. "Relevance" is this project's reading 
 Reading of the scan (2026-11-12): the intersection "uncertainty decomposition x change of fidelity x
 training dynamics" is still unoccupied at search level; the neighbouring work has moved to forces,
 to foundation models with a single pretrained checkpoint, and to cheap single-model estimators.
+
+## 5. Scan of 2026-12-23 (behind [`DIRECTION.md`](DIRECTION.md))
+
+Method: 92 date-sorted arXiv API queries (781 distinct recent papers screened by title, the relevant
+abstracts read) and more than 20 web searches. "Read" says how far: **main** = main text read; **part** = the
+sections relevant here; **abs** = abstract. Read the rest before citing a detail. Dates are first arXiv
+versions unless noted.
+
+| Work | What it does | Why it matters here | Read |
+|---|---|---|---|
+| **Budget and fidelity mix** | | | |
+| Gardner, Schulz, Hélie, Sun, Simm, *Understanding multi-fidelity training of MLFFs*, arXiv:2506.14963 (v2 2026-04) | MACE and Allegro **on ANI-1ccx**: grid of 0-174k DFT x 1k-100k CC labels; error after fine-tuning is log-log linear in the pretraining error; forces in pretraining critical; sequential beats multi-head (65% vs 55% error reduction for MACE); disjoint geometries 15% better; cost-error plot (Fig. S4) | the accuracy half of our central experiment, same data and architecture (their DFT is 6-31G*). No uncertainty | main |
+| Vinod, Zaspel, *Improvise, Adapt, Overcome*, arXiv:2606.02662 (2026-06) | adaptive multi-fidelity kernel regression at matched data cost, also **on ANI-1ccx**; ORCA timings at 14 atoms (Table ST3): HF/cc-pVDZ 9.6 s, wB97X/6-31G* 16.8 s, wB97X/def2-TZVPP 40.3 s, CCSD(T)*/CBS 157.3 s | the cost ratio of our two labels (3.9); no uncertainty | main + SI S4 |
+| Setinek et al., *Compute-optimal data scaling for neural surrogates via multi-fidelity training*, arXiv:2610.17221 (2026-10) | fixed data-generation budget, optimal fidelity mixture, up to 6.3x less compute; >7,000 runs on PDEs | the template for reporting (iso-budget curves); not atomistic, no uncertainty | main |
+| Nagy, *State-of-the-art local correlation methods...*, Chem. Sci. (2024), 10.1039/d4sc04755a | review: local CCSD(T) "usually at about 1-2 order of magnitude higher cost than hybrid" DFT | upper range of the cost ratio | part |
+| **Uncertainty** | | | |
+| Schmid, Setzer, Scheurer, *Towards OOD UQ for MLIPs via pre-training*, arXiv:2610.41801 (2026-10-30) | distance, mean-variance and shallow-ensemble heads pretrained on frozen MACE features; zero-shot ranking on several OOD adsorption sets, "calibration for OOD predictions remains a major issue"; fine-tuning restores ranking | **closest competitor** to "ranking transfers, calibration does not"; four days after our arXiv:2610.35560; no change of fidelity, no training dynamics | main |
+| Shuang et al., arXiv:2508.03405 (2025-08) | higher accuracy strengthens the uncertainty-error correlation (ACE) | supports reading our finding (i) as an accuracy effect | abs |
+| Ho, Ortner, Wang, *Flexible uncertainty calibration for MLIPs*, npj Comput. Mater. (2026), arXiv:2510.00721 | environment-dependent recalibration of LLPR on MACE-MP-0, also after one fine-tuning step | closest to few-label recalibration (H3) | abs |
+| Bi, Wang, Cheng, *Full-data accuracy with fewer labels*, arXiv:2607.14486 (v2 2026-10) | LLPR for active learning and fine-tuning; committees "rarely a practical operating point" for foundation models | the single-model estimator to add | part |
+| Schäfer, Kellner, Kästner, Ceriotti, *How to train a shallow ensemble*, arXiv:2602.15747 | NLL-trained shallow ensembles; full fine-tuning keeps calibration, energy-only training miscalibrates forces | see also Section 4 | part |
+| Mehdi, Cho, Isayev, *PROBE*, arXiv:2605.00640 | classifier on frozen features; beats a 4-model ensemble whose Spearman with the error is 0.229 | trend to post-hoc, single-model | part |
+| Varga-Umbrich et al., arXiv:2605.03964 | kernels on pretrained MACE features beat committees; 38% / 28% fewer data for energies / forces | acquisition is crowded: do not lead with it | abs |
+| Kellner et al., *Errors that matter*, arXiv:2604.24607 | ensemble over electronic-structure references, calibrated on experiments, propagated to liquids | uncertainty *of the reference*; how to propagate to observables | abs |
+| Chepkasov, Shapeev, Kvashnin, active-learning review, arXiv:2610.23776 | 70+ studies; committees "weak and round-to-round unstable" | background | part |
+| **Fine-tuning practice** | | | |
+| Tompa et al., *Fine-tuning MLIP foundation models*, arXiv:2606.12704 | as Section 1; in addition: "Avoid using training-set averages" for E0s, use model-aware re-estimation; the E0 source can matter more than the strategy | **our configs use averages** (`docs/known-issues.md`) | part |
+| Li et al., *Revisiting delta-learning*, arXiv:2612.23782 (2026-12-15) | delta-learning on a frozen MACE vs five fine-tuning strategies, judged by simulations | adapted potentials fail in simulations despite better test errors | abs |
+| Kuryla, Berger, Csányi, Michaelides, *How accurate are DFT forces?*, arXiv:2510.19774 | recomputed forces: ANI-1x def2-TZVPP labels off by 33.2 meV/A RMS; 6-31G* labels clean | **labels of the running campaign**; checked on our file | main |
+| **Beyond-DFT applications (demand for this work)** | | | |
+| Wu et al., *PARC*, arXiv:2612.05372 (2026-12-03) | UMA fine-tuned on CCSD(T)-F12a energies only (RDB7), barrier MAE 0.59-0.73 kcal/mol; pretrained-minus-fine-tuned difference flags hard cases | accuracy reference for the barrier study; no error bars | main |
+| O'Neill et al., arXiv:2508.13391; Stolte et al., arXiv:2607.13261 | CC-quality liquid water (NPT); toluene in water | CC-level simulation is established; no model uncertainty | part (keywords) |
+| Do et al., arXiv:2609.21536; Hložný et al., arXiv:2605.22601 | DFT potentials fine-tuned on quantum-computer (14 configurations in one case) and QMC energies | the few-label regime | part (keywords) |
+| Shen et al., arXiv:2606.05127; Chen et al., arXiv:2606.06848; Ikeda et al., arXiv:2508.14306; Li & Chan, arXiv:2509.10967; arXiv:2607.21779 | other CC-quality potentials searched for model uncertainty | only Ikeda et al. use an indicator (extrapolation grade) | part (keywords) |
+| Jin et al., arXiv:2612.29382 (2026-12-17) | analytical LNO-CCSD(T) gradients, up to 4,000-5,000 orbitals on one node | CC **forces** will become available: energies-only CC labels are a temporary situation | abs |
+| **Evaluation** | | | |
+| Sevi, Laulainen, arXiv:2611.30066; Hänseroth, Dreßler, arXiv:2610.00585 | reliability judged by the decision it supports; reference-free tests that catch a fine-tuned model whose errors improve while its surface degrades | why AUSE and ENCE alone will not convince | abs |
+| Creed et al., *Six open questions in MLIP foundation models*, arXiv:2606.07327 | perspective; names uncertainty and multi-fidelity weighting among the open issues | motivation | part |
+
+**Dataset for the barrier study.** RDB7 (Spiekermann, Pattanaik, Green, Sci. Data 9, 417, 2022): 11,926 reactions at
+wB97X-D3/def2-TZVP and CCSD(T)-F12a/cc-pVDZ-F12, CC-BY 4.0 (Zenodo record 13328872; larger files in its earlier versions).
+Same lineage (Grambow et al.) as Transition1x (9.6M DFT energies and forces along reaction paths). The overlap of
+the two reaction lists is not checked.
+
+**Not readable automatically** (ChemRxiv returns 403), known only from search snippets: 10.26434/chemrxiv.15010153
+(multi-fidelity potentials, 2026-10) and 10.26434/chemrxiv.15007217 (data-efficient fine-tuning for reactions in solution, 2026-08).
