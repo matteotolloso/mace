@@ -3,7 +3,7 @@
 
 Reads the same caches and helpers as fig2..fig6 and writes nothing: redirect stdout
 to keep a copy (results/tables/iclr27_main_text_numbers.txt). CPU only. Run from
-this directory: ``cd papers/iclr27/figures && python -B paper_numbers.py``.
+this directory: ``cd papers/figures && python -B paper_numbers.py``.
 
 Statistics follow the figures: five-split arithmetic means for Spearman and AUSE,
 geometric means with log-space intervals for ENCE, RMSE and EU/AU ratios; all

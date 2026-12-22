@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate every figure from the caches (CPU only): `uq figures iclr27`. See ../README.md for the one-off
+# Regenerate every figure from the caches (CPU only): `uq figures`. See README.md for the one-off
 # geometry cache and the GPU per-epoch predictions that Figs. 3 and 5 need.
 set -euo pipefail
 cd "$(dirname "$0")"

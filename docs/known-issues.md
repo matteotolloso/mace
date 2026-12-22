@@ -49,7 +49,7 @@ Pipeline audit of 2026-09-22 (dataset generation to figures), plus findings of t
   `dynamic-sytem-shift.pdf`): in its ID and OOD columns the row labelled "Spearman"
   plots AUSE, "AUSE" plots ENCE and "ENCE" plots Spearman (r = 1.000 against the split-0
   caches of experiment B); the train column is correct. The ICLR27 figures are rebuilt
-  from `papers/iclr27/figures/` and do not have this problem.
+  from `papers/figures/` and do not have this problem.
 
 ## Fixed
 

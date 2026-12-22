@@ -93,11 +93,10 @@ ids), and `RUNS`. For a new study, parametrize those (or add a `study.yaml` unde
 `experiments/active-learning/<study>/`) and write runs to
 `runs/active-learning/<study>/`. Keep its provenance checks.
 
-## A new paper
+## Paper figures
 
-`papers/<venue>/` with `README.md` (which figure comes from which script and ledger
-entry), `figures/` (scripts + `make_all.sh`, outputs in `figures/out/`), `drafts/`.
-Figure scripts resolve experiments with `uq.registry` and paths with `uq.paths`
-(see `papers/iclr27/figures/common.py`). The manuscript itself is a separate
-Overleaf-synced repository; copy PDFs into it and record which script and commit
-produced them. `uq figures <venue>` runs `figures/make_all.sh`.
+`papers/figures/` holds the figure scripts, `make_all.sh` and the outputs (`out/`); its `README.md`
+says which figure comes from which script and ledger entry. Scripts resolve experiments with
+`uq.registry` and paths with `uq.paths` (see `common.py`). `uq figures` runs `make_all.sh`. The
+manuscript itself is a separate Overleaf-synced repository (`manuscript/`); copy PDFs into it and
+record which script and commit produced them.

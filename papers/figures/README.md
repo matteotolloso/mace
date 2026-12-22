@@ -1,14 +1,14 @@
-# ICLR 2027 submission: figures and drafts
+# Paper figures
 
 > **ICLR 2027: 2 / 2 / 2 after the rebuttal, withdrawn 2026-11-19.** Rebuttal record:
-> [`REBUTTAL.md`](REBUTTAL.md). Journal version: [`../strategy/`](../strategy/README.md). The figure
+> [`../strategy/REBUTTAL_iclr27.md`](../strategy/REBUTTAL_iclr27.md). Journal version: [`../strategy/`](../strategy/README.md). The figure
 > scripts here remain the source of every figure of the latest manuscript (Appendix M included).
 
 Figures of *Multi-Fidelity Training Reshapes Uncertainty Decomposition in Atomistic
 Models* (submitted; repository state at submission = tag `iclr27-submission`). The
-manuscript is the separate, Overleaf-synced repository cloned at `../../ICLR27-UQ-MF/`;
-PDFs are copied from `figures/out/` into its `figures/` folder by hand (nothing here
-writes into it). Every quoted number is printed by `figures/paper_numbers.py` and
+manuscript is the separate, Overleaf-synced repository cloned at `../../manuscript/`;
+PDFs are copied from `out/` into its `figures/` folder by hand (nothing here
+writes into it). Every quoted number is printed by `paper_numbers.py` and
 recorded in the ledger `results/results.md` (entries "ICLR27 main-text numbers" and
 later). Fig. 1 (pipeline drawing) is edited by hand and is not here. The original
 figure plan (`notes/new_figures.md`) is in the Git history before commit `a8db2f7`.
@@ -16,12 +16,12 @@ figure plan (`notes/new_figures.md`) is in the Git history before commit `a8db2f
 ```bash
 uq data support --build                                   # once, CPU, ~5 min (support filter)
 python -m uq.evaluation.epoch_predictions all C D F --gpu 0 --streams 2   # once, ~3.5 h (Figs. 3, 5)
-uq figures iclr27                                         # all figures, CPU, ~5 min
-cd figures && python -B paper_numbers.py > ../../../results/tables/iclr27_main_text_numbers.txt
+uq figures                                         # all figures, CPU, ~5 min
+cd papers/figures && python -B paper_numbers.py > ../../results/tables/iclr27_main_text_numbers.txt
 ```
 
 `drafts/results.tex` is an early draft of the results section (not the manuscript).
-Every figure writes `figures/out/<name>.{pdf,svg,png}`. The PDFs are vector with embedded
+Every figure writes `out/<name>.{pdf,svg,png}`. The PDFs are vector with embedded
 TrueType fonts; scale them to `\linewidth` in LaTeX.
 
 | Figure | Script / output name | Panels |
@@ -185,7 +185,7 @@ Main-text order in the ICLR27 draft: Fig. 2 = `fig2_final_summary`, Fig. 3 =
 `fig4_rank_vs_calibration`, Fig. 4 = `fig5_decomposition`, Fig. 5 =
 `fig3_hf_dynamics`, Fig. 6 = `fig6_acquisition` (file names unchanged).
 
-## Files (in `figures/`)
+## Files
 
 | File | Role |
 |---|---|
@@ -195,7 +195,7 @@ Main-text order in the ICLR27 draft: Fig. 2 = `fig2_final_summary`, Fig. 3 =
 | `figA_*.py` | one script per appendix figure; they import the drawing helpers of Figs. 5 and 6 |
 | `paper_numbers.py` | prints every number quoted in the paper (added by the paper chat) |
 | `water_data.py`, `figW_*.py` | periodic-water data access and figures (five splits, no support filter) |
-| `make_all.sh` | regenerates all twenty figures from the caches (CPU only; `uq figures iclr27`) |
+| `make_all.sh` | regenerates all twenty figures from the caches (CPU only; `uq figures`) |
 
 Palettes were checked with the dataviz validator (CVD separation, normal-vision
 floor, chroma, contrast): protocol teal `#009099` / red `#c0443d`; AU `#2f6fc0`,
