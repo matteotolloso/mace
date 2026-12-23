@@ -215,7 +215,7 @@ test. Five splits and ten members throughout.
 ## 11. Reading list
 
 In priority order; the first seven are enough to decide on the direction. Each group says how far the papers
-were read for this review. Notes per paper: [`LITERATURE.md`](LITERATURE.md) Section 5.
+were read for this review. Notes on nearly all of them: [`LITERATURE.md`](LITERATURE.md), Sections 1 and 5.
 
 ### Read fully, in this order
 
