@@ -1,10 +1,9 @@
 """Bridge to the pre-2026-09 layout (tag ``iclr27-submission``).
 
-Old ledger entries, paper provenance comments and the active-learning run records
+Old notes, paper provenance comments and the active-learning run records
 use the old paths (``experiment_D/checkpoints_3/...``, ``dataset/water_0/...``).
 ``translate`` maps any such path, relative or absolute, to its current location;
-``LETTERS`` maps the old experiment letters to experiment ids. The full table is in
-``docs/migration-2026-09.md``.
+``LETTERS`` maps the old experiment letters to experiment ids.
 """
 
 from __future__ import annotations

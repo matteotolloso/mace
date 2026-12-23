@@ -1,5 +1,5 @@
 # ANI-1x energy split | MACE, ensemble of 10 MVE members | lf-to-hf-lr1e-2: D (ani1x-energy/mace-mve/lf-to-hf) with lr 0.01.
-# Rebuttal WP4.3 (G4): faster fine-tuning; base lr 1e-3. Schema: docs/experiments.md.
+# faster fine-tuning; base lr 1e-3. Schema: docs/experiments.md.
 dataset: ani1x-energy
 model: mace
 uq: mve-ensemble            # AU = mean member variance, EU = variance of member means, TU = AU + EU

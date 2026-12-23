@@ -4,13 +4,13 @@
     uq sync-back ani1x-system/mace-mse/lf-only --host leonardo --apply    # copy
     uq sync-back ... --checkpoints --apply                                # also the (pruned) checkpoints
 
-Outputs flow remote -> local only (``docs/leonardo.md``, sync protocol). Per split it
+Outputs flow remote -> local only. Per split it
 copies ``results/``, ``logs/``, ``models/`` and, with ``--checkpoints``, ``checkpoints/`` of the run
 directory, plus ``experiments/<id>/evaluation/split_<s>/``; member logs of ``runs/_logs`` go to
 ``runs/_logs/remote/``. rsync runs with ``--ignore-existing``: a local file is never overwritten (a
 remote file that differs from an existing local one is reported, not copied). ``--checkpoints``
 refuses splits whose remote checkpoint folder has no ``PRUNED.json`` (unpruned LF-scale splits hold
-~50 GB each). The five-split aggregate (``uq aggregate``) and the ledger entry are done locally
+~50 GB each). The five-split aggregate (``uq aggregate``) is done locally
 afterwards. Remote locations: ``--remote-root`` / ``--remote-runs`` or ``$UQ_REMOTE_ROOT`` /
 ``$UQ_REMOTE_RUNS`` (repository clone and its ``UQ_RUNS`` on the remote machine).
 """

@@ -1,6 +1,6 @@
 # Same as data/ani1x-system/ (same builder, arguments and seeds, hence the same split assignments,
 # verified file by file), plus wB97x/def2-TZVPP forces in the DFT files (key wb97x_tz.forces, eV/A).
-# For pretraining with DFT forces (papers/strategy/JOURNAL.md item 1, PLAN.md P4; 2026-11-20).
+# For pretraining with DFT forces (2026-11-20).
 # ANI-1x split by molecular system: System-OOD molecules never appear in training.
 # Files live in split_<s>/ (git-ignored except metadata); see docs/datasets.md.
 description: >-

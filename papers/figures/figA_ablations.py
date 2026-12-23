@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item C) - fine-tuning ablations of the AU collapse, raw values.
+"""Appendix figure - fine-tuning ablations of the AU collapse, raw values.
 
 Fig. 2 layout (dotplot.py): rows = four test sets, columns = RMSE, AUSE, ENCE of the final
 ensembles (each member at its lowest validation-NLL checkpoint), uncalibrated, per atom,
@@ -9,7 +9,7 @@ all fine-tuned from the same pretrained members (same colours as figA_ablation_d
 marker = signal (AU, TU). AU is the signal under test, so in the ENCE column AU is drawn at full
 strength as well. Five-split means with 95% Student-t intervals (geometric, log-space for RMSE
 and ENCE), recomputed from the per-configuration rows as in Fig. 2. The paired contrasts behind
-the text (ledger 2026-11-07 "Fine-tuning ablations of the AU collapse" and its system-split
+the text (recorded 2026-11-07 "Fine-tuning ablations of the AU collapse" and its system-split
 completion) are drawn by figA_ablations_contrasts.py.
 """
 

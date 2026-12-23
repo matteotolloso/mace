@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item C) - AU along fine-tuning for the LF->HF ablations.
+"""Appendix figure - AU along fine-tuning for the LF->HF ablations.
 
 Fig. 5 layout (fig3_hf_dynamics.py): rows AUSE and ENCE (log y) of AU; columns System-ID,
 System-OOD, Energy-ID, Energy-OOD; x = fine-tuning epoch (every 5th, 0-95). One line per fine-tuning

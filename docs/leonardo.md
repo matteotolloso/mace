@@ -67,7 +67,7 @@ Nothing is backed up except `$HOME`: anything citable must also come back to the
 | Path | Content |
 |---|---|
 | `$UQ/miniconda3` | our own Miniconda (separate from the other project's), env `mace` from `environment.yml` |
-| `$UQ/mace` | git clone of the working branch (`iclr_rebuttal` until 2026-11-19, then `main`; clean checkouts only; `data/` inside it, copied from the DGX) |
+| `$UQ/mace` | git clone of the working branch (`iclr_rebuttal` until 2026-11-19, `main` until 2026-12-23, now `dev`; clean checkouts only; `data/` inside it, copied from the DGX) |
 | `$UQ/runs` | `UQ_RUNS` for all experiments (same layout as the DGX `runs/`) |
 | `$UQ/slurm` | sbatch scripts and SLURM stdout/stderr (`%x_%j.out`) |
 | `$FAST/uq-mf/runs` | overflow `UQ_RUNS` for LF-scale experiments if `$WORK` runs short |
@@ -78,8 +78,8 @@ UQ_SLURM_ACCOUNT=IscrC_UQ-MF`):** `uq train-slurm <exps> --pack 3 --submit` (tra
 back-up chains), `uq evaluate-slurm <exps> --after <ids> --prune --submit` (one 1-GPU evaluation job per split,
 then pruning, D9). Code arrives as a `git bundle` when `git push` from the DGX is not possible:
 `git fetch $UQ/rebuttal.bundle HEAD:refs/remotes/bundle/iclr_rebuttal && git merge --ff-only bundle/iclr_rebuttal`
-(the rebuttal's form; since 2026-11-19 bundle `main` instead: on Leonardo `git checkout main` once, then
-`git fetch $UQ/<name>.bundle HEAD:refs/remotes/bundle/main && git merge --ff-only bundle/main`).
+(the rebuttal's form; since 2026-12-23 bundle `dev` instead: on Leonardo `git checkout -b dev` once, then
+`git fetch $UQ/<name>.bundle HEAD:refs/remotes/bundle/dev && git merge --ff-only bundle/dev`).
 **Back on the DGX:** `UQ_REMOTE_ROOT=/leonardo_work/IscrC_UQ-MF/uq-mf/mace UQ_REMOTE_RUNS=/leonardo_work/IscrC_UQ-MF/uq-mf/runs
 uq sync-back <exp> --host leonardo [--checkpoints] [--apply]` (dry run by default; never overwrites a local file;
 `--checkpoints` only for pruned splits), then `uq aggregate <exp>` and the ledger entry.
@@ -140,7 +140,7 @@ user's approval to prune epoch checkpoints after evaluation (every fifth epoch, 
 and the `.model` are kept).
 
 1. One machine per experiment id, written in the job registry before launch (the campaign's `RUNS.md`, or the Jobs table of `PROGRESS.md`).
-2. Leonardo runs clean checkouts of commits of the working branch (`iclr_rebuttal` during the rebuttal, `main` since 2026-11-19) (pull, or `git bundle` with identical hashes); no edits there.
+2. Leonardo runs clean checkouts of commits of the working branch (`iclr_rebuttal` during the rebuttal, `dev` since 2026-12-23) (pull, or `git bundle` with identical hashes); no edits there.
 3. Data are copied from the DGX and checked against `data/MANIFEST.sha256`; never `uq data build` on Leonardo.
 4. Members run exactly `uq.training.launch.command()` through `uq train-slurm`; LF->HF children need their parent's `.model`.
 5. Outputs flow Leonardo -> DGX only: evaluate there per split (`uq evaluate-slurm ... --prune`), prune (D9), then on the

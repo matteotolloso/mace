@@ -1,4 +1,4 @@
-# Force-weight sensitivity (user, 2026-11-20): lf-only of ani1x-system-forces with forces_weight 1
+# Force-weight sensitivity (2026-11-20): lf-only of ani1x-system-forces with forces_weight 1
 # in the pretraining instead of 10 (the pilot's pick). Split 0 first; five splits only if asked.
 dataset: ani1x-system-forces
 model: mace

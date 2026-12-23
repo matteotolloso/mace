@@ -8,7 +8,7 @@ validation-NLL checkpoint selection picks for every water member.
 
     python -m uq.datasets.water_overlap > results/tables/water_split_overlap.txt
 
-The printed text is kept identical to the 2026-09-24 ledger entry's output.
+The printed text is kept identical to ``results/tables/water_split_overlap.txt``.
 """
 
 from __future__ import annotations

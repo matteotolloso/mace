@@ -37,7 +37,6 @@ work unchanged. A method without an aleatoric part writes `aleatoric_var = 0`
 4. Support filter: set `support_filter: true` only if the extxyz `info` has
    `system` and `conf_idx` (the geometry cache stores them; ANI-specific today), then
    `uq data support --build`.
-5. Record the dataset generation in `results/results.md` if results will depend on it.
 
 ## A new experiment
 
@@ -51,8 +50,7 @@ work unchanged. A method without an aleatoric part writes `aleatoric_var = 0`
    `uq status <id>`, `uq evaluate <id> --gpu G`, `uq summary <id>`.
 4. Regenerate the index in `experiments/README.md` from `uq list --markdown` (a unit
    test checks it).
-5. Record every citable result in the ledger (`record-result` skill) and freeze the
-   experiment's commands: `python -m uq.tests.test_commands --update` (the diff must
+5. Freeze the experiment's commands: `python -m uq.tests.test_commands --update` (the diff must
    only add the new experiment).
 
 Naming: `experiments/<dataset>/<model>-<uq>/<protocol>`; a variant of a protocol gets
@@ -96,7 +94,5 @@ ids), and `RUNS`. For a new study, parametrize those (or add a `study.yaml` unde
 ## Paper figures
 
 `papers/figures/` holds the figure scripts, `make_all.sh` and the outputs (`out/`); its `README.md`
-says which figure comes from which script and ledger entry. Scripts resolve experiments with
-`uq.registry` and paths with `uq.paths` (see `common.py`). `uq figures` runs `make_all.sh`. The
-manuscript itself is a separate Overleaf-synced repository (`manuscript/`); copy PDFs into it and
-record which script and commit produced them.
+says which figure comes from which script. Scripts resolve experiments with
+`uq.registry` and paths with `uq.paths` (see `common.py`). `uq figures` runs `make_all.sh`.

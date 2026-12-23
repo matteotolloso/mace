@@ -1,0 +1,18 @@
+# Tracked on `dev` only. publish_main.sh removes these paths (git pathspecs) from `main`.
+.internal
+.claude
+AGENTS.md
+CLAUDE.md
+PROGRESS.md
+docs/leonardo.md
+docs/leonardo-setup-env.sbatch
+docs/migration-2026-09.md
+docs/restructure
+papers/arxiv
+papers/strategy
+papers/figures/drafts
+papers/figures/fix_workflow_safari.py
+results/results.md
+results/tables/direction_diagnostics.txt
+uq/evaluation/direction_diagnostics.py
+experiments/*/epoch_predictions_*.log

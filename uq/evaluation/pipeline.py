@@ -14,7 +14,7 @@ Per split, in this order (``experiment.yaml`` -> ``evaluation`` selects sets/ext
   epoch_quality_finetune_mixed_<set>   (LF->HF) parent + fine-tuning trajectory
   finetune                 (``finetune_comparison``) parent vs fine-tuned ensemble
   lfonly_baseline          (``lf_only_baseline``, LF->HF) the parent LF-only ensemble on the HF tests
-                           after an atomic-reference-energy refit (``lf_on_hf``; rebuttal WP2)
+                           after an atomic-reference-energy refit (``lf_on_hf``)
   distribution_<set>       per-configuration AU, EU and error distributions
   energy_ood               (``energy_quantiles``) AU/EU by within-system energy quantile
   member_predictions_<set> (``member_predictions``) each member's prediction and variance (npz)

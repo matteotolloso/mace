@@ -47,7 +47,7 @@ EU         = population variance over members of energy_m   (unbiased=False, den
 TU         = AU + EU
 ```
 
-The manuscript's EU equation shows `1/(M-1)`; the code (the intended estimator)
+The EU equation of the arXiv version shows `1/(M-1)`; the code (the intended estimator)
 uses `1/M` — see [known-issues.md](known-issues.md).
 
 ## Baseline: plain MSE ensemble (`mse-ensemble`, experiments `*/mace-mse/*`)
@@ -83,7 +83,7 @@ evaluate the whole ensemble at every common epoch (every 5th).
 | RMSE | of the ensemble-mean per-atom energy, eV/atom in files, meV/atom in figures | lower |
 | Spearman | rank correlation between an uncertainty signal and the squared error | higher |
 | AUSE | MAE sparsification error, normalized by the all-configuration MAE, integrated over the removed fraction (oracle = true absolute errors) | lower |
-| ENCE | 15 equal-count bins ordered by the signal, variance form `mean_b |MV_b - MSE_b| / MV_b` (manuscript Eq. 8) | lower |
+| ENCE | 15 equal-count bins ordered by the signal, variance form `mean_b |MV_b - MSE_b| / MV_b` (paper Eq. 8) | lower |
 | GNLL | Gaussian NLL of the ensemble with TU variance (epoch-quality outputs) | lower |
 | Isotonic recalibration | fitted on the validation split (predicted variance -> squared error), applied to the test split (`*_cal` outputs) | — |
 

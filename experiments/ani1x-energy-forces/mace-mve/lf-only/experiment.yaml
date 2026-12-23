@@ -1,6 +1,6 @@
 # ANI-1x energy split | MACE, ensemble of 10 MVE members | LF-only: trained on low-fidelity labels only.
 # Variant of ani1x-energy/mace-mve/lf-only (experiment C) pretrained on DFT energies AND forces
-# (papers/strategy/JOURNAL.md item 1, PLAN.md P4; 2026-11-20). Schema: docs/experiments.md.
+# (2026-11-20). Schema: docs/experiments.md.
 dataset: ani1x-energy-forces
 model: mace
 uq: mve-ensemble            # AU = mean member variance, EU = variance of member means, TU = AU + EU

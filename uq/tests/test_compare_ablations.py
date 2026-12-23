@@ -1,4 +1,4 @@
-"""compare_ablations: every rebuttal ablation is paired with its one-setting-different reference."""
+"""compare_ablations: every ablation is paired with its one-setting-different reference."""
 
 import unittest
 

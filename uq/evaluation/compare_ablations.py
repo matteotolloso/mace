@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuttal ablations against their reference experiment, paired per split (CPU only).
+"""Ablations against their reference experiment, paired per split (CPU only).
 
 Each ablation differs from its reference in one setting and shares its data, splits and member seeds
 (LF->HF ablations also share the parent members). For every pair and test role, reads the

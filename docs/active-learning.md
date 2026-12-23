@@ -75,16 +75,16 @@ threshold between 0.80 and 1.00 A. Effect (five splits): LF->HF TU improvement
 meV/atom; all six AU/EU/TU-over-random OOD gains exclude zero after filtering, none did
 before. `support_filter.json` records the thresholds and every excluded ID.
 
-## Provenance and the 2026-09 restructure
+## Provenance and the 2026-09 change of layout
 
 Each run records every input as an absolute path with its SHA-256 and re-verifies them.
-Runs made before the restructure recorded old paths (`/.../active_learning/ani_energy/...`,
+Runs made before it recorded old paths (`/.../active_learning/ani_energy/...`,
 `/.../experiment_D/...`); `verify_inventory` follows them to their current location via
 `uq.legacy` and still requires identical hashes, so completed runs can be re-aggregated
 and re-plotted (all five reports, the 100 inputs of `aggregate_epochs_50` and every
 manifest artifact were verified after the move). **Resuming** an old run fails on
 purpose: its recorded code/config sources changed (moved modules, config path fields,
-and `mace/modules/models.py`, fixed on 2026-09-22 before the restructure). Use a new
+and `mace/modules/models.py`, fixed on 2026-09-22). Use a new
 `--name` or `--run-tag` for new work.
 
 ## Known caveats

@@ -1,4 +1,4 @@
-"""LF-only ("pretrain-only") ensemble scored on the HF labels of its LF->HF child (rebuttal WP2, G7/G4).
+"""LF-only ("pretrain-only") ensemble scored on the HF labels of its LF->HF child.
 
     python -m uq.evaluation.lf_on_hf --experiment ani1x-energy/mace-mve/lf-to-hf --split 0
     uq evaluate D --gpu 0 --splits 0 --steps lfonly_baseline      # the same, as a pipeline step

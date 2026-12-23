@@ -32,7 +32,7 @@ import time
 from uq import paths, registry
 from uq.training import launch
 
-MAX_GPUS = 3  # project rule (user, 2026-11-03): never more than three GPUs at the same time
+MAX_GPUS = 3  # shared machine: never more than three GPUs at the same time
 
 
 def log(message: str) -> None:

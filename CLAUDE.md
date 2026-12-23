@@ -24,7 +24,8 @@ uq list | uq status | uq show <exp> | uq summary <exp> --test ood | uq where <ol
 Experiments are `<dataset>/<model>-<uq>/<protocol>` (e.g. `ani1x-energy/mace-mve/lf-to-hf`);
 legacy letters A-F, wA-wC are aliases (`uq show D`). `mace-mve` = ensembles of MVE members
 (the paper's method); `mace-mse` = plain MSE ensembles, the EU-only baseline (2026-11, ANI only). Docs: `docs/README.md` indexes one
-page per topic — read only the page you need. Environment: `conda activate mace`
+page per topic — read only the page you need; internal pages, not indexed there: `docs/leonardo.md`
+(cluster), `docs/migration-2026-09.md` and `docs/restructure/` (old layout). Environment: `conda activate mace`
 (Python 3.11, torch 2.4, e3nn 0.4.4; exact pins in `environment.yml`); `uq` is installed in
 editable mode (`pip install --no-deps --no-build-isolation -e .` after adding a top-level package).
 
@@ -59,7 +60,13 @@ editable mode (`pip install --no-deps --no-build-isolation -e .` after adding a 
   lists); record new ones with the `record-result` skill.
 - Reportable reliability numbers use the support filter and `trim: 0.0`.
 - Never reset or revert changes you did not make. Do not commit or push unless asked; standing
-  exception: commit and push finished work to `main` (since 2026-11-19; `iclr_rebuttal` is merged).
+  exception: commit and push finished work to `dev` (since 2026-12-23).
+- **Two branches.** `dev` is the working branch and holds everything; `main` is the public face for
+  outside readers = `dev` minus the paths in `.internal/paths.txt`. Never commit to `main` or merge
+  it into `dev`; update it with `bash .internal/publish_main.sh "<message>"`, then push, when the user asks
+  or approves. New internal files go in that list; everything outside it is written for outside readers
+  (no reviewers, ledger, plans or machine names; no links to internal files). The GitHub repository is
+  public, so `dev` is readable too: nothing confidential in either branch.
 
 ## Working rules
 

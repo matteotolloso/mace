@@ -105,3 +105,5 @@ was pruned after evaluation (every fifth epoch, each member's best, `.model`).
 - 2026-12-22 — repository cleaned for the journal version (see Current focus); no result, dataset or checkpoint touched.
 - 2026-12-23 — direction review: literature scan (`LITERATURE.md` Section 5), CPU diagnostics
   (`uq/evaluation/direction_diagnostics.py`, ledger draft entry), proposal in `papers/strategy/DIRECTION.md`. No GPU used.
+- 2026-12-23 — branches (user): work on `dev`; `main` is the public version without internal documents (`.internal/`, rule in
+  `CLAUDE.md`); `iclr_rebuttal` deleted. This checkout stays on `dev`, so the campaign is not affected.

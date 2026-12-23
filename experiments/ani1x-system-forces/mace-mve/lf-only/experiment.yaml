@@ -1,6 +1,6 @@
 # ANI-1x system split | MACE, ensemble of 10 MVE members | LF-only: trained on low-fidelity labels only.
 # Variant of ani1x-system/mace-mve/lf-only (experiment A) pretrained on DFT energies AND forces
-# (papers/strategy/JOURNAL.md item 1, PLAN.md P4; 2026-11-20). Schema: docs/experiments.md.
+# (2026-11-20). Schema: docs/experiments.md.
 dataset: ani1x-system-forces
 model: mace
 uq: mve-ensemble            # AU = mean member variance, EU = variance of member means, TU = AU + EU

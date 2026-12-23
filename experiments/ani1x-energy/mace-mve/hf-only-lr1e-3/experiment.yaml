@@ -1,5 +1,5 @@
 # ANI-1x energy split | MACE, ensemble of 10 MVE members | hf-only-lr1e-3: F (ani1x-energy/mace-mve/hf-only) with lr 0.001.
-# Rebuttal WP4.2 (G4): HF-only learning-rate sweep; base lr 1e-2. Schema: docs/experiments.md.
+# HF-only learning-rate sweep; base lr 1e-2. Schema: docs/experiments.md.
 dataset: ani1x-energy
 model: mace
 uq: mve-ensemble            # AU = mean member variance, EU = variance of member means, TU = AU + EU

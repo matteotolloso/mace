@@ -8,7 +8,7 @@ Pipeline audit of 2026-09-22 (dataset generation to figures), plus findings of t
 - Split integrity, CC-subset-of-DFT, disjoint OOD systems, energy ordering
   ([datasets.md](datasets.md#ani-1x)).
 - MVE head and Gaussian NLL, AU/EU/TU with per-atom normalization and population EU,
-  ENCE (manuscript Eq. 8, 15 bins), AUSE ([concepts.md](concepts.md)).
+  ENCE (paper Eq. 8, 15 bins), AUSE ([concepts.md](concepts.md)).
 - Fine-tuning copies body, readouts and scale/shift from the matching parent member and
   re-fits E0s; checkpoint selection uses validation Gaussian NLL only.
 - All 450 members complete; unit tests pass (6 evaluation, 24 active learning).
@@ -30,7 +30,7 @@ Pipeline audit of 2026-09-22 (dataset generation to figures), plus findings of t
 3. **Active-learning run provenance vs current code.** Runs record the SHA-256 of their
    source files. After 2026-09-22 (`mace/modules/models.py` fix) and the 2026-09
    restructure, resuming a completed run fails by design; re-aggregation and plotting
-   still verify ([active-learning.md](active-learning.md#provenance-and-the-2026-09-restructure)).
+   still verify ([active-learning.md](active-learning.md#provenance-and-the-2026-09-change-of-layout)).
 4. **Split-3 AL caveat.** `C1H5N1:887` was deleted post hoc from split 3's held-out test
    and cached predictions, with no backup; raw split-3 numbers depend on it (the support
    filter removes it anyway).
@@ -46,22 +46,16 @@ Pipeline audit of 2026-09-22 (dataset generation to figures), plus findings of t
    (energy) on CC validation, against 23.7 and 15.7 for the same parents after a residual refit (ID test,
    ensemble), and the selected checkpoints (epochs 1-3) fall in the repair phase. Tompa et al.
    (arXiv:2606.12704) advise against it for MACE fine-tuning. Parents are not affected. Fix: refit on the
-   parent's residuals (`uq/evaluation/lf_on_hf.py` does it for the pretrain-only baseline), as new
-   experiment ids; not done yet. Numbers: ledger 2026-12-23 (draft).
+   parent's residuals, as `uq/evaluation/lf_on_hf.py` does for the pretrain-only baseline; not done yet.
 7. **The def2-TZVPP forces of ANI-1x are noisy** (`wb97x_tz.forces`, used by `ani1x-*-forces`). Kuryla et al.
    (arXiv:2510.19774) report 33.2 meV/A RMS deviation from converged forces; in our file 0.11% of 29,780
    sampled configurations have a net force below 1 meV/A per atom (100% for `wb97x_dz.forces`). Small next to the
    ~93 meV/A validation error of the current models, but force errors near 33 meV/A cannot be interpreted.
 
-## Manuscript-side (not code)
+## Paper
 
-- **EU denominator**: code uses the population variance (`1/M`, intended); the
-  manuscript's EU equation shows `1/(M-1)`.
-- **Old dynamics figure with rotated rows** (NeurIPS draft Fig. 4,
-  `dynamic-sytem-shift.pdf`): in its ID and OOD columns the row labelled "Spearman"
-  plots AUSE, "AUSE" plots ENCE and "ENCE" plots Spearman (r = 1.000 against the split-0
-  caches of experiment B); the train column is correct. The ICLR27 figures are rebuilt
-  from `papers/figures/` and do not have this problem.
+- **EU denominator**: the code uses the population variance (`1/M`, intended); the EU equation of the
+  arXiv version shows `1/(M-1)`.
 
 ## Fixed
 

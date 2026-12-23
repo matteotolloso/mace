@@ -1,4 +1,4 @@
-# MACE hyperparameters: identical to E (ani1x-system/mace-mve/hf-only) except lr (Rebuttal WP4.2 (G4): HF-only learning-rate sweep).
+# MACE hyperparameters: identical to E (ani1x-system/mace-mve/hf-only) except lr (HF-only learning-rate sweep).
 # Data files, output directories, --wandb_dir and --foundation_model are passed by
 # `uq train-member` (uq/training/launch.py); see docs/experiments.md.
 model: "MACE"
