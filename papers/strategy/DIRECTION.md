@@ -8,7 +8,7 @@ work is useful, an answer to five objections raised by the user, and a proposed 
 Numbers marked **[D]** are planning evidence, not paper results: ledger entry "2026-12-23 Direction
 diagnostics" (status draft), output `results/tables/direction_diagnostics.txt`. Other numbers name
 their ledger entry. Papers are listed, with how far each was read, in
-[`LITERATURE.md`](LITERATURE.md) Section 5. Opinions are the assessor's (an AI agent), to be challenged.
+[`LITERATURE.md`](LITERATURE.md) Section 5; the reading order is in Section 11. Opinions are the assessor's (an AI agent), to be challenged.
 
 ## 1. In short
 
@@ -211,3 +211,80 @@ test. Five splits and ten members throughout.
 - "Nobody has done this" means: not found in about 90 arXiv queries and more than 20 web searches on 2026-12-23. ChemRxiv blocks
   automated reading, so two relevant preprints there (10.26434/chemrxiv.15010153, multi-fidelity;
   10.26434/chemrxiv.15007217, fine-tuning for reactions in solution) were seen only as search snippets: read them by hand.
+
+## 11. Reading list
+
+In priority order; the first seven are enough to decide on the direction. Each group says how far the papers
+were read for this review. Notes per paper: [`LITERATURE.md`](LITERATURE.md) Section 5.
+
+### Read fully, in this order
+
+Read here: main text, except Tompa et al. (relevant sections only).
+
+1. [Gardner et al., *Understanding multi-fidelity training of machine-learned force-fields*](https://arxiv.org/abs/2506.14963):
+   our dataset and architecture. DFT x CC label grid (Fig. 3a), forces (Fig. 6), joint vs sequential training
+   (Fig. 8), cost (Fig. S4).
+2. [Vinod & Zaspel, *Improvise, Adapt, Overcome*](https://arxiv.org/abs/2606.02662): cost-matched comparison on
+   ANI-1ccx; the cost ratio of 3.9 comes from Table ST3.
+3. [Setinek et al., *Compute-optimal data scaling for neural surrogates via multi-fidelity training*](https://arxiv.org/abs/2610.17221):
+   how to present results at a fixed budget.
+4. [Schmid et al., *Towards Out-of-Distribution Uncertainty Quantification for MLIPs via Pre-Training*](https://arxiv.org/abs/2610.41801):
+   the closest competitor.
+5. [Tompa et al., *Fine-tuning MLIP foundation models: a systematic study using MACE*](https://arxiv.org/abs/2606.12704):
+   the reference-energy problem (Fig. 4, Section 5 above) and practical recommendations.
+6. [Kuryla et al., *How Accurate Are DFT Forces?*](https://arxiv.org/abs/2510.19774): errors in the ANI-1x forces
+   used by the campaign.
+7. [Wu et al., *Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy* (PARC)](https://arxiv.org/abs/2612.05372):
+   the accuracy benchmark for the barrier study.
+
+### Read the relevant parts
+
+**Uncertainty.** Read here: parts of 8-11, abstracts of 12-13.
+
+8. [Ho et al., *Flexible Uncertainty Calibration for MLIPs*](https://arxiv.org/abs/2510.00721): calibration that adapts
+   to the atomic environment; qualifies our few-label result (Section 4.3).
+9. [Bi et al., *Full-data accuracy with fewer labels*](https://arxiv.org/abs/2607.14486): last-layer uncertainty for fine-tuning.
+10. [Schäfer et al., *How to Train a Shallow Ensemble*](https://arxiv.org/abs/2602.15747): which training keeps calibration.
+11. [Mehdi et al., *Knowing when to trust machine-learned interatomic potentials* (PROBE)](https://arxiv.org/abs/2605.00640):
+    a single-model alternative to ensembles.
+12. [Kellner & Ceriotti, *Uncertainty quantification by direct propagation of shallow ensembles*](https://arxiv.org/abs/2402.16621):
+    carrying uncertainty to an observable (already cited in the manuscript).
+13. [Kellner et al., *Errors that matter*](https://arxiv.org/abs/2604.24607): the same idea, applied to liquids.
+
+**Fine-tuning and simulation.** Read here: abstracts, plus targeted passages or keyword searches.
+
+14. [Messerly et al., *Low-level forces and high-level energies are all you need*](https://arxiv.org/abs/2505.01590):
+    the protocol of the forces campaign.
+15. [Chtchelkatchev et al., *Adaptive fine-tuning of foundation models for crystal structure prediction*](https://arxiv.org/abs/2606.30870):
+    ensembles from one pretrained model barely disagree (below 1 meV/atom).
+16. [Li et al., *Revisiting delta-learning*](https://arxiv.org/abs/2612.23782): fine-tuned potentials judged by simulations.
+17. [O'Neill et al., *Towards Routine Condensed Phase Simulations with Delta-Learned Coupled Cluster Accuracy*](https://arxiv.org/abs/2508.13391):
+    liquid water.
+18. [Stolte et al., *Aromatic Molecule Solvation in Liquid Water with Coupled Cluster Accuracy*](https://arxiv.org/abs/2607.13261):
+    toluene in water.
+
+**Data and cost.** Read here: only the dataset page of 19 and the cost passages of 20.
+
+19. [Spiekermann et al., *High Accuracy Barrier Heights, Enthalpies, and Rate Coefficients for Chemical Reactions* (RDB7)](https://www.nature.com/articles/s41597-022-01529-6)
+20. [Nagy, review of local CCSD(T) methods, Chem. Sci. 2024](https://doi.org/10.1039/d4sc04755a)
+
+### The abstract is enough
+
+- Context for the introduction: [Creed et al., six open questions in MLIP foundation models](https://arxiv.org/abs/2606.07327);
+  [Chepkasov et al., active-learning review](https://arxiv.org/abs/2610.23776)
+- Accuracy drives uncertainty quality: [Shuang et al.](https://arxiv.org/abs/2508.03405)
+- Data selection with pretrained features: [Varga-Umbrich et al.](https://arxiv.org/abs/2605.03964)
+- Evaluation beyond test error: [Sevi & Laulainen](https://arxiv.org/abs/2611.30066);
+  [Hänseroth & Dreßler](https://arxiv.org/abs/2610.00585)
+- CC forces becoming available: [Jin et al.](https://arxiv.org/abs/2612.29382)
+- Other beyond-DFT potentials searched for error bars: [Do et al.](https://arxiv.org/abs/2609.21536);
+  [Hložný et al.](https://arxiv.org/abs/2605.22601); [Shen et al.](https://arxiv.org/abs/2606.05127);
+  [Chen et al.](https://arxiv.org/abs/2606.06848); [Ikeda et al.](https://arxiv.org/abs/2508.14306);
+  [Li & Chan](https://arxiv.org/abs/2509.10967); [Zhu & Iyengar](https://arxiv.org/abs/2607.21779)
+
+### To open by hand
+
+ChemRxiv blocks automated reading; both look close to this topic (known only from search snippets).
+
+- [Multi-fidelity machine learning interatomic potentials, October 2026](https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15010153/v1)
+- [Data-efficient fine-tuning for reaction modelling, August 2026](https://chemrxiv.org/doi/pdf/10.26434/chemrxiv.15007217)
