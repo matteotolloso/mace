@@ -91,7 +91,9 @@ becomes sharp: **is the label mix that minimizes the error also the mix that giv
 
 There is also a third way to spend a CC label: calibration. One scalar on TU, fitted to 50 CC labels *from
 the target domain*, brings Energy-OOD ENCE from 2.97 to 1.05; the same scalar fitted on in-distribution
-labels makes it worse (5.74) [D]. So the budget has three destinations: cheap labels, expensive
+labels makes it worse (5.74) [D]. This holds for *one scalar*: Ho et al. report that an environment-dependent
+calibration, fitted without target-domain labels, still transfers to unseen (Pt-doped) surfaces, so a calibration
+of that kind must be tested before claiming that target-domain labels are needed. So the budget has three destinations: cheap labels, expensive
 training labels, expensive calibration labels.
 
 ### 4.4 "Scientists need to see it in a simulation"
