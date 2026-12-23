@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LF-only ensemble on HF labels against LF->HF and HF-only, paired per split (CPU only; rebuttal WP2).
+"""LF-only ensemble on HF labels against LF->HF and HF-only, paired per split (CPU only).
 
 For every LF->HF experiment with ``lf_only_baseline`` (B, D), reads per split the support-filtered
 per-configuration rows of

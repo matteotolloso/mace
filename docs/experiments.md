@@ -59,7 +59,7 @@ and every evaluated role exist in the dataset; `config.yaml` exists; legacy ids 
 All 450 members (9 x 5 x 10) are trained. Pretraining and direct runs: 300 epochs;
 fine-tuning: 100 epochs at 1/10 of the learning rate (see each `config.yaml`).
 
-## The MSE-ensemble baseline (2026-11, rebuttal / follow-up)
+## The MSE-ensemble baseline (2026-11)
 
 Each ANI-1x MVE experiment has an `mace-mse` twin: same data, splits, member seeds,
 architecture and hyperparameters; only `predict_mve: False` and `loss: "energy_only"`
@@ -135,7 +135,7 @@ Once an experiment is trained **and evaluated**:
 
 ```bash
 uq prune-checkpoints <exp>            # dry run: files and GiB that would go
-uq prune-checkpoints <exp> --apply    # irreversible: only when the user asks for it
+uq prune-checkpoints <exp> --apply    # irreversible
 ```
 
 It keeps every `epoch % 5 == 0` checkpoint, the best checkpoint of each member (the
@@ -144,7 +144,7 @@ with incomplete members; checks on a simulated folder that the pipeline would se
 exactly the same epochs and checkpoints; and writes `checkpoints/PRUNED.json` (rule,
 date, every deleted file). Checkpoint selection accepts exactly the gaps listed there
 and fails on any other missing epoch. The nine ICLR27 experiments were pruned on
-2026-09-26 (ledger entry of that date): finer epoch analyses or re-selection by
+2026-09-26: finer epoch analyses or re-selection by
 another criterion now need retraining, and code older than that (tag
 `iclr27-submission`) refuses the pruned folders.
 

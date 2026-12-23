@@ -1,5 +1,5 @@
 # ANI-1x energy split | MACE, ensemble of 10 MVE members | LF->HF fine-tuned with beta-NLL (beta = 0.5) instead of the Gaussian NLL.
-# Ablation of D (ani1x-energy/mace-mve/lf-to-hf) for the ICLR27 rebuttal (WP3.3, reviewer Q2LT Q1). Schema: docs/experiments.md.
+# Ablation of D (ani1x-energy/mace-mve/lf-to-hf). Schema: docs/experiments.md.
 dataset: ani1x-energy
 model: mace
 uq: mve-ensemble            # AU = mean member variance, EU = variance of member means, TU = AU + EU

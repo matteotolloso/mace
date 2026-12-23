@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item D, dynamics) - MSE ensemble vs MVE ensemble along LF->HF training.
+"""Appendix figure - MSE ensemble vs MVE ensemble along LF->HF training.
 
 Fig. 5 layout: rows AUSE and ENCE (log y); columns System-ID, System-OOD, Energy-ID, Energy-OOD;
 x = epoch over DFT pretraining (0-295, parent LF-only members) and CC fine-tuning (300-395,

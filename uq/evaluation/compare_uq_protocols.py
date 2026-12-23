@@ -3,8 +3,8 @@
 
 Reads ``results/tables/mse_vs_mve.csv`` (``uq.evaluation.compare_uq``), whose ``per_split``
 column holds the five per-split values of every (dataset, protocol, test, metric, signal), and
-pairs, on the same split, the ``lf-to-hf`` row with the ``hf-only`` row. The question (rebuttal
-WP3.6): does fine-tuning from LF change the EU of a plain MSE ensemble the way it changes the
+pairs, on the same split, the ``lf-to-hf`` row with the ``hf-only`` row. The question:
+does fine-tuning from LF change the EU of a plain MSE ensemble the way it changes the
 EU / TU of the MVE ensemble?
 
 Output (``--output``, default ``results/tables/mse_vs_mve_pretraining.csv``), one row per dataset,

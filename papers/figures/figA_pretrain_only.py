@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item A) - pretrain-only (LF-only) baseline on the CC test sets.
+"""Appendix figure - pretrain-only (LF-only) baseline on the CC test sets.
 
 Fig. 2 layout (dotplot.py): rows = four test sets, columns = RMSE, AUSE, ENCE of the final
 ensembles (members at their best validation-NLL checkpoint), uncalibrated, per atom,
@@ -7,7 +7,7 @@ support-filtered; colour = protocol, marker = signal. Protocols: LF-only with pe
 reference energies refit to the CC training residuals (step ``lfonly_baseline``:
 ``lfonly_reliability_<test>_nocal_raw.csv`` in the B / D split folders), HF-only (E / F) and
 LF->HF (B / D). Five-split means with 95% Student-t intervals (geometric, log-space for RMSE
-and ENCE), recomputed from the per-configuration rows as in Fig. 2 (ledger 2026-11-07
+and ENCE), recomputed from the per-configuration rows as in Fig. 2 (recorded 2026-11-07
 "LF-only (pretrain-only) ensembles on the CC labels").
 """
 

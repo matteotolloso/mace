@@ -13,11 +13,7 @@ Read only the page you need; each is self-contained.
 | [active-learning.md](active-learning.md) | the ANI-1x Energy-OOD active-learning study |
 | [known-issues.md](known-issues.md) | audit results, open issues, fixed bugs |
 | [extending.md](extending.md) | adding a dataset, experiment, model, UQ method, AL study or paper |
-| [migration-2026-09.md](migration-2026-09.md) | old paths/letters/scripts -> current ones |
-| [leonardo.md](leonardo.md) | CINECA Leonardo: access, filesystems, SLURM, budget, sync protocol with the DGX |
 | [upstream-mace.md](upstream-mace.md) | the original MACE README (installation, MACE usage) |
-| [restructure/](restructure/) | record of the 2026-09 restructure (plan, migration script) |
 
-Results and claims are not documented here: they live in the ledger
-[`results/results.md`](../results/results.md). Project status: `PROGRESS.md`; analysis and plans
-for the paper: `papers/strategy/`.
+Results are in `experiments/<id>/evaluation/` (`uq summary <id>` prints the headline metrics) and
+[`results/tables/`](../results/tables).

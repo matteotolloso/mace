@@ -1,7 +1,6 @@
 # Notebooks
 
-Exploratory analyses; not part of any pipeline and not a source of citable numbers
-(record those in `results/results.md` from a script instead).
+Exploratory analyses; not part of any pipeline.
 
 | Path | Content |
 |---|---|

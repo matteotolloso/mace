@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item C, superseded 2026-11-09 by figA_ablations.py: raw values) - fine-tuning ablations.
+"""Appendix figure (superseded 2026-11-09 by figA_ablations.py: raw values) - fine-tuning ablations.
 
 Forest plot of paired contrasts between each LF->HF ablation and its reference
 (B on the system split, D on the energy split): one row group per ablation

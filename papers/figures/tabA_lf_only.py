@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix table (rebuttal item A) - pretrain-only (LF-only) baseline on CC labels.
+"""Appendix table - pretrain-only (LF-only) baseline on CC labels.
 
 Final ensembles of LF-only (DFT-trained members with per-element reference energies
 refit to the CC training residuals, step ``lfonly_baseline``), HF-only and LF->HF on
@@ -7,7 +7,7 @@ the four test sets: RMSE (meV/atom) and TU Spearman / AUSE / ENCE, uncalibrated 
 support-filtered. Five-split mean with 95% Student-t interval (df = 4); RMSE and ENCE
 as geometric means (log-space interval), as computed by
 ``python -m uq.evaluation.compare_lf_only``. This script only reads
-``results/tables/lf_only_vs_hf.csv`` (ledger 2026-11-07 "LF-only on CC labels") and
+``results/tables/lf_only_vs_hf.csv`` (recorded 2026-11-07 "LF-only on CC labels") and
 writes ``out/tabA_lf_only.tex`` (booktabs); values are rounded for display only.
 """
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item D) - uncertainty estimators: MSE ensemble, MVE ensemble, one MVE model.
+"""Appendix figure - uncertainty estimators: MSE ensemble, MVE ensemble, one MVE model.
 
 Fig. 2 layout (dotplot.py): rows = four test sets, columns = RMSE, AUSE, ENCE; one figure per
 protocol (``figA_estimators_hf`` HF-only, ``figA_estimators_lfhf`` LF->HF, in the protocol's colour,
@@ -8,7 +8,7 @@ its only signal), EU (square) and TU (diamond) of the paper's ten-member MVE ens
 a single MVE member (hollow circle; mean over the ten members). RMSE: MSE ensemble, MVE ensemble
 and single member, in the slots of their signal. Uncalibrated, per atom; five-split means with 95%
 Student-t intervals (geometric, log-space for RMSE and ENCE), read from
-``results/tables/mse_vs_mve.csv`` (``python -m uq.evaluation.compare_uq``; ledger 2026-11-03/04
+``results/tables/mse_vs_mve.csv`` (``python -m uq.evaluation.compare_uq``; recorded 2026-11-03/04
 HF-only, 2026-11-08 LF->HF). Tests whose MSE ensemble is not evaluated on all five splits are drawn
 as "pending". In the ENCE column only the MVE-ensemble EU is faded: the other three signals are the
 predictive variance of their estimator. The paper's estimator (the ten-member MVE ensemble, EU and

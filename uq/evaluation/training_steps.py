@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gradient steps per protocol, up to each member's selected checkpoint (CPU, logs only; rebuttal WP4.1).
+"""Gradient steps per protocol, up to each member's selected checkpoint (CPU, logs only).
 
 For every ANI-1x MVE experiment with all members trained (A-F), per split and member:
 

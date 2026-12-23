@@ -17,7 +17,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-MAX_GPUS = 3  # project rule (user, 2026-11-03): never more than three GPUs at the same time
+MAX_GPUS = 3  # shared machine: never more than three GPUs at the same time
 
 
 def _ints(text: str) -> list:

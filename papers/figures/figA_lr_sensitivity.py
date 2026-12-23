@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix figure (rebuttal item B) - sensitivity of both protocols to the learning rate.
+"""Appendix figure - sensitivity of both protocols to the learning rate.
 
 Rows: system split, energy split. Columns: RMSE (meV/atom), TU AUSE, TU ENCE of the
 final, uncalibrated, support-filtered ensembles. x: learning rate of the trained stage

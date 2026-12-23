@@ -1,4 +1,4 @@
-# Force-weight sensitivity (user, 2026-11-20): lf-to-hf of ani1x-system-forces with forces_weight 1
+# Force-weight sensitivity (2026-11-20): lf-to-hf of ani1x-system-forces with forces_weight 1
 # in the pretraining instead of 10 (the pilot's pick). Split 0 first; five splits only if asked.
 dataset: ani1x-system-forces
 model: mace
@@ -17,5 +17,5 @@ evaluation:                   # steps and order: docs/evaluation.md
   reliability: [id, ood]
   sets: [id, ood, train]   # epoch quality, LF->HF trajectory, distributions
   finetune_comparison: true   # parent vs fine-tuned ensemble on HF tests
-  lf_only_baseline: true      # parent LF-only ensemble on HF tests after E0 refit (rebuttal WP2, 2026-11-07)
+  lf_only_baseline: true      # parent LF-only ensemble on HF tests after E0 refit (2026-11-07)
   member_predictions: [id, ood]   # per-member predictions -> single model and ensemble size M = 1..10

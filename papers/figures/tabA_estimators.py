@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Appendix table (rebuttal item D) - uncertainty estimators: MSE ensemble vs MVE ensemble vs one MVE model.
+"""Appendix table - uncertainty estimators: MSE ensemble vs MVE ensemble vs one MVE model.
 
 For HF-only and LF->HF on the four test sets, the uncertainty signal of each estimator, M = 10 unless
 "one model": EU of a plain MSE deep ensemble (its only signal), EU and TU of the MVE ensemble (the
 paper's), and AU of a single MVE member (mean over the ten). Uncalibrated, per atom; five-split mean
 with 95% Student-t interval (df = 4); ENCE as geometric mean (log-space interval), as computed by
-``python -m uq.evaluation.compare_uq`` (ledger 2026-11-03/04 HF-only, 2026-11-08 LF->HF). This script
+``python -m uq.evaluation.compare_uq`` (recorded 2026-11-03/04 HF-only, 2026-11-08 LF->HF). This script
 only reads ``results/tables/mse_vs_mve.csv`` and writes ``out/tabA_estimators_{spearman,ence}.tex`` (booktabs); a
 (dataset, protocol, test) whose MSE ensemble is not evaluated on all five splits is printed as
 "pending", never aggregated over fewer splits.

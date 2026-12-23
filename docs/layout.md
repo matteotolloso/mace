@@ -5,29 +5,26 @@ page are the only places to update.
 
 ```text
 <repo>/
-├── README.md, CLAUDE.md, AGENTS.md   entry points for humans and agents
+├── README.md            entry point
 ├── uq/                  research package and the `uq` command
 │   ├── paths.py         directory layout (the only module that hard-codes it)
 │   ├── registry.py      experiment/dataset specs (YAML), legacy-letter lookup, validation
 │   ├── cli.py           `uq list|show|check|status|train|train-member|prune-checkpoints|evaluate|aggregate|summary|where|data|al|figures`
 │   ├── legacy.py        old experiment letters and pre-2026-09 paths -> current paths
 │   ├── datasets/        dataset builders (ANI-1x splitters, water n2p2 converter)
-│   ├── training/        member launcher, <=2-GPU scheduler, completeness check, checkpoint pruning
+│   ├── training/        member launcher, <=3-GPU scheduler, completeness check, checkpoint pruning
 │   ├── evaluation/      one module per evaluation step, pipeline, aggregation, statistics
 │   ├── active_learning/ active-learning workflow
 │   └── tests/           unit tests (python -m unittest discover -s uq/tests -t .), snapshots/
 ├── data/                datasets: <dataset>/dataset.yaml (tracked) + split_<s>/ (large files ignored)
 ├── experiments/         one folder per experiment (tracked): experiment.yaml, config.yaml, evaluation/
 ├── runs/                heavy, regenerable artifacts (git-ignored, ~650 GB): checkpoints, W&B, AL runs
-├── results/             results.md (the ledger of citable results), tables/, figures/
+├── results/             curated result tables (tables/)
 ├── papers/figures/      figure scripts and outputs of the paper (README = figure map)
-├── papers/arxiv/        arXiv bundle script and notes
-├── papers/strategy/     assessment of the work, review synthesis, development plan, findings, literature
 ├── notebooks/           exploratory notebooks and one-off analyses
 ├── docs/                documentation (this folder)
-├── environment.yml      exact conda environment of the ICLR27 results
-├── mace/ tests/ scripts/ setup.cfg pyproject.toml   upstream MACE fork (keep in place)
-└── manuscript/          the paper: separate Git repo synced with Overleaf (ignored here)
+├── environment.yml      exact conda environment of the results
+└── mace/ tests/ scripts/ setup.cfg pyproject.toml   upstream MACE fork (keep in place)
 ```
 
 ## Experiment ids
@@ -79,7 +76,6 @@ data/legacy/               unused legacy exports (ignored)
 runs/active-learning/ani1x-energy/<run>/   active-learning runs and aggregates
 runs/wandb/                                W&B local files (`--wandb_dir`)
 runs/_logs/                                logs of `uq train` jobs
-runs/_migration/                           records of the 2026-09 restructure (golden commands, manifest)
 ```
 
 Set `UQ_RUNS=/other/disk/runs` to keep heavy artifacts elsewhere; nothing else changes.
@@ -87,7 +83,7 @@ Set `UQ_RUNS=/other/disk/runs` to keep heavy artifacts elsewhere; nothing else c
 ## Tracked vs ignored
 
 Tracked: code, specs, configs, evaluation outputs (per split and aggregates),
-dataset metadata and geometry caches, paper figure outputs, the ledger and
-`results/tables/`. Ignored: `runs/`, dataset `*.xyz`/`*.h5`, `manuscript/`,
+dataset metadata and geometry caches, paper figure outputs and
+`results/tables/`. Ignored: `runs/`, dataset `*.xyz`/`*.h5`,
 logs and bytecode. The pre-2026-09 layout is at tag `iclr27-submission`;
-`uq where <old path>` translates old paths ([migration-2026-09.md](migration-2026-09.md)).
+`uq where <old path>` translates old paths.
